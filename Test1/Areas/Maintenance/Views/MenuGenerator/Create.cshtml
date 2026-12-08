@@ -12,7 +12,7 @@
                                      class='brand-image img-circle elevation-3' style='width: 23%;height: 23%;'>
                             </td>
                             <td>
-                                <div id='modalTitle' style='font-weight: bold;'>Edit User</div>
+                                <div id='modalTitle' style='font-weight: bold;'>Ubah Menu</div>
                             </td>
                         </tr>
                     </table>
@@ -44,7 +44,7 @@
                     <div class="form-group row">
                         @Html.LabelFor(model => model.MenuProject, htmlAttributes: new { @class = "control-label col-sm-3" })
                         <div class="col-sm-9">
-                            @Html.DropDownListFor(model => model.MenuProject, new SelectList(ViewData["ProjectList"] as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>, "Value", "Text"), "--- Select Menu Project ---", new { @id = "cboProject", @class = "form-control form-control-sm" })
+                            @Html.DropDownListFor(model => model.MenuProject, new SelectList(ViewData["ProjectList"] as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>, "Value", "Text"), "--- Pilih Project Menu ---", new { @id = "cboProject", @class = "form-control form-control-sm" })
                             @Html.ValidationMessageFor(model => model.MenuProject, "", new { @class = "text-danger" })
                         </div>
                     </div>
@@ -60,7 +60,7 @@
                     <div class="form-group row">
                         @Html.LabelFor(model => model.MenuParentCode, htmlAttributes: new { @class = "control-label col-sm-3" })
                         <div class="col-sm-9">
-                            @Html.DropDownListFor(model => model.MenuParentCode, new SelectList(ViewData["ParentMenu"] as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>, "Value", "Text"), "-- Select Menu Parent --", new { @id = "cboParentMenuCode", @class = "form-control form-control-sm" })
+                            @Html.DropDownListFor(model => model.MenuParentCode, new SelectList(ViewData["ParentMenu"] as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>, "Value", "Text"), "-- Pilih Menu Induk --", new { @id = "cboParentMenuCode", @class = "form-control form-control-sm" })
                             @Html.ValidationMessageFor(model => model.MenuParentCode, "", new { @class = "text-danger" })
                         </div>
                     </div>
@@ -112,9 +112,9 @@
                 }
             </div>
             <div class='modal-footer'>
-                <button type="button" class="btn btn-secondary" id="btnAddNew">Add New</button>
-                <button type="button" class="btn btn-primary" id="btnSave">Save</button>
-                <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" id="btnAddNew">Tambah Baru</button>
+                <button type="button" class="btn btn-primary" id="btnSave">Simpan</button>
+                <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>
@@ -175,14 +175,14 @@
                             },
                         success: function (respond) {
                             $('#cboParentMenuCode').empty();
-                            $('#cboParentMenuCode').append('<option value = "">-- Please Select --</option>');
+                            $('#cboParentMenuCode').append('<option value = "">-- Silakan Pilih --</option>');
                             $.each(respond, function (i, item) {
                                 $('#cboParentMenuCode').append('<option value = "' + item.MenuCode + '">' + item.MenuName + '</option>');
                             });
                         },
                         error: function (err) {
                             $('#cboParentMenuCode').empty();
-                            $('#cboParentMenuCode').append('<option value = "">-- Please Select --</option>');
+                            $('#cboParentMenuCode').append('<option value = "">-- Silakan Pilih --</option>');
                             console.log("error", err);
                             alert(err);
                         }

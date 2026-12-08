@@ -18,7 +18,7 @@
                     <div class="card-header">
                         <h3 id="btnjf1" class="card-title">
                             <i class="fas fa-user mr-1" style="color:#4cff00 !important;"></i>
-                            Main Project
+                            Project Utama
                         </h3>
                         <div class="card-tools">
 
@@ -33,7 +33,7 @@
                                         }
                                         else
                                         {
-                                            <a href="#" class="btn btn-sm btn-primary" data-toggle="tab" onclick="NoAccess('You dont have access to create new Main Project. Please contact your administrator.')">
+                                            <a href="#" class="btn btn-sm btn-primary" data-toggle="tab" onclick="NoAccess('Anda tidak memiliki akses untuk membuat Project Utama baru. Silakan hubungi administrator Anda.')">
                                                 <i class="fas fa-plus"></i>
                                             </a>
                                         }
@@ -49,7 +49,7 @@
                                         }
                                         else
                                         {
-                                            <a onclick="NoAccess('You dont have access to delete Main Project data. Please contact your administrator.')" class="btn btn-sm btn-danger" data-toggle="tab" href="#">
+                                            <a onclick="NoAccess('Anda tidak memiliki akses untuk menghapus data Project Utama. Silakan hubungi administrator Anda.')" class="btn btn-sm btn-danger" data-toggle="tab" href="#">
                                                 <i class="fas fa-trash"></i>
                                             </a>
                                         }
@@ -70,11 +70,11 @@
                                     <table id="tblUserStep1" class="table table-bordered table-hover w-100">
                                         <thead>
                                             <tr>
-                                                <th>Project Name</th>
-                                                <th> OPERATOR ID</th>
-                                                <th> Last Update</th>
-                                                <th> Entry User</th>
-                                                <th> Entry Date</th>
+                                                <th>Nama Project</th>
+                                                <th> ID OPERATOR</th>
+                                                <th> Update Terakhir</th>
+                                                <th> User Input</th>
+                                                <th> Tanggal Input</th>
                                             </tr>
                                         </thead>
                                     </table>
@@ -120,7 +120,7 @@
         var return_ = httpGet(wb_methode, uri, data);
         var pieChartContent = document.getElementById('classgrid1');
         pieChartContent.innerHTML = '&nbsp;';
-        $('#classgrid1').append("<div class='table-responsive table-responsive-sm p-2 bg-white border'>    <table id='tblUserStep1' class='table table-bordered table-hover w-100'>        <thead>        <tr>            <th>#</th>            <th>Project Name</th>            <th>Operator</th>            <th>Last Update</th>        </tr>        </thead>    </table></div>");
+        $('#classgrid1').append("<div class='table-responsive table-responsive-sm p-2 bg-white border'>    <table id='tblUserStep1' class='table table-bordered table-hover w-100'>        <thead>        <tr>            <th>#</th>            <th>Nama Project</th>            <th>Operator</th>            <th>Update Terakhir</th>        </tr>        </thead>    </table></div>");
         GetMntMainProject(return_);
     }
 
@@ -166,7 +166,7 @@
         var tblData_ = tbl_.rows('.selected').data();
         var tblDatalength_ = tblData_.length;
         if (tblDatalength_ <= 0) {
-            NoAccessModal('Please Select The Rows!');
+            NoAccessModal('Silakan Pilih Baris Data!');
             return
         }
         var ProjectName = tblData_[0].ProjectName; // get current row 2nd TD
@@ -186,7 +186,7 @@
         b += "                          <tr>";
         b += "                             <td><img src='@Url.Content("~/Content/AdminLTE/img/logo.png")' alt='AdminLTE Logo' class='brand-image img-circle elevation-3' style='width: 23%;height: 23%;'></td>";
         b += "                             <td>";
-        b += "                                 <div id='txtcaption' style='font-weight: bold;'>Confirm to Delete</div>";
+        b += "                                 <div id='txtcaption' style='font-weight: bold;'>Konfirmasi Hapus</div>";
         b += "                             </td>";
         b += "                         </tr>";
         b += "                     </table>";
@@ -205,21 +205,21 @@
         b += "                <!-- Mulai-->";
         b += "                <div class='row mb-2'>";
         b += "                    <div class='row pb-0 col-sm-12 mb-1'>";
-        b += "                        <label for='txtprojectname' class='col-sm-4 col-form-label col-form-label-sm'>Project Name</label>";
+        b += "                        <label for='txtprojectname' class='col-sm-4 col-form-label col-form-label-sm'>Nama Project</label>";
         b += "                        <div class='col-sm-8'>";
         b += "                            <input type='text' class='form-control form-control-sm' id='txtprojectname' required readonly value='" + ProjectName + "'>";
         b += "                        </div>";
         b += "                    </div>";
         b += "";
         b += "                    <div class='row pb-0 col-sm-12 mb-1'>";
-        b += "                        <label for='txtoperator' class='col-sm-4 col-form-label col-form-label-sm'>Operator ID</label>";
+        b += "                        <label for='txtoperator' class='col-sm-4 col-form-label col-form-label-sm'>ID Operator</label>";
         b += "                        <div class='col-sm-8'>";
         b += "                            <input type='text' class='form-control form-control-sm' id='txtoperator' required readonly value='" + LogUser + "'>";
         b += "                        </div>";
         b += "                    </div>";
         b += "";
         b += "                    <div class='row pb-0 col-sm-12 mb-1'>";
-        b += "                        <label for='txtlastupdate' class='col-sm-4 col-form-label col-form-label-sm'>Last Update</label>";
+        b += "                        <label for='txtlastupdate' class='col-sm-4 col-form-label col-form-label-sm'>Update Terakhir</label>";
         b += "                        <div class='col-sm-8'>";
         b += "                            <input type='text' class='form-control form-control-sm' id='txtlastupdate' required readonly value='" + LastUpdate + "'>";
         b += "                        </div>";
@@ -229,8 +229,8 @@
         b += "                   <!-- selesai -->";
         b += "               </div>";
         b += "               <div class='modal-footer'>";
-        b += "                   <button id='btnexitdelete' type='button' class='btn btn-danger btn-sm' data-dismiss='modal'>Close</button>";
-        b += "                   <button id='btndelete' type='button' class='btn btn-primary btn-sm'>Delete</button>";
+        b += "                   <button id='btnexitdelete' type='button' class='btn btn-danger btn-sm' data-dismiss='modal'>Tutup</button>";
+        b += "                   <button id='btndelete' type='button' class='btn btn-primary btn-sm'>Hapus</button>";
         b += "              </div>";
         b += "         </div>";
         b += "   </div>";
@@ -267,7 +267,7 @@
                     var return_ = httpGet(wb_methode, uri, data);
                     var pieChartContent = document.getElementById('classgrid1');
                     pieChartContent.innerHTML = '&nbsp;';
-                    $('#classgrid1').append(" <div class='table-responsive table-responsive-sm p-2 bg-white border'>        <table id='tblUserStep1' class='table table-bordered table-hover w-100'>            <thead>            <tr>                <th>Project Name</th>                <th> OPERATOR ID</th>                <th> Last Update</th>                <th> Entry User</th>                <th> Entry Date</th>            </tr>            </thead>        </table>    </div>");
+                    $('#classgrid1').append(" <div class='table-responsive table-responsive-sm p-2 bg-white border'>        <table id='tblUserStep1' class='table table-bordered table-hover w-100'>            <thead>            <tr>                <th>Nama Project</th>                <th> ID OPERATOR</th>                <th> Update Terakhir</th>                <th> User Input</th>                <th> Tanggal Input</th>            </tr>            </thead>        </table>    </div>");
                     GetMntMainProject(JSON.parse(return_));
                     $("#boxdelete").modal('hide');
                 },
@@ -291,7 +291,7 @@
         b += "                          <tr>";
         b += "                             <td><img src='@Url.Content("~/Content/AdminLTE/img/logo.png")' alt='AdminLTE Logo' class='brand-image img-circle elevation-3' style='width: 23%;height: 23%;'></td>";
         b += "                             <td>";
-        b += "                                 <div id='txtcaption' style='font-weight: bold;'>New Project Name</div>";
+        b += "                                 <div id='txtcaption' style='font-weight: bold;'>Nama Project Baru</div>";
         b += "                             </td>";
         b += "                         </tr>";
         b += "                     </table>";
@@ -310,7 +310,7 @@
         b += "                <!-- Mulai-->";
         b += "                <div class='row mb-2'>";
         b += "                    <div class='row pb-0 col-sm-12 mb-1'>";
-        b += "                        <label for='txtprojectname' class='col-sm-4 col-form-label col-form-label-sm'>Project Name</label>";
+        b += "                        <label for='txtprojectname' class='col-sm-4 col-form-label col-form-label-sm'>Nama Project</label>";
         b += "                        <div class='col-sm-8'>";
         b += "                            <input type='text' class='form-control form-control-sm' id='txtprojectname' required>";
         b += "                        </div>";
@@ -334,8 +334,8 @@
         b += "                   <!-- selesai -->";
         b += "               </div>";
         b += "               <div class='modal-footer'>";
-        b += "                   <button id='btnexit' type='button' class='btn btn-danger btn-sm' data-dismiss='modal'>Close</button>";
-        b += "                   <button id='btnsave' type='button' class='btn btn-primary btn-sm'>Save</button>";
+        b += "                   <button id='btnexit' type='button' class='btn btn-danger btn-sm' data-dismiss='modal'>Tutup</button>";
+        b += "                   <button id='btnsave' type='button' class='btn btn-primary btn-sm'>Simpan</button>";
         b += "              </div>";
         b += "         </div>";
         b += "   </div>";
@@ -377,7 +377,7 @@
                     var return_ = httpGet(wb_methode, uri, data);
                     var pieChartContent = document.getElementById('classgrid1');
                     pieChartContent.innerHTML = '&nbsp;';
-                    $('#classgrid1').append(" <div class='table-responsive table-responsive-sm p-2 bg-white border'>        <table id='tblUserStep1' class='table table-bordered table-hover w-100'>            <thead>            <tr>                <th>Project Name</th>                <th> OPERATOR ID</th>                <th> Last Update</th>                <th> Entry User</th>                <th> Entry Date</th>            </tr>            </thead>        </table>    </div>");
+                    $('#classgrid1').append(" <div class='table-responsive table-responsive-sm p-2 bg-white border'>        <table id='tblUserStep1' class='table table-bordered table-hover w-100'>            <thead>            <tr>                <th>Nama Project</th>                <th> ID OPERATOR</th>                <th> Update Terakhir</th>                <th> User Input</th>                <th> Tanggal Input</th>            </tr>            </thead>        </table>    </div>");
                     GetMntMainProject(JSON.parse(return_));
                     $("#boxinsert").modal('hide');
                     BtnReset($('#btnsave'));

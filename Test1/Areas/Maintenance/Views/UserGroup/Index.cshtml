@@ -1,7 +1,7 @@
 ﻿@model IDS.Maintenance.UserGroup
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "User Group";
+    ViewBag.Title = "Grup Pengguna";
 }
 @section Styles {
     <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
@@ -49,11 +49,11 @@
         <div class="col-auto ms-auto">
             <button id="btnAddNew" class="btn btn-primary">
                 <i class="ri ri-add-line me-1"></i>
-                <span class="d-none d-sm-inline-block">Add New</span>
+                <span class="d-none d-sm-inline-block">Tambah Baru</span>
             </button>
              <button id="btnDeleteBulk" class="btn btn-danger">
                 <i class="ri ri-delete-bin-line me-1"></i>
-                <span class="d-none d-sm-inline-block">Delete</span>
+                <span class="d-none d-sm-inline-block">Hapus</span>
             </button>
         </div>
     </div>
@@ -66,11 +66,11 @@
             <table id="tableData" class="datatables-users table table-responsive table-sm w-100">
                 <thead>
                     <tr>
-                        <th>Group Code</th>
-                        <th>Group Name</th>
-                        <th>Group Parent</th>
-                        <th>Operator ID</th>
-                        <th>Last Upd</th>
+                        <th>Kode Grup</th>
+                        <th>Nama Grup</th>
+                        <th>Induk Grup</th>
+                        <th>ID Operator</th>
+                        <th>Pembaruan Terakhir</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -81,11 +81,11 @@
              id="offcanvasAddUser"
              aria-labelledby="offcanvasAddUserLabel">
             <div class="offcanvas-header border-bottom">
-                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Add User</h5>
+                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Tambah Pengguna</h5>
                 <button type="button"
                         class="btn-close text-reset"
                         data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
+                        aria-label="Tutup"></button>
             </div>
             <div class="offcanvas-body mx-0 flex-grow-0 h-100">
                 @using (Html.BeginForm(null, null, FormMethod.Get, new { @id = "formCreateEdit" }))
@@ -106,13 +106,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtGrpCode",
-                                    @placeholder = "User ID",
+                                    @placeholder = "Kode Grup",
                                     @maxlength = "20",
-                                    @aria_label = "User ID"
+                                    @aria_label = "Kode Grup"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.GroupCode, "", new { @class = "text-danger small" })
-                        <label for="txtGrpCode">Group Code</label>
+                        <label for="txtGrpCode">Kode Grup</label>
                     </div>
                     <div class="form-floating form-floating-outline mb-3">
                         @Html.EditorFor(model => model.GroupName, new
@@ -121,13 +121,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtGrpName",
-                                    @placeholder = "User Name",
+                                    @placeholder = "Nama Grup",
                                     @maxlength = "20",
-                                    @aria_label = "User Name"
+                                    @aria_label = "Nama Grup"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.GroupName, "", new { @class = "text-danger small" })
-                        <label for="txtGrpName">Group Name</label>
+                        <label for="txtGrpName">Nama Grup</label>
                     </div>
                   
 
@@ -140,12 +140,12 @@
                                      @id = "cboGrpParent",
                                      @class = "form-select select2",
                                  })
-                        <label for="cboGrpParent">Group Parent</label>
+                        <label for="cboGrpParent">Induk Grup</label>
                         @Html.ValidationMessageFor(model => model.GroupParent, "", new { @class = "text-danger small" })
                     </div>
                 }
-                <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit" id="btnSave">Submit</button>
-                <button type="reset" class="btn btn-outline-danger" data-bs-dismiss="offcanvas">Cancel</button>
+                <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit" id="btnSave">Simpan</button>
+                <button type="reset" class="btn btn-outline-danger" data-bs-dismiss="offcanvas">Batal</button>
             </div>
         </div>
     </div>
@@ -245,7 +245,7 @@
                                                        
                     {
                         targets: -1,
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
@@ -275,8 +275,8 @@
                         features: [
                             {
                                 pageLength: {
-                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                            
@@ -291,11 +291,11 @@
                                     {
                                         extend: 'collection',
                                         className: 'btn btn-outline-secondary dropdown-toggle waves-effect',
-                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Export</span></span>',
+                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Ekspor</span></span>',
                                         buttons: [
                                             {
                                                 extend: 'print',
-                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Print</span>`,
+                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Cetak</span>`,
                                                 exportOptions: {
                                                     modifier: {
                                                         selected: null // pastikan tidak hanya yang terpilih
@@ -405,7 +405,7 @@
                                             },
                                             {
                                                 extend: 'copy',
-                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Copy`,
+                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Salin`,
                                                 exportOptions: {
                                                     modifier: {
                                                         selected: null // pastikan tidak hanya yang terpilih
@@ -435,7 +435,7 @@
                          
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari Pengguna',
                                     text: '_INPUT_'
                                 }
                             },
@@ -472,17 +472,17 @@
 
             const formAction = $("#FormAction").val();
             const confirmText = formAction == 1
-                ? "Are you sure you want to save this data?"
-                : "Are you sure you want to edit Group ID: " + $("#txtGrpCode").val() + "?";
+                ? "Apakah Anda yakin ingin menyimpan data ini?"
+                : "Apakah Anda yakin ingin mengubah Kode Grup: " + $("#txtGrpCode").val() + "?";
 
-            SweetAlertConfirm("Confirmation", confirmText, function () {
+            SweetAlertConfirm("Konfirmasi", confirmText, function () {
                 const url = formAction == 1
                     ? '@Url.Action("Create", "UserGroup", new { Area = "Maintenance" })'
                     : '@Url.Action("Edit", "UserGroup", new { Area = "Maintenance" })';
 
                 if (formAction != 1) $('#txtGrpCode').prop('disabled', false);
 
-                SweetAlertLoading("Processing your request...");
+                SweetAlertLoading("Sedang memproses permintaan...");
 
                 $.ajax({
                     type: "POST",
@@ -491,13 +491,13 @@
                     data: $("#formCreateEdit").serialize(),
                     success: function () {
                         SweetAlertClose();
-                        SweetAlertSuccess("Success", formAction == 1 ? "Data has been saved." : "Data has been updated.");
+                        SweetAlertSuccess("Berhasil", formAction == 1 ? "Data telah disimpan." : "Data telah diperbarui.");
                         getData();
                         $('.btn-close[data-bs-dismiss="offcanvas"]').trigger('click');
                     },
                     error: function () {
                         SweetAlertClose();
-                        SweetAlertError("Error", "Something went wrong while saving data.");
+                        SweetAlertError("Kesalahan", "Terjadi kesalahan saat menyimpan data.");
                     }
                 });
             });
@@ -507,11 +507,11 @@
             const id = $(this).data('id'); // ambil id dari data-id di tombol
 
             SweetAlertConfirm(
-                'Delete Confirmation',
-                'Are you sure you want to delete this Data?',
+                'Konfirmasi Hapus',
+                'Apakah Anda yakin ingin menghapus data ini?',
                 function () {
                     // ✅ Eksekusi AJAX hanya kalau user klik "Yes"
-                    SweetAlertLoading('Deleting user...');
+                    SweetAlertLoading('Menghapus data...');
 
                     $.ajax({
                         type: 'POST',
@@ -521,15 +521,15 @@
                             SweetAlertClose(); // tutup loading
 
                             if (respond === "success") {
-                                SweetAlertSuccess('Deleted!', 'Group Data has been deleted successfully.');
+                                SweetAlertSuccess('Terhapus!', 'Data grup telah berhasil dihapus.');
                                 getData(); // refresh tabel
                             } else {
-                                SweetAlertError('Failed!', 'Unable to delete Group.');
+                                SweetAlertError('Gagal!', 'Tidak dapat menghapus grup.');
                             }
                         },
                         error: function () {
                             SweetAlertClose();
-                            SweetAlertError('Error!', 'Something went wrong while deleting Group.');
+                            SweetAlertError('Kesalahan!', 'Terjadi kesalahan saat menghapus grup.');
                         }
                     });
                 }
@@ -546,7 +546,7 @@
             $('form#formCreateEdit .text-danger').text('');
 
             // 🔹 Tampilkan loading SweetAlert
-            SweetAlertLoading('Loading user data...');
+            SweetAlertLoading('Memuat data...');
 
             // 🔹 Ambil data dari server
             $.ajax({
@@ -567,12 +567,12 @@
                         const offcanvas = new bootstrap.Offcanvas('#offcanvasAddUser');
                         offcanvas.show();
                     } else {
-                        SweetAlertError('Not Found', 'User data could not be found.');
+                        SweetAlertError('Tidak Ditemukan', 'Data tidak dapat ditemukan.');
                     }
                 },
                 error: function () {
                     SweetAlertClose();
-                    SweetAlertError('Error', 'Failed to load user data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data. Silakan coba lagi.');
                 }
             });
         });
@@ -606,7 +606,7 @@
             let table = $('#tableData').DataTable();
             const selectedData = table.rows({ selected: true }).data().toArray();
             if (selectedData.length === 0) {
-                SweetAlertError('Error!', 'Please select some data.');
+                SweetAlertError('Kesalahan!', 'Silakan pilih beberapa data.');
                 return;
             }
             let selectedIds = [];
@@ -614,11 +614,11 @@
                     selectedIds.push(rowId["GroupCode"]);
             });
             SweetAlertConfirm(
-                'Delete Confirmation',
-                'Are you sure you want to delete this Data?',
+                'Konfirmasi Hapus',
+                'Apakah Anda yakin ingin menghapus data ini?',
                 function () {
                     // ✅ Eksekusi AJAX hanya kalau user klik "Yes"
-                    SweetAlertLoading('Deleting user...');
+                    SweetAlertLoading('Menghapus data...');
 
                     $.ajax({
                         type: 'POST',
@@ -628,15 +628,15 @@
                             SweetAlertClose(); // tutup loading
 
                             if (respond === "success") {
-                                SweetAlertSuccess('Deleted!', 'Group Data has been deleted successfully.');
+                                SweetAlertSuccess('Terhapus!', 'Data grup telah berhasil dihapus.');
                                 getData(); // refresh tabel
                             } else {
-                                SweetAlertError('Failed!', 'Unable to delete Group.');
+                                SweetAlertError('Gagal!', 'Tidak dapat menghapus grup.');
                             }
                         },
                         error: function () {
                             SweetAlertClose();
-                            SweetAlertError('Error!', 'Something went wrong while deleting Group.');
+                            SweetAlertError('Kesalahan!', 'Terjadi kesalahan saat menghapus grup.');
                         }
                     });
                 }

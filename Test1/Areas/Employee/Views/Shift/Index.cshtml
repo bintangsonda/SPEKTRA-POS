@@ -93,7 +93,7 @@
                                 )
                             }
                            
-                            <label for="txtFromDate">Start Shift</label>
+                            <label for="txtFromDate">Mulai Shift</label>
                         </div>
                     </div>
                     
@@ -112,20 +112,20 @@
     <div class="col-sm-3">
         <div class="card mb-5">
             <div class="card-header bg-gradient-primary text-white py-2 w-100 mb-5">
-                <h5 class="mb-0 text-white">Action</h5>
+                <h5 class="mb-0 text-white">Aksi</h5>
             </div>
             <div class="card-body">
                 <div class="row g-2">
 
                     <div class="col-12 mb-2">
                         <button type="button" class="btn btn-success w-100" onclick="OpenShiftModal()">
-                            Open Shift
+                            Buka Shift
                         </button>
                     </div>
 
                     <div class="col-12 mb-2">
                         <button type="button" class="btn btn-danger w-100" onclick="CloseShiftModal()">
-                            Close Shift
+                            Tutup Shift
                         </button>
                     </div>
 
@@ -146,12 +146,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="xxx">
-                    Open Shift
+                    Buka Shift
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -171,7 +171,7 @@
                                             null,
                                             new {
                                                 @class = "form-control",
-                                                placeholder = "Masukan Kas Awal",
+                                                placeholder = "Masukkan Kas Awal",
                                                 maxlength = 15,
                                                 onkeyup = "InputNumber(this)"
                                             }
@@ -191,7 +191,7 @@
                                                 maxlength = 50
                                             }
                                         )
-                                        <label>User</label>
+                                        <label>Pengguna</label>
                                     </div>
 
                                 </div>
@@ -205,10 +205,10 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-center">
                 <button type="button" class="btn btn-success btn-sm SaveInsert" onclick="InsShift()" id="btnInsert">
-                    <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                    <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
                 </button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
                
@@ -223,12 +223,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="xxx">
-                    Close Shift
+                    Tutup Shift
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -248,7 +248,7 @@
                                             null,
                                             new {
                                                 @class = "form-control",
-                                                placeholder = "Masukan Kas Akhir",
+                                                placeholder = "Masukkan Kas Akhir",
                                                 maxlength = 15,
                                                 onkeyup = "InputNumber(this)"
                                             }
@@ -268,7 +268,7 @@
                                                 maxlength = 50
                                             }
                                         )
-                                        <label>User</label>
+                                        <label>Pengguna</label>
                                     </div>
 
                                 </div>
@@ -282,10 +282,10 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-center">
                 <button type="button" class="btn btn-success btn-sm SaveInsert" onclick="CloseShift()" id="btnInsert">
-                    <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                    <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
                 </button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
                
@@ -356,7 +356,7 @@
                                 </div>
 
                                 <div class="row-item">
-                                    <div class="label">Start Shift:</div>
+                                    <div class="label">Mulai Shift:</div>
                                     <div class="value">-</div>
                                 </div>
 
@@ -366,7 +366,7 @@
                                 </div>
 
                                 <div class="row-item">
-                                    <div class="label">Close Shift:</div>
+                                    <div class="label">Tutup Shift:</div>
                                     <div class="value">-</div>
                                 </div>
 
@@ -405,7 +405,7 @@
                                 </div>
 
                                 <div class="row-item">
-                                    <div class="label">Start Shift:</div>
+                                    <div class="label">Mulai Shift:</div>
                                     <div class="value">${item.StartShiftString || "-"}</div>
                                 </div>
 
@@ -415,7 +415,7 @@
                                 </div>
 
                                 <div class="row-item">
-                                    <div class="label">Close Shift:</div>
+                                    <div class="label">Tutup Shift:</div>
                                     <div class="value">${item.CloseShiftString || "-"}</div>
                                 </div>
 
@@ -467,7 +467,7 @@
 
         function InsShift(){
             if($("#KasMasuk").val()==""||$("#KasMasuk").val()==null){
-                SweetAlertError('Failed!', 'All Field are required!');
+                SweetAlertError('Gagal!', 'Semua kolom wajib diisi!');
 
                 return false;
             }
@@ -490,19 +490,19 @@
                             var myModal = bootstrap.Modal.getInstance(modalEl);
                             myModal.hide();
                             getdata();
-                            SweetAlertSuccess('Success', data.msg);
+                            SweetAlertSuccess('Berhasil', data.msg);
 
                         }
                         else{
-                            SweetAlertError('Failed!', data.msg);
+                            SweetAlertError('Gagal!', data.msg);
 
                         }
                     } else {
-                        SweetAlertError('Not Found', 'Category data could not be found.');
+                        SweetAlertError('Tidak Ditemukan', 'Data tidak ditemukan.');
                     }
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load Category data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data. Silakan coba lagi.');
                 }
             });
             
@@ -510,7 +510,7 @@
 
         function CloseShift(){
             if($("#KasKeluar").val()==""||$("#KasKeluar").val()==null){
-                SweetAlertError('Failed', 'All Field are required!');
+                SweetAlertError('Gagal', 'Semua kolom wajib diisi!');
 
                 return false;
             }
@@ -533,18 +533,18 @@
                             var myModal = bootstrap.Modal.getInstance(modalEl);
                             myModal.hide();
                             getdata();
-                            SweetAlertSuccess('Success',data.msg)
+                            SweetAlertSuccess('Berhasil',data.msg)
                         }
                         else{
-                            SweetAlertError('Failed', data.msg);
+                            SweetAlertError('Gagal', data.msg);
 
                         }
                     } else {
-                        SweetAlertError('Not Found', 'Category data could not be found.');
+                        SweetAlertError('Tidak Ditemukan', 'Data tidak ditemukan.');
                     }
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load Category data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data. Silakan coba lagi.');
                 }
             });
             

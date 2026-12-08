@@ -1,7 +1,7 @@
 ﻿@model Transaction.Employee.CashierH
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Transaction List";
+    ViewBag.Title = "Daftar Transaksi";
 }
 <style>
 
@@ -51,7 +51,7 @@
                                 placeholder = "dd/mmm/yyyy"
                         }
                     )
-                    <label for="txtFromDate">From</label>
+                    <label for="txtFromDate">Dari</label>
                 </div>
             </div>
 
@@ -68,7 +68,23 @@
                             placeholder = "dd/mmm/yyyy"
                         }
                     )
-                    <label for="txtToDate">To</label>
+                    <label for="txtToDate">Sampai</label>
+                </div>
+            </div>
+
+            <!-- BRANCH -->
+            <div class="col-12 col-md-2">
+                <div class="form-floating form-floating-outline">
+                    @Html.DropDownList(
+                        "BranchCode",
+                        ViewData["BranchList"] as SelectList,
+                        "All Outlet",
+                        new {
+                            @class = "form-control form-control-sm select2",
+                            data_placeholder = "Pilih Outlet"
+                        }
+                    )
+                    <label>Outlet</label>
                 </div>
             </div>
 
@@ -78,13 +94,13 @@
                     @Html.DropDownList(
                         "TransMethod",
                         ViewData["MethodList"] as SelectList,
-                        "All Method",
+                        "All Metode",
                         new {
                             @class = "form-control form-control-sm select2",
-                            data_placeholder = "Select Method"
+                            data_placeholder = "Pilih Metode"
                         }
                     )
-                    <label>Pay Method</label>
+                    <label>Metode Pembayaran</label>
                 </div>
             </div>
 
@@ -94,13 +110,13 @@
                     @Html.DropDownList(
                         "CustomerName",
                         ViewData["CustNameList"] as SelectList,
-                        "All Customer",
+                        "All Pelanggan",
                         new {
                             @class = "form-control form-control-sm select2",
-                            data_placeholder = "Select Customer"
+                            data_placeholder = "Pilih Pelanggan"
                         }
                     )
-                    <label>Customer Name</label>
+                    <label>Nama Pelanggan</label>
                 </div>
             </div>
              <div class="col-12 col-md-1">
@@ -113,15 +129,16 @@
             <table id="tableData" class="datatables-custom table table-responsive table-sm w-100">
                 <thead>
                     <tr>
-                        <th>Action</th>
-                        <th>Code</th>
-                        <th>Time</th>
-                        <th>Customer</th>
-                        <th class="text-end">Amount</th>
-                        <th>Method</th>
-                        <th>Type</th>
-                        <th>Remark</th>
-                        <th>Create By</th>
+                        <th>Aksi</th>
+                        <th>Kode</th>
+                        <th>Waktu</th>
+                        <th>Pelanggan</th>
+                        <th class="text-end">Jumlah</th>
+                        <th>Metode</th>
+                        <th>Tipe</th>
+                        <th>Status</th>
+                        <th>Catatan</th>
+                        <th>Dibuat Oleh</th>
                     </tr>
                 </thead>
             </table>
@@ -171,6 +188,8 @@
     <script type="text/javascript">
         const token = $('input[name="__RequestVerificationToken"]').val();
         const getDataUrl = '@Url.Action("GetData", "TransactionList", new { area = "Employee" })';
+        const cancelTransUrl = '@Url.Action("CancelTrans", "TransactionList", new { area = "Employee" })';
+        var canCancel = @Convert.ToInt32(ViewData["CanCancel"] ?? 0);
 
         var table = null;
         var nilaiTampung = "";
@@ -188,8 +207,8 @@
                 static: true,
             });
             table=getData();
-            $('#TransMethod,#CustomerName').select2({
-                placeholder: 'All',
+            $('#TransMethod,#CustomerName,#BranchCode').select2({
+                placeholder: 'Semua',
                 allowClear: true,
                 width: '100%'
             });
@@ -211,6 +230,7 @@
                         "TransDateTo":$("#txtToDate").val(),
                         "TransMethod":$("#TransMethod").val(),
                         "CustName":$("#CustomerName").val(),
+                        "Branch":$("#BranchCode").val(),
                     }
                 },
                 columns: [
@@ -232,6 +252,18 @@
                     },
                     { "data": "TransPayMtd", "name": "TransPayMtd" },
                     { "data": "TransPayType", "name": "TransPayType" },
+                    {
+                        data: "Status", name: "Status",
+                        render: function (data) {
+                            if (Number(data) === 2) {
+                                return '<span class="badge bg-label-danger">DIBATALKAN</span>';
+                            }
+                            if (Number(data) === 0) {
+                                return '<span class="badge bg-label-warning">BILL</span>';
+                            }
+                            return '<span class="badge bg-label-success">SUKSES</span>';
+                        }
+                    },
                     { "data": "TransRemark", "name": "TransRemark" },
                     { "data": "OperatorID", "name": "OperatorID" },
                    
@@ -239,22 +271,27 @@
                 columnDefs: [
                     {
                         targets: [0],
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
-                            return `
-                        <div class="d-flex align-items-center">
-                            
-                            <a href="javascript:;"
-                               class="btn btn-icon btn-text-warning rounded-pill edit-record"
-                               data-code="${full.TransCode}">
-                                <i class="icon-base ri ri-pencil-line icon-md text-warning"></i>
-                            </a>
+                            let btn = `
+                        <a href="javascript:;"
+                           class="btn btn-icon btn-text-warning rounded-pill edit-record"
+                           data-code="${full.TransCode}">
+                            <i class="icon-base ri ri-pencil-line icon-md text-warning"></i>
+                        </a>`;
 
+                            if (canCancel === 1 && Number(full.Status) !== 2) {
+                                btn += `
+                        <a href="javascript:;"
+                           class="btn btn-icon btn-text-danger rounded-pill cancel-record"
+                           data-code="${full.TransCode}">
+                            <i class="icon-base ri ri-close-circle-line icon-md text-danger"></i>
+                        </a>`;
+                            }
 
-                        </div>
-                    `;
+                            return `<div class="d-flex align-items-center">${btn}</div>`;
                         }
                     },
 
@@ -284,6 +321,9 @@
                     {
                         "targets": [8]
                     },
+                    {
+                        "targets": [9]
+                    },
 
                 ],
                 select: {
@@ -296,8 +336,8 @@
                         features: [
                             {
                                 pageLength: {
-                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                         ]
@@ -306,7 +346,7 @@
                         features: [
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari Transaksi',
                                     text: '_INPUT_'
                                 }
                             },
@@ -320,6 +360,12 @@
                     bottomEnd: 'paging'
                 },
                 language: {
+                    processing: 'Memuat...',
+                    info: 'Menampilkan _START_ - _END_ dari _TOTAL_ data',
+                    infoEmpty: 'Menampilkan 0 - 0 dari 0 data',
+                    infoFiltered: '(difilter dari _MAX_ total data)',
+                    zeroRecords: 'Tidak ada data yang cocok',
+                    emptyTable: 'Tidak ada data tersedia',
                     paginate: {
                         next: '<i class="icon-base ri ri-arrow-right-s-line scaleX-n1-rtl icon-22px"></i>',
                         previous: '<i class="icon-base ri ri-arrow-left-s-line scaleX-n1-rtl icon-22px"></i>',
@@ -341,6 +387,33 @@
 
             window.location.href = url;
 
+        });
+
+        $('.datatables-custom').on('click', '.cancel-record', function () {
+            const code = $(this).data('code');
+            Swal.fire({
+                title: 'Batalkan transaksi?',
+                text: 'Transaksi ' + code + ' akan dibatalkan dan stok dikembalikan.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Batalkan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#d33'
+            }).then(function (r) {
+                if (!r.isConfirmed) return;
+                $.post(cancelTransUrl, { TransCode: code })
+                    .done(function (res) {
+                        if (res && res.success === 1) {
+                            Swal.fire('Berhasil', res.msg, 'success');
+                            table.ajax.reload(null, false);
+                        } else {
+                            Swal.fire('Gagal', (res && res.msg) || 'Pembatalan gagal.', 'error');
+                        }
+                    })
+                    .fail(function () {
+                        Swal.fire('Kesalahan', 'Pembatalan gagal, coba lagi.', 'error');
+                    });
+            });
         });
 
 

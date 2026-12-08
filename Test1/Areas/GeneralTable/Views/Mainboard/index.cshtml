@@ -14,7 +14,7 @@
 
 }
 @{
-    ViewBag.Title = "Sales Dashboard";
+    ViewBag.Title = "Dashboard Penjualan";
     Layout = "~/Views/Shared/_Layout.cshtml";
 
     var culture = CultureInfo.GetCultureInfo("id-ID");
@@ -27,7 +27,7 @@
                 align-items-center gap-3 mb-4">
 
         <div>
-            <h4 class="mb-1">Sales Dashboard</h4>
+            <h4 class="mb-1">Dashboard Penjualan</h4>
             <p class="text-muted mb-0">
                 Ringkasan penjualan dan performa bisnis POS
             </p>
@@ -37,7 +37,7 @@
                 class="btn btn-primary"
                 onclick="LoadShiftForm()">
             <i class="bx bx-time-five me-1"></i>
-            Open / Close Shift
+            Buka / Tutup Shift
         </button>
 
     </div>
@@ -165,7 +165,7 @@
                     </div>
 
                     <small class="text-muted">
-                        Status transaksi = Processed
+                        Status transaksi = Diproses
                     </small>
 
                 </div>
@@ -304,7 +304,7 @@
                                 <thead>
                                     <tr>
                                         <th>Produk</th>
-                                        <th class="text-end">Qty</th>
+                                        <th class="text-end">Jumlah</th>
                                     </tr>
                                 </thead>
 
@@ -429,42 +429,30 @@
     <script src="~/assets/vendor/libs/flatpickr/flatpickr.js"></script>
 <script>
     $(document).ready(function () {
-        var savedDateFrom = sessionStorage.getItem('DateFrom');
-        var savedDateTo = sessionStorage.getItem('DateTo');
-        var savedBranch = sessionStorage.getItem('BranchCode');
         // Inisialisasi Select2 terlebih dahulu
         $('.select2').select2();
 
         // Pilih All setelah Select2 siap
 
         // Inisialisasi Flatpickr
+       // defaultDate mengikuti nilai dari server (filter yang sedang aktif),
+       // jadi setelah search tampilan tidak balik ke tanggal 1.
        flatpickr("#DateFrom", {
             dateFormat: "d/M/Y",
             disableMobile: true,
             static: true,
-            defaultDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+            defaultDate: "@Model.DateFrom.ToString("dd/MMM/yyyy")"
         });
 
         flatpickr("#DateTo", {
             dateFormat: "d/M/Y",
             disableMobile: true,
             static: true,
-            defaultDate: new Date()
+            defaultDate: "@Model.DateTo.ToString("dd/MMM/yyyy")"
         });
 
-        // Isi kembali tanggal
-        if (savedDateFrom) {
-            $('#DateFrom').val(savedDateFrom);
-        }
-
-        if (savedDateTo) {
-            $('#DateTo').val(savedDateTo);
-        }
-
-        // Isi kembali branch
-        if (savedBranch !== null) {
-            $('#BranchCode').val(savedBranch).trigger('change');
-        }
+        // Nilai filter diisi langsung dari server (ViewBag/Model),
+        // jadi tidak perlu dipulihkan lewat sessionStorage lagi.
         $('form').on('submit', function (e) {
             //cek dulu
             var dateFrom = flatpickr.parseDate($('#DateFrom').val(), "d/M/Y");
@@ -472,13 +460,9 @@
 
             if ( dateFrom > dateTo) {
                    e.preventDefault();
-                alert("Please set Date From must be greater than Date To");
+                alert("Tanggal Awal tidak boleh lebih besar dari Tanggal Akhir");
                    return false;
-              
             }
-            sessionStorage.setItem('DateFrom', $('#DateFrom').val());
-            sessionStorage.setItem('DateTo', $('#DateTo').val());
-            sessionStorage.setItem('BranchCode', $('#BranchCode').val() || '');
         });
 
     });

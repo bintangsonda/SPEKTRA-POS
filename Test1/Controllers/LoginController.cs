@@ -33,7 +33,7 @@ namespace IDS.Web.UI.Controllers
 
                 if (string.IsNullOrWhiteSpace(login.UserID) || string.IsNullOrWhiteSpace(login.Password))
                 {
-                    ViewBag.ValidationResult = "Incorrect user ID or Password";
+                    ViewBag.ValidationResult = "ID pengguna atau kata sandi salah";
                     ViewBag.LoginFailed = true;
                     isValid = false;
                 }
@@ -59,21 +59,21 @@ namespace IDS.Web.UI.Controllers
 
                         if (user.Status == IDS.Maintenance.UserStatus.InActive)
                         {
-                            ViewBag.ValidationResult = "Your account is not active or has been block. Please contact your administrator.";
+                            ViewBag.ValidationResult = "Akun Anda tidak aktif atau telah diblokir. Silakan hubungi administrator Anda.";
                             isValid = false;
 
                             return View(login);
                         }
                         else if (user.Akumulasi > 10)
                         {
-                            ViewBag.ValidationResult = "Your account has been block cause of failed login attempt. Please contact your administrator.";
+                            ViewBag.ValidationResult = "Akun Anda diblokir karena terlalu banyak percobaan masuk yang gagal. Silakan hubungi administrator Anda.";
                             isValid = false;
 
                             return View(login);
                         }
                         else if (!string.IsNullOrWhiteSpace(user.ExpiredCode))
                         {
-                            ViewBag.ValidationResult = "Your account has been expired. Please contact your administrator.";
+                            ViewBag.ValidationResult = "Akun Anda telah kedaluwarsa. Silakan hubungi administrator Anda.";
                             isValid = false;
 
                             return View(login);
@@ -166,7 +166,7 @@ namespace IDS.Web.UI.Controllers
                     else
                     {
                         isValid = false;
-                        ViewBag.ValidationResult = "Incorrect user ID or Password";
+                        ViewBag.ValidationResult = "ID pengguna atau kata sandi salah";
                         ViewBag.LoginFailed = true;
 
                         return View(login);

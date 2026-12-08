@@ -1,5 +1,5 @@
 ﻿function NoAccess() {
-    alert("You dont have access to create. Please contact your administrator.");
+    alert("Anda tidak memiliki akses untuk membuat data. Silakan hubungi administrator Anda.");
     return false;
 }
 

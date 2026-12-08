@@ -106,11 +106,11 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                 {
                     if(Type == 1)
                     {
-                        return Json(new { msg = "Shift must be closed first for Outlet: " + Outlet + " and User :" + User, success = 0 });
+                        return Json(new { msg = "Shift harus ditutup terlebih dahulu untuk Outlet: " + Outlet + " dan Pengguna: " + User, success = 0 });
                     }
                     else
                     {
-                        return Json(new { msg = "Shift must be Open first for Outlet: " + Outlet + " and User :" + User, success = 0 });
+                        return Json(new { msg = "Shift harus dibuka terlebih dahulu untuk Outlet: " + Outlet + " dan Pengguna: " + User, success = 0 });
                     }
 
                 }
@@ -122,11 +122,11 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                 {
                     if (Type == 1)
                     {
-                        return Json(new { msg = "Shift Opened for Outlet: " + Outlet+" and User :" +User, success = 1});
+                        return Json(new { msg = "Shift dibuka untuk Outlet: " + Outlet+" dan Pengguna: " +User, success = 1});
                     }
                     else
                     {
-                        return Json(new { msg = "Shift Closed for Outlet: " + Outlet + " and User :" + User, success = 1 });
+                        return Json(new { msg = "Shift ditutup untuk Outlet: " + Outlet + " dan Pengguna: " + User, success = 1 });
                     }
                 }
                 else

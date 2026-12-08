@@ -58,7 +58,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
         public JsonResult GetData(string BranchFilter,string CategoriesFilter)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses untuk membuka halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -250,13 +250,13 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         if ((int)FormAction == 1)
                         {
                             if (string.IsNullOrWhiteSpace(dataModal.ProdCode))
-                                return Json(new { msg = "Failed, data is empty!", success = 0 });
+                                return Json(new { msg = "Gagal, data kosong!", success = 0 });
                             else
-                                return Json(new { msg = "New Product has been save. Product with Code: " + dataModal.ProdCode+", Outlet: "+dataModal.Branch+", Category: ", success = 1, sno = dataModal.ProdCode });
+                                return Json(new { msg = "Produk baru berhasil disimpan. Produk dengan Kode: " + dataModal.ProdCode+", Outlet: "+dataModal.Branch+", Kategori: ", success = 1, sno = dataModal.ProdCode });
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Product has been save.", success = 1 });
+                            return Json(new { msg = "Produk berhasil diperbarui.", success = 1 });
                         }
                     }
                     else
@@ -269,7 +269,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
             }
         }
 
@@ -314,7 +314,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg = "Failed to Delete Product Code: " + DataModal.ProdCode + ", Outlet: " + DataModal.Branch + ", Category: ", success = 0 });
+                            return Json(new { msg = "Gagal menghapus Produk Kode: " + DataModal.ProdCode + ", Outlet: " + DataModal.Branch + ", Kategori: ", success = 0 });
                         }
                         string rootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Uploads", "ProductIMG");
                         string productFolder = Path.Combine(rootPath, DataModal.ProdCode+"-"+DataModal.Branch);
@@ -330,7 +330,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                             // 3. Hapus foldernya
                             Directory.Delete(productFolder);
                         }
-                        return Json(new { msg = "success Delete Data", success = 1 });
+                        return Json(new { msg = "Berhasil menghapus data", success = 1 });
                     }
                     catch (Exception ex)
                     {
@@ -339,12 +339,12 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                    return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 
@@ -421,11 +421,11 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
 
                     if (result>0)
                     {
-                        return Json(new { msg = "Duplicate Success, Product with Code: " + ProdCode + ", Outlet: " + Outlet + ", to Outlet: " + OutletTo, success = 1 });
+                        return Json(new { msg = "Duplikasi berhasil, Produk dengan Kode: " + ProdCode + ", Outlet: " + Outlet + ", ke Outlet: " + OutletTo, success = 1 });
                     }
                     else
                     {
-                        return Json(new { msg = "Duplicate Success to Outlet"+OutletTo, success = 1 });
+                        return Json(new { msg = "Duplikasi berhasil ke Outlet"+OutletTo, success = 1 });
                     }
                     
                 }
@@ -436,7 +436,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
             }
         }
     }

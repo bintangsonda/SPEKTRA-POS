@@ -1,7 +1,7 @@
 ﻿@model Transaction.Employee.CashierH
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Cashier";
+    ViewBag.Title = "Kasir";
 }
 <style>
 
@@ -439,7 +439,7 @@
 
     <!-- CATEGORY -->
     <div class="col-12 col-md-6">
-        <label class="form-label text-black">Category</label>
+        <label class="form-label text-black">Kategori</label>
         <div class="form-floating form-floating-outline"
              style="background:#fff; border-radius:10px;">
             @Html.DropDownList(
@@ -448,19 +448,19 @@
                 null,
                 new {
                     @class = "form-control form-control-sm select2",
-                    data_placeholder = "Pilih Category"
+                    data_placeholder = "Pilih Kategori"
                 })
         </div>
     </div>
 
     <!-- SEARCH -->
     <div class="col-16 col-md-6">
-        <label class="form-label text-black" for="searchMenu">Search</label>
+        <label class="form-label text-black" for="searchMenu">Cari</label>
         <input
             type="text"
             class="form-control form-control-sm bg-white"
             id="searchMenu"
-            placeholder="Type Here to Search the Menu..."
+            placeholder="Ketik di sini untuk mencari menu..."
             onkeyup="searchMenu(this.value)">
     </div>
 
@@ -471,7 +471,7 @@
                 data-bs-dismiss="modal"
                 onclick="ShowModalMobile()">
             <i class="ri ri-refund-2-line me-1 fs-6"></i>
-            Process
+            Proses
         </button>
     </div>
 
@@ -496,12 +496,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Set Order
+                    Buat Pesanan
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -512,7 +512,7 @@
                     <div class="col-12">
                         <div class="form-group">
                             <label class="ProdName fw-bold fs-5 text-black mb-2">
-                                Product :
+                                Produk :
                             </label>             
                             <input class="ProdCode fw-bold fs-5 text-black mb-2 d-none">
                             <input class="ProdHarga fw-bold fs-5 text-black mb-2 d-none">
@@ -526,12 +526,12 @@
                                 <div class="d-flex flex-wrap gap-2">
                                     <label class="type-option">
                                         <input type="radio" name="orderType" value="Take away">
-                                        <span>Take away</span>
+                                        <span>Bawa Pulang</span>
                                     </label>
 
                                     <label class="type-option">
                                         <input type="radio" name="orderType" value="Dine in">
-                                        <span>Dine in</span>
+                                        <span>Makan di Tempat</span>
                                     </label>
 
                                     <label class="type-option">
@@ -587,13 +587,13 @@
                             </div>
 
                             <div class="col-12 col-md-2">
-                                <label class="fw-bold fs-6 text-black">Disc :</label>
+                                <label class="fw-bold fs-6 text-black">Diskon :</label>
                             </div>
 
                             <div class="col-12 col-md-2">
                                 <div class="discount-wrapper">
                                     <span class="discount-prefix">Rp</span>
-                                    <input type="number" class="discount-input" placeholder="Discount" value="0">
+                                    <input type="number" class="discount-input" placeholder="Diskon" value="0">
                                 </div>
                             </div>
                         </div>
@@ -618,7 +618,7 @@
                         </div>
                         <div class="row gy-2 align-items-start mt-4 d-none" id="variantSection">
                             <div class="col-12 col-md-2">
-                                <label class="fw-bold fs-6 text-black">Variant :</label>
+                                <label class="fw-bold fs-6 text-black">Varian :</label>
                             </div>
 
                             <div class="col-12 col-md-10">
@@ -637,7 +637,7 @@
                         class="btn btn-danger btn-sm flex-fill flex-md-grow-0 px-md-4"
                         data-bs-dismiss="modal">
                     <i class="ri ri-close-line me-1 fs-6 fs-md-5"></i>
-                    Close
+                    Tutup
                 </button>
 
                 <button type="button"
@@ -645,7 +645,7 @@
                         onclick="SaveOrder()"
                         id="btnSaveOrder">
                     <i class="ri ri-check-fill me-1 fs-6 fs-md-5"></i>
-                    Save
+                    Simpan
                 </button>
 
             </div>
@@ -663,12 +663,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Edit Bill
+                    Ubah Bill
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -679,10 +679,10 @@
             <table class="table table-bordered table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th>Trans No</th>
-                        <th>Nilai Amt</th>
-                        <th>Seq No</th>
-                        <th>Action</th>
+                        <th>No Transaksi</th>
+                        <th>Nilai</th>
+                        <th>No Urut</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -720,10 +720,10 @@
         <div class="modal-footer py-2 px-3 border-0 justify-content-end bg-white">
 
             <button type="button" class="btn btn-success btn-sm SaveInsert" onclick="SaveOrder()" id="btnSaveOrder" >
-                <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
             </button>
             <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
             </button>
         </div>
         </div>
@@ -736,12 +736,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    List Bill
+                    Daftar Bill
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -752,9 +752,9 @@
                      <table class="table table-sm table-bordered align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>TransCode</th>
-                            <th class="text-end">Amount</th>
-                            <th class="text-center">Action</th>
+                            <th>Kode Transaksi</th>
+                            <th class="text-end">Jumlah</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="TransList">
@@ -769,7 +769,7 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-end bg-white">
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
         </div>
@@ -782,12 +782,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Payment
+                    Pembayaran
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -803,7 +803,7 @@
 
                 <!-- Payment Method -->
                 <div class="mb-3">
-                    <p class="fw-bold mb-2">Payment Method</p>
+                    <p class="fw-bold mb-2">Metode Pembayaran</p>
 
                    <div class="col-12">
                         
@@ -811,7 +811,7 @@
             
                             <label class="type-option">
                                 <input type="radio" name="PayMethod" value="Cash" checked>
-                                <span>Cash</span>
+                                <span>Tunai</span>
                             </label>
 
                             <label class="type-option">
@@ -836,7 +836,7 @@
 
                             <label class="type-option">
                                 <input type="radio" name="PayMethod" value="Other">
-                                <span>Other</span>
+                                <span>Lainnya</span>
                             </label>
                         </div>
                    </div>
@@ -844,7 +844,7 @@
 
                 <!-- Payment Type -->
                 <div class="mb-4">
-                    <p class="fw-bold mb-2">Payment Type</p>
+                    <p class="fw-bold mb-2">Tipe Pembayaran</p>
 
                    @* CASH =======================================>*@
                    <div id="CashMethod" >
@@ -856,22 +856,22 @@
 
                             <label class="type-option">
                                 <input type="radio" name="PayType" value="50000">
-                                <span>Rp. 50,000</span>
+                                <span>Rp 50.000</span>
                             </label>
 
                             <label class="type-option">
                                 <input type="radio" name="PayType" value="25000">
-                                <span>Rp. 25,000</span>
+                                <span>Rp 25.000</span>
                             </label>
 
                             <label class="type-option">
                                 <input type="radio" name="PayType" value="100000">
-                                <span>Rp. 100,000</span>
+                                <span>Rp 100.000</span>
                             </label>
 
                             <label class="type-option">
                                 <input type="radio" name="PayType" value="Lainnya">
-                                <span>Other</span>
+                                <span>Lainnya</span>
                             </label>
                        </div>
                    </div>                   
@@ -881,7 +881,7 @@
                      <div id="OtherMethod" style="display:none;">
                         <div class="form-floating form-floating-outline mb-3 mt-5">
                             @Html.DropDownList("OtherMethoddropDown",ViewData["OtherMethod"] as SelectList,new { @class = "form-control form-control-sm select2",@id = "OtherMethodSelect" })
-                            <label class="PayMethodLabel">Type</label>
+                            <label class="PayMethodLabel">Tipe</label>
                         </div>
                     </div>
 
@@ -890,7 +890,7 @@
                 </div>
 
                 <div class="mb-4">
-                    <p class="fw-bold mb-2">Total Payment</p>
+                    <p class="fw-bold mb-2">Total Pembayaran</p>
                     <input type="text" class="mt-2 form-control GrandTotalPayment" maxlength="15" onkeyup="InputNumber(this); FormatGrandTotal(this);" readonly   />
 
                 </div>
@@ -898,11 +898,11 @@
                 <div class="d-flex gap-2 justify-content-center">
                     <button type="button" class="btn btn-dark w-50 text-center" onclick="PrintThermalReceipt()">
                         <i class="ri ri-printer-line me-1 icon-18px"></i>
-                        Print
+                        Cetak
                     </button>
                     <button type="button" class="btn btn-success w-50 text-center" onclick="ProcessPayment()">
                         <i class="ri ri-refund-2-line me-1 icon-18px"></i>
-                        Process
+                        Proses
                     </button>
                 </div>
 
@@ -917,12 +917,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Bill Order
+                    Bill Pesanan
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -987,7 +987,7 @@
                                 <div class="img ${hasImage ? '' : 'no-image'}">
                                     ${hasImage
                                         ? `<img src="../..${item.Image}" alt="${item.ProdName}">`
-                                        : `<div class="no-image-text">NO IMAGE</div>`
+                                        : `<div class="no-image-text">TANPA GAMBAR</div>`
                                     }
                                     <div class="price">Rp ${AddCommaDecimal(item.Harga)}</div>
                                 </div>
@@ -999,7 +999,7 @@
                     $('#productGrid').html(html);
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load Product data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data produk. Silakan coba lagi.');
                 }
             });
         }
@@ -1131,7 +1131,7 @@
                        if (header.VarianType === true) {
                             minMaxLabel = `
                                 <small class="text-muted">
-                                    (min ${header.Minimal}, max ${header.Maximal})
+                                    (min ${header.Minimal}, maks ${header.Maximal})
                                 </small>
                             `;
                         }
@@ -1183,7 +1183,7 @@
                     });
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load Product data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data produk. Silakan coba lagi.');
                 }
             });
         }
@@ -1353,7 +1353,7 @@
             // === TYPE ===
             const orderType = $('input[name="orderType"]:checked').val();
             if (!orderType) {
-                alert('Type wajib diisi');
+                alert('Tipe wajib diisi');
                 return false;
             }
             const salesType = $('input[name="salesType"]:checked').val();
@@ -1371,13 +1371,13 @@
 
             // === PRODUCT CODE ===
             if ($(".ProdCode").val()==null ||$(".ProdCode").val()=="") {
-                alert('Product tidak ditemukan');
+                alert('Produk tidak ditemukan');
                 return false;
             }
 
             // === PRODUCT PRICE ===
             if ($(".ProdHarga").val()==null ||$(".ProdHarga").val()=="") {
-                alert('Product tidak ditemukan harganya');
+                alert('Harga produk tidak ditemukan');
                 return false;
             }
 
@@ -1457,10 +1457,10 @@
             if (current === "-") current = "";
 
             Swal.fire({
-                title: 'Customer',
+                title: 'Pelanggan',
                 input: 'text',
                 inputValue: current,
-                inputPlaceholder: 'Nama customer (opsional)',
+                inputPlaceholder: 'Nama pelanggan (opsional)',
                 showCancelButton: true,
                 confirmButtonText: 'OK',
                 cancelButtonText: 'Batal',
@@ -1536,7 +1536,7 @@
                     renderVariantFromServer(data, item.variants || []);
                 },
                 error: function() {
-                    SweetAlertError("Error", "Failed to load product variant data");
+                    SweetAlertError("Kesalahan", "Gagal memuat data varian produk");
                 }
             });
         }
@@ -1556,7 +1556,7 @@
                 const inputType = header.VarianType === false ? 'radio' : 'checkbox';
                 let minMaxLabel = '';
                 if (header.VarianType === true) {
-                    minMaxLabel = `<small class="text-muted">(min ${header.Minimal}, max ${header.Maximal})</small>`;
+                    minMaxLabel = `<small class="text-muted">(min ${header.Minimal}, maks ${header.Maximal})</small>`;
                 }
 
                 html += `<div class="variant-group"   data-name="${header.VarianName}" data-code="${header.VarianCode}">
@@ -1580,7 +1580,7 @@
         function SaveBillPayment(StatusUpdate){
            
             if (DataMenu.length === 0) {
-                alert("Order masih kosong");
+                alert("Pesanan masih kosong");
                 return;
             
             }
@@ -1616,10 +1616,10 @@
                 },
                 success: function (data) {
                     if(data.success==1){
-                        SweetAlertSuccess("Success",data.msg)
+                        SweetAlertSuccess("Berhasil",data.msg)
                     }
                     else{
-                        SweetAlertError("Failed",data.msg)
+                        SweetAlertError("Gagal",data.msg)
                     }
                     getNewTransNo()
                     DeleteBill()
@@ -1628,7 +1628,7 @@
                     ).hide();
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to Save. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal menyimpan. Silakan coba lagi.');
                 }
             });
         }
@@ -1642,7 +1642,7 @@
                     $(".TransactionCode").text(data)
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load new TransNo.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat No. Transaksi baru.');
                 }
             });
         }
@@ -1664,7 +1664,7 @@
                                 <td class="text-center">
                                     <button class="btn btn-sm btn-primary btn-edit" OnClick='GetDataBillForTransaction("${item.TransCode}")'
                                             data-code="${item.TransCode}">
-                                        Select
+                                        Pilih
                                     </button>
                                 </td>
                             </tr>
@@ -1675,7 +1675,7 @@
                     $('#TransList').html(html);
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load new TransNo.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat No. Transaksi baru.');
                 }
             });
             
@@ -1759,14 +1759,14 @@
                     }
                 },
                 error: function () {
-                    SweetAlertError("Error", "Failed to load transaction");
+                    SweetAlertError("Kesalahan", "Gagal memuat transaksi");
                 }
             });
         }
 
         function ShowModalPayment(){//open modal list bill
             if(parseInt(RemoveAllComma($(".Total").first().text().trim()))==0){
-                SweetAlertError('Failed','Please Fill the bill first');
+                SweetAlertError('Gagal','Silakan isi bill terlebih dahulu');
             }
             else{
                 CloseModalMobile()
@@ -1802,7 +1802,7 @@
                         let $ddl = $('#OtherMethodSelect');
                         $ddl.empty(); // kosongkan dulu
 
-                        $ddl.append('<option value="">-- Pilih Method --</option>');
+                        $ddl.append('<option value="">-- Pilih Metode --</option>');
 
                         $.each(data, function (i, item) {
                             $ddl.append(
@@ -1818,7 +1818,7 @@
 
                     },
                     error: function () {
-                        SweetAlertError('Error', 'Failed to load Product data. Please try again.');
+                        SweetAlertError('Kesalahan', 'Gagal memuat data produk. Silakan coba lagi.');
                     }
                 });
 
@@ -1852,10 +1852,10 @@
 
         function ProcessPayment(){
             if(parseInt($(".TotalPayment").text().split("Rp.")[1].trim())==0){
-                SweetAlertError("Failed","Total Amount can't be zero!")
+                SweetAlertError("Gagal","Total tidak boleh nol!")
             }
             else if(parseInt(RemoveAllComma($(".GrandTotalPayment").val()))==0||$(".GrandTotalPayment").val()==undefined||$(".GrandTotalPayment").val()==""){
-                SweetAlertError("Failed","Total Payment can't be zero! or Empty")
+                SweetAlertError("Gagal","Total Pembayaran tidak boleh nol atau kosong!")
             }
             else if(
             parseInt(
@@ -1864,7 +1864,7 @@
                         RemoveAllComma($(".GrandTotalPayment").val())
                     )
             ){
-                SweetAlertError("Failed","Total Payment can't be smaller than Total Amount!");
+                SweetAlertError("Gagal","Total Pembayaran tidak boleh lebih kecil dari Total!");
             }
             else{
                 SaveBillPayment(1)

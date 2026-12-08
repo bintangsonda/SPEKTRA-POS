@@ -32,7 +32,7 @@ namespace IDS.Web.UI.Areas.GeneralTable.Controllers
         public JsonResult GetData()
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
             JsonResult result = new JsonResult(new { });
 

@@ -163,48 +163,56 @@
 
                             if (hour >= 5 && hour < 12)
                             {
-                                greeting = "Good morning";
+                                greeting = "Selamat pagi";
                                 icon = "☀️";
                                 gradient = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
                             }
                             else if (hour >= 12 && hour < 17)
                             {
-                                greeting = "Good afternoon";
+                                greeting = "Selamat siang";
                                 icon = "🌤️";
                                 gradient = "linear-gradient(135deg, #f6d365 0%, #fda085 100%)";
                             }
                             else if (hour >= 17 && hour < 21)
                             {
-                                greeting = "Good evening";
+                                greeting = "Selamat sore";
                                 icon = "🌅";
                                 gradient = "linear-gradient(135deg, #fa709a 0%, #fee140 100%)";
                             }
                             else
                             {
-                                greeting = "Good night";
+                                greeting = "Selamat malam";
                                 icon = "🌙";
                                 gradient = "linear-gradient(135deg, #141e30 0%, #243b55 100%)";
                             }
                         }
 
-                       <div class="card border-0 shadow-sm mb-3 overflow-hidden"
-     style="background:@gradient; border-radius:10px;">
+                        <!-- Desktop & Tablet -->
+                        <div class="d-none d-md-block">
+                            <div class="card border-0 shadow-sm mb-3 overflow-hidden"
+                                 style="background:@gradient; border-radius:10px;">
 
-    <div class="card-body py-1 px-3 text-white">
-        <div class="d-flex align-items-center justify-content-between">
+                                <div class="card-body py-1 px-3 text-white">
+                                    <div class="d-flex align-items-center justify-content-between">
 
-            <div class="fw-semibold">
-                @greeting, @sUser 👋
-                <span class="small opacity-75 ms-2">Have a great day!</span>
-            </div>
+                                        <div class="fw-semibold">
+                                            @greeting, @sUser 👋
+                                            <span class="small opacity-75 ms-2">Semoga harimu menyenangkan!</span>
+                                        </div>
 
-            <div style="font-size:20px;">
-                @icon
-            </div>
+                                        <div style="font-size:20px;">
+                                            @icon
+                                        </div>
 
-        </div>
-    </div>
-</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="d-md-none me-2">
+                            <span class="fw-semibold">@sUser</span>
+                        </div>
                         <!-- /nama -->
 
                         <ul class="navbar-nav flex-row align-items-center ms-md-auto">
@@ -217,7 +225,7 @@
                                    href="javascript:void(0);"
                                    data-bs-toggle="dropdown">
                                     <i class="icon-base ri ri-sun-line icon-22px theme-icon-active"></i>
-                                    <span class="d-none ms-2" id="nav-theme-text">Toggle theme</span>
+                                    <span class="d-none ms-2" id="nav-theme-text">Ganti tema</span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-theme-text">
                                     <li>
@@ -225,7 +233,7 @@
                                                 class="dropdown-item align-items-center active"
                                                 data-bs-theme-value="light"
                                                 aria-pressed="false">
-                                            <span><i class="icon-base ri ri-sun-line icon-22px me-3" data-icon="sun-line"></i>Light</span>
+                                            <span><i class="icon-base ri ri-sun-line icon-22px me-3" data-icon="sun-line"></i>Terang</span>
                                         </button>
                                     </li>
                                     <li>
@@ -234,7 +242,7 @@
                                                 data-bs-theme-value="dark"
                                                 aria-pressed="true">
                                             <span>
-                                                <i class="icon-base ri ri-moon-clear-line icon-22px me-3" data-icon="moon-clear-line"></i>Dark
+                                                <i class="icon-base ri ri-moon-clear-line icon-22px me-3" data-icon="moon-clear-line"></i>Gelap
                                             </span>
                                         </button>
                                     </li>
@@ -244,7 +252,7 @@
                                                 data-bs-theme-value="system"
                                                 aria-pressed="false">
                                             <span>
-                                                <i class="icon-base ri ri-computer-line icon-22px me-3" data-icon="computer-line"></i>System
+                                                <i class="icon-base ri ri-computer-line icon-22px me-3" data-icon="computer-line"></i>Sistem
                                             </span>
                                         </button>
                                     </li>
@@ -287,7 +295,7 @@
                                     </li>
                                     <li>
                                         <a class="dropdown-item" href="https://spektrarasaeventama.com">
-                                            <i class="icon-base ri ri-user-3-line icon-22px me-3"></i><span class="align-middle">Our Website</span>
+                                            <i class="icon-base ri ri-user-3-line icon-22px me-3"></i><span class="align-middle">Situs Kami</span>
                                         </a>
                                     </li>
 
@@ -298,7 +306,7 @@
                                     <li>
                                         <div class="d-grid px-4 pt-2 pb-1">
                                             <a class="btn btn-sm btn-danger d-flex" href="@Url.Action("Logout", "Login", new { area = "" })">
-                                                <small class="align-middle">Logout</small>
+                                                <small class="align-middle">Keluar</small>
                                                 <i class="icon-base ri ri-logout-box-r-line ms-2 icon-16px"></i>
                                             </a>
                                         </div>
@@ -329,7 +337,7 @@
                                     <script>
                                         document.write(new Date().getFullYear());
                                     </script>
-                                    , made with ❤️ by
+                                    , dibuat dengan ❤️ oleh
                                     <a href="https://spektrarasaeventama.com" target="_blank" class="footer-link fw-medium">Spektra</a>
                                 </div>
                              
@@ -389,7 +397,7 @@
         function ViewLog(data, table) {
 
             if (data == "") {
-                alert("Data did not have log!");
+                alert("Data tidak memiliki log!");
                 return false;
             }
             else {
@@ -405,7 +413,7 @@
                     success: function (result) {
                         $('#PartialSection').empty();
                         $("#PartialSection").html(result);
-                        $("#modalTitle").html("Audit View");
+                        $("#modalTitle").html("Lihat Audit");
                         $("#CreateEditForm").modal('show');
 
                     },
@@ -418,12 +426,12 @@
         // 🔹 Fungsi konfirmasi umum (dengan callback)
         function SweetAlertConfirm(title, text, onConfirm) {
             Swal.fire({
-                title: title || 'Are you sure?',
-                text: text || 'This action cannot be undone!',
+                title: title || 'Apakah Anda yakin?',
+                text: text || 'Tindakan ini tidak dapat dibatalkan!',
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'Cancel',
+                confirmButtonText: 'Ya',
+                cancelButtonText: 'Batal',
                 customClass: {
                     confirmButton: 'btn btn-primary me-3 waves-effect waves-light',
                     cancelButton: 'btn btn-outline-secondary waves-effect'
@@ -440,8 +448,8 @@
         function SweetAlertSuccess(title, text) {
             Swal.fire({
                 icon: 'success',
-                title: title || 'Success',
-                text: text || 'Your request has been completed successfully.',
+                title: title || 'Berhasil',
+                text: text || 'Permintaan Anda telah berhasil diselesaikan.',
                 customClass: {
                     confirmButton: 'btn btn-success waves-effect'
                 },
@@ -453,8 +461,8 @@
         function SweetAlertError(title, text) {
             Swal.fire({
                 icon: 'error',
-                title: title || 'Error',
-                text: text || 'Something went wrong. Please try again.',
+                title: title || 'Kesalahan',
+                text: text || 'Terjadi kesalahan. Silakan coba lagi.',
                 customClass: {
                     confirmButton: 'btn btn-danger waves-effect'
                 },
@@ -465,7 +473,7 @@
         // 🔹 Fungsi loading
         function SweetAlertLoading(text) {
             Swal.fire({
-                title: text || 'Please wait...',
+                title: text || 'Mohon tunggu...',
                 allowOutsideClick: false,
                 didOpen: () => {
                     Swal.showLoading();
@@ -476,8 +484,8 @@
         function SweetAlertSuccessWithCallback(title, text, callback) {
             Swal.fire({
                 icon: 'success',
-                title: title || 'Success',
-                text: text || 'Your request has been completed successfully.',
+                title: title || 'Berhasil',
+                text: text || 'Permintaan Anda telah berhasil diselesaikan.',
                 customClass: {
                     confirmButton: 'btn btn-success waves-effect'
                 },

@@ -28,10 +28,10 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             sHO = _contextAccessor?.HttpContext?.Session.GetString(IDS.Tool.GlobalVariable.SESSION_USER_BRANCH_HO_STATUS);
             _env = env;
         }
-        public JsonResult GetData(DateTime TransDateFrom, DateTime TransDateTo, string TransMethod, string CustName)
+        public JsonResult GetData(DateTime TransDateFrom, DateTime TransDateTo, string TransMethod, string CustName, string Branch)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -50,7 +50,8 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                 int totalRecords = 0; // Total keseluruhan data
                 int totalRecordsShowing = 0; // Total data setelah filter / search
                 TransDateTo = TransDateTo.Date.AddHours(23).AddMinutes(59).AddSeconds(59);
-                List<CashierH> datalist = CashierH.GetData(TransDateFrom,TransDateTo, TransMethod, CustName);
+                Branch = string.IsNullOrEmpty(Branch) ? null : Branch;
+                List<CashierH> datalist = CashierH.GetData(TransDateFrom,TransDateTo, TransMethod, CustName, Branch);
                 if (datalist != null)
                 {
                     totalRecords = datalist.Count;
@@ -118,6 +119,8 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             ViewData["UserID"] = sUser;
             ViewData["MethodList"] = new SelectList(General.Catalog.PaymntMethod.GetMethodList(), "Value", "Text");
             ViewData["CustNameList"] = new SelectList(General.Catalog.Customer.CustList(), "Value", "Text");
+            // Tombol Cancel hanya aktif untuk user group SuAd
+            ViewData["CanCancel"] = string.Equals(sUserGroup, "SuAd", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
             ViewBag.UserMenu = MainMenu;
 
 
@@ -149,6 +152,49 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
 
 
             return View("Create", DataEditTransaction);
+        }
+
+        [HttpPost]
+        public JsonResult CancelTrans(string TransCode)
+        {
+            if (sUser == null)
+                return Json(new { success = 0, msg = "Sesi berakhir, silakan login kembali." });
+
+            // server-side check: hanya group SuAd yang boleh cancel
+            if (!string.Equals(sUserGroup, "SuAd", StringComparison.OrdinalIgnoreCase))
+                return Json(new { success = 0, msg = "Anda tidak memiliki akses untuk membatalkan transaksi." });
+
+            try
+            {
+                int result = 0;
+                using (IDS.DataAccess.SqlServer db = new IDS.DataAccess.SqlServer(true))
+                {
+                    db.CommandText = "CancelTransInv";
+                    db.CommandType = System.Data.CommandType.StoredProcedure;
+                    db.AddParameter("@TransCode", System.Data.SqlDbType.VarChar, TransCode);
+                    db.Open();
+                    db.BeginTransaction();
+                    try
+                    {
+                        result = db.ExecuteNonQuery();
+                        db.CommitTransaction();
+                    }
+                    catch
+                    {
+                        db.RollbackTransaction();
+                        throw;
+                    }
+                    db.Close();
+
+                    if (result > 0)
+                        return Json(new { success = 1, msg = "Transaksi dibatalkan, stok telah dikembalikan." });
+                    return Json(new { success = 0, msg = "Gagal membatalkan transaksi." });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = 0, msg = ex.Message });
+            }
         }
     }
 }

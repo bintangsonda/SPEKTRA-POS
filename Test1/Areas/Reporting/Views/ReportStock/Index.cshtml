@@ -1,13 +1,13 @@
 ﻿@model List<SPOS.Inventory.Stock.StockReportBranch>
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Stock Report";
+    ViewBag.Title = "Laporan Stok";
 
     DateTime reportDate = ViewBag.ReportDate != null ? (DateTime)ViewBag.ReportDate : DateTime.Today;
     string reportBranch = ViewBag.ReportBranch as string ?? "All";
 
     // Label judul: nama branch terpilih atau ALL OUTLET
-    string branchLabel = "ALL OUTLET";
+    string branchLabel = "SEMUA CABANG";
     if (reportBranch != "All" && Model != null && Model.Count > 0 && !string.IsNullOrEmpty(Model[0].BranchName))
     {
         branchLabel = Model[0].BranchName;
@@ -49,7 +49,7 @@
 
         <!-- Header -->
         <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 text-white">Stock Report — Stock Akhir</h5>
+            <h5 class="mb-0 text-white">Laporan Stok — Stok Akhir</h5>
         </div>
 
         <!-- Body -->
@@ -67,9 +67,9 @@
                                name="date"
                                class="form-control flatpickr"
                                value="@reportDate.ToString("yyyy-MM-dd")"
-                               placeholder="Date"
+                               placeholder="Tanggal"
                                autocomplete="off" />
-                        <label for="reportDate">Date</label>
+                        <label for="reportDate">Tanggal</label>
                     </div>
                 </div>
 
@@ -80,18 +80,18 @@
                             ViewData["SelectListBranchCode"] as SelectList,
                             selectedBranch,
                             new { @class = "form-control form-control-sm select2" })
-                        <label for="branch">Branch</label>
+                        <label for="branch">Cabang</label>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4 col-lg-6 d-flex flex-wrap justify-content-end gap-2">
                     <button type="submit" class="btn btn-primary">
-                        <i class="ri ri-search-line me-1"></i> Refresh
+                        <i class="ri ri-search-line me-1"></i> Muat Ulang
                     </button>
                     <button type="submit"
                             class="btn btn-success"
                             formaction="@Url.Action("ExportExcel", "ReportStock", new { area = "Reporting" })">
-                        <i class="ri ri-file-excel-2-line me-1"></i> Export Excel
+                        <i class="ri ri-file-excel-2-line me-1"></i> Ekspor Excel
                     </button>
                 </div>
             </form>
@@ -102,7 +102,7 @@
             @if (branchCount == 0)
             {
                 <div class="text-center text-muted py-4">
-                    No data for this filter.
+                    Tidak ada data untuk filter ini.
                 </div>
             }
             else

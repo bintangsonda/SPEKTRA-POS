@@ -31,7 +31,7 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
         public JsonResult GetData(string DateFromSelected, string DateToSelected, string prodType, string prodCode, string Branch)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -66,7 +66,7 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
                 }
 
                 if (sUser == null)
-                    throw new Exception("You do not have access to access this page");
+                    throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
                 List<SPOS.Inventory.Stock.StockBalance> datalist = new List<SPOS.Inventory.Stock.StockBalance>();
                 if (string.IsNullOrEmpty(prodType))
@@ -163,6 +163,35 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
             ViewBag.UserLogin = sUser.ToString();
 
             return View();
+        }
+
+        public ActionResult RecalculateStock(string dateFrom, string dateTo,string branchCode)
+        {
+            if (sUser == null)
+                return RedirectToAction("index", "Main", new { area = "" });
+
+            IDS.Web.UI.Models.GroupAccessLevel AccessLevel = IDS.Web.UI.Models.GroupAccessLevel.GetFormGroupAccess(sUserGroup ?? "", this.ControllerContext.RouteData.Values["controller"].ToString());
+
+            if (AccessLevel.ReadAccess == -1 || AccessLevel.EditAccess == 0)
+            {
+                return RedirectToAction("error403", "error", new { area = "" });
+            }
+            if(string.IsNullOrEmpty(dateFrom)|| string.IsNullOrEmpty(dateTo) || string.IsNullOrEmpty(branchCode))
+            {
+                return Json(new { msg = "Hitung ulang gagal, terdapat parameter yang kosong!", success = 0 });
+            }
+            DateTime From = Convert.ToDateTime(dateFrom);
+            DateTime To = Convert.ToDateTime(dateTo);
+            if(From> To)
+            {
+                return Json(new { msg = "Hitung ulang gagal, Tanggal Dari tidak boleh lebih besar dari Tanggal Sampai!", success = 0 });
+            }
+            int hasil = StockBalance.RecalculateStock(From, To, branchCode);
+            if (hasil >0)
+            {
+                return Json(new { msg = "Hitung ulang stok berhasil", success = 1 });
+            }
+            return Json(new { msg = "Hitung ulang stok gagal", success = 0 });
         }
     }
 }

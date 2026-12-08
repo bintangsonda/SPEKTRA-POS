@@ -292,7 +292,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                     user.InsUpDelMenu((int)IDS.Tool.PageActivity.Delete, menusCode);
                 }
 
-                return Json("Menu data has been delete successfull");
+                return Json("Data Menu berhasil dihapus");
             }
             catch (Exception ex)
             {

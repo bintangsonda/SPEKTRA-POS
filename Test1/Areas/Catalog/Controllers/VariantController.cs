@@ -28,7 +28,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
         public JsonResult GetData()
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses untuk membuka halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -163,13 +163,13 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         if ((int)FormAction == 1)
                         {
                             if (string.IsNullOrWhiteSpace(dataModal.VarianCode))
-                                return Json(new { msg = "Failed, data is empty!", success = 0 });
+                                return Json(new { msg = "Gagal, data kosong!", success = 0 });
                             else
-                                return Json(new { msg = "New Variant has been save. Variant with Code: " + dataModal.VarianCode, success = 1, sno = dataModal.VarianCode });
+                                return Json(new { msg = "Varian baru berhasil disimpan. Varian dengan Kode: " + dataModal.VarianCode, success = 1, sno = dataModal.VarianCode });
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Variant has been save.", success = 1 });
+                            return Json(new { msg = "Varian berhasil diperbarui.", success = 1 });
                         }
                     }
                     else
@@ -182,7 +182,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
             }
         }
 
@@ -226,9 +226,9 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg = "Failed to Delete Variant Code : " + DataModal.VarianCode, success = 0 });
+                            return Json(new { msg = "Gagal menghapus Varian Kode : " + DataModal.VarianCode, success = 0 });
                         }
-                        return Json(new { msg = "success Delete Data", success = 1 });
+                        return Json(new { msg = "Berhasil menghapus data", success = 1 });
                     }
                     catch (Exception ex)
                     {
@@ -237,12 +237,12 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                    return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 

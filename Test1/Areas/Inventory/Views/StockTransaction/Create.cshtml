@@ -1,7 +1,7 @@
 ﻿@model SPOS.Inventory.Stock.StockTransactionH
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Stock Transaction";
+    ViewBag.Title = "Transaksi Stok";
 }
 
 @section Styles {
@@ -27,7 +27,7 @@
 
         <!-- Header -->
         <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 text-white">Stock Transaction</h5>
+            <h5 class="mb-0 text-white">Transaksi Stok</h5>
         </div>
 
         <!-- Body -->
@@ -45,7 +45,7 @@
                                                 maxlength = 10,
                                                  @disabled = "disabled"
                                                 })
-                        <label>Trans No</label>
+                        <label>No Trans</label>
                     </div>
                 </div>
 
@@ -59,23 +59,23 @@
                                                 new SelectListItem
                                                 {
                                                 Value = "STKIN",
-                                                Text = "Stock In"
+                                                Text = "Stok Masuk"
                                                 },
                                                 new SelectListItem
                                                 {
                                                 Value = "STKAD",
-                                                Text = "Stock Adjust"
+                                                Text = "Penyesuaian Stok"
                                                 },
                                                 new SelectListItem
                                                 {
                                                 Value = "STKTF",
-                                                Text = "Stock Transfer"
+                                                Text = "Transfer Stok"
                                                 }
                                                 },
-                                                "-- Select Transaction --",
+                                                "-- Pilih Transaksi --",
                                                 new { @class = "form-control form-control-sm select2" }
                                                 )
-                        <label>Trans Code</label>
+                        <label>Kode Trans</label>
                     </div>
                 </div>
 
@@ -100,7 +100,7 @@
                                     autocomplete = "off"
                                 }
                             )
-                            <label for="TransDate">Trans Date</label>
+                            <label for="TransDate">Tanggal Trans</label>
                         </div>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                              ViewData["SelectListBranchCode"] as SelectList,
                              new { @class = "form-control form-control-sm select2" }
                          )
-                        <label for="BranchCode">BranchCode</label>
+                        <label for="BranchCode">Cabang</label>
                     </div>
                 </div>
                 <!-- Process -->
@@ -120,14 +120,14 @@
                     <div class="form-floating form-floating-outline">
                         @Html.TextBox(
                             "Process",
-                            Model == null ? "Open" :
-                            Model.Process == 0 ? "Open" :
-                            Model.Process == 1 ? "Processed" :
-                            Model.Process == 2 ? "Cancel" : "-",
+                            Model == null ? "Buka" :
+                            Model.Process == 0 ? "Buka" :
+                            Model.Process == 1 ? "Diproses" :
+                            Model.Process == 2 ? "Batal" : "-",
                             new
                             {
                                 @class = "form-control",
-                                placeholder = "Process",
+                                placeholder = "Proses",
                                 @disabled = "disabled"
                             }
                             )
@@ -153,11 +153,11 @@
                         new
                         {
                             @class = "form-control",
-                            placeholder = "Process Date",
+                            placeholder = "Tanggal Proses",
                             @disabled = "disabled"
                         }
                         )
-                        <label for="ProcessDate">Process Date</label>
+                        <label for="ProcessDate">Tanggal Proses</label>
                     </div>
                 </div>
 
@@ -167,9 +167,9 @@
                         @Html.TextBoxFor(model => model.Remark, new
                                                 {
                             @class = "form-control",
-                                                placeholder = "Remark"
+                                                placeholder = "Catatan"
                                                 })
-                        <label>Remark</label>
+                        <label>Catatan</label>
                     </div>
                 </div>
 
@@ -183,12 +183,12 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">Transaction Details</h5>
+                            <h5 class="mb-0">Detail Transaksi</h5>
 
                             <button type="button"
                                     class="btn btn-primary"
                                     onclick="addDetailRow()">
-                                <i class="ti ti-plus me-1"></i> Add Data
+                                <i class="ti ti-plus me-1"></i> Tambah Data
                             </button>
                         </div>
 
@@ -198,13 +198,13 @@
                                        id="detailTable">
                                     <thead class="table-light">
                                         <tr>
-                                            <th style="width: 80px;">Seq</th>
-                                            <th style="min-width: 180px;">ProdCode</th>
-                                            <th style="width: 150px;">Qty</th>
-                                            <th style="min-width: 200px;">Remark</th>
-                                            <th style="min-width: 180px;" id="thToBranch" class="d-none">To Branch</th>
+                                            <th style="width: 80px;">No</th>
+                                            <th style="min-width: 180px;">Kode Produk</th>
+                                            <th style="width: 150px;">Jumlah</th>
+                                            <th style="min-width: 200px;">Catatan</th>
+                                            <th style="min-width: 180px;" id="thToBranch" class="d-none">Cabang Tujuan</th>
                                             <th style="width: 160px;" class="text-center">
-                                                Action
+                                                Aksi
                                             </th>
                                         </tr>
                                     </thead>
@@ -215,7 +215,7 @@
 
                             <div id="emptyDetailMessage"
                                  class="text-center text-muted py-3">
-                                No detail data. Click Add Data to add a row.
+                                Belum ada detail. Klik Tambah Data untuk menambah baris.
                             </div>
                         </div>
                     </div>
@@ -232,9 +232,9 @@
 
                 <a href="@Url.Action("Create", "StockTransaction", new { area = "Inventory" })"
                    class="btn btn-secondary"
-                   onclick="return confirm('Are you sure you want to create a new transaction? Unsaved changes will be lost.');">
+                   onclick="return confirm('Apakah Anda yakin ingin membuat transaksi baru? Perubahan yang belum disimpan akan hilang.');">
                     <i class="ri ri-reset-left-fill me-1"></i>
-                    Add New
+                    Tambah Baru
                 </a>
 
 
@@ -244,14 +244,14 @@
                             class="btn btn-success SaveInsert"
                             id="btnSaveTransaction">
                         <i class="ri ri-check-fill me-1"></i>
-                        Save
+                        Simpan
                     </button>
                 }
 
                 <a href="@Url.Action("Index", "StockTransaction", new { area = "Inventory" })"
                    class="btn btn-danger">
                     <i class="ri ri-arrow-left-line me-1"></i>
-                    Back
+                    Kembali
                 </a>
 
             </div>
@@ -315,7 +315,7 @@
 
         // Ambil opsi produk
         function getProductOptions(selectedValue = '') {
-            var options = '<option value="">-- Select Product --</option>';
+            var options = '<option value="">-- Pilih Produk --</option>';
 
             productList.forEach(function (item) {
                 options += `<option value="${escapeHtml(item.Value)}"
@@ -342,7 +342,7 @@
 
         // Opsi branch untuk kolom To Branch (kecuali branch asal)
         function getBranchOptions(selectedValue = '', excludeValue = '') {
-            var options = '<option value="">-- Select Branch --</option>';
+            var options = '<option value="">-- Pilih Cabang --</option>';
 
             branchOptions.forEach(function (item) {
                 if (!item.Value || String(item.Value) === 'All') {
@@ -414,12 +414,12 @@
 
             // Sudah ada detail -> konfirmasi dulu
             Swal.fire({
-                title: 'Change Branch?',
-                text: 'Are you sure to change branch? Existing detail data will be cleared.',
+                title: 'Ubah Cabang?',
+                text: 'Apakah Anda yakin ingin mengubah cabang? Data detail yang sudah ada akan dikosongkan.',
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonText: 'Yes',
-                cancelButtonText: 'Cancel',
+                confirmButtonText: 'Ya',
+                cancelButtonText: 'Batal',
                 customClass: {
                     confirmButton: 'btn btn-primary me-3 waves-effect waves-light',
                     cancelButton: 'btn btn-outline-secondary waves-effect'
@@ -456,7 +456,7 @@
                 },
                 error: function (xhr) {
                     console.error('Failed to load product list:', xhr.responseText);
-                    alert('Failed to load product list.');
+                    alert('Gagal memuat daftar produk.');
                 }
             });
         }
@@ -466,7 +466,7 @@
             loadProductList(function () {
 
                 if (productList.length === 0) {
-                    alert('Product list is empty.');
+                    alert('Daftar produk kosong.');
                     return;
                 }
 
@@ -509,19 +509,19 @@
                         <td class="text-center">
                             <button type="button"
                                     class="btn btn-sm btn-success btn-save"
-                                    title="Save">
+                                    title="Simpan">
                                 <i class="ri ri-save-line"></i>
                             </button>
 
                             <button type="button"
                                     class="btn btn-sm btn-warning btn-edit d-none"
-                                    title="Edit">
+                                    title="Ubah">
                                 <i class="ri ri-edit-line"></i>
                             </button>
 
                             <button type="button"
                                     class="btn btn-sm btn-danger btn-delete"
-                                    title="Delete">
+                                    title="Hapus">
                                 <i class="ri ri-delete-bin-line"></i>
                             </button>
                         </td>
@@ -555,30 +555,30 @@
             var toBranch = toBranchSelect.val();
 
             if(prodCode==""||qtyValue==""){
-                alert("Please fill all field!");
+                alert("Lengkapi semua kolom!");
                 return;
             }
 
             // Validasi To Branch khusus Stock Transfer
             if ($("#TransCode").val() === "STKTF") {
                 if (!toBranch) {
-                    alert('Please select To Branch.');
+                    alert('Pilih Cabang Tujuan.');
                     return;
                 }
                 if (String(toBranch) === String($('#BranchCode').val())) {
-                    alert('To Branch cannot be the same as source Branch.');
+                    alert('Cabang Tujuan tidak boleh sama dengan Cabang asal.');
                     return;
                 }
             }
             // Validasi produk
             if (!prodCode) {
-                alert('Please select a product.');
+                alert('Pilih produk.');
                 return;
             }
 
             // Validasi quantity
             if (qtyValue === '' || !Number.isFinite(qty)) {
-                alert('Please enter a valid quantity.');
+                alert('Masukkan jumlah yang valid.');
                 return;
             }
 
@@ -655,7 +655,7 @@
 
         // Delete row
         $(document).on('click', '.btn-delete', function () {
-            if (!confirm('Delete this detail row?')) {
+            if (!confirm('Hapus baris detail ini?')) {
                 return;
             }
 
@@ -703,38 +703,38 @@
                 var toBranch = row.find('.to-branch').val() || '';
 
                 if (!prodCode) {
-                    alert('Please select a product on row ' + (index + 1));
+                    alert('Pilih produk pada baris ' + (index + 1));
                     isValid = false;
                     return false;
                 }
 
                 if (qtyValue === '' || !Number.isFinite(qty)) {
-                    alert('Invalid quantity on row ' + (index + 1));
+                    alert('Jumlah tidak valid pada baris ' + (index + 1));
                     isValid = false;
                     return false;
                 }
 
                 if ($("#TransCode").val()=="STKIN" &&qty<0){
-                    alert('Invalid quantity on row ' + (index + 1));
+                    alert('Jumlah tidak valid pada baris ' + (index + 1));
                     isValid = false;
                     return false;
                 }
 
                 if ($("#TransCode").val() === "STKTF") {
                     if (!toBranch) {
-                        alert('Please select To Branch on row ' + (index + 1));
+                        alert('Pilih Cabang Tujuan pada baris ' + (index + 1));
                         isValid = false;
                         return false;
                     }
 
                     if (String(toBranch) === String($('#BranchCode').val())) {
-                        alert('To Branch cannot be the same as source Branch on row ' + (index + 1));
+                        alert('Cabang Tujuan tidak boleh sama dengan Cabang asal pada baris ' + (index + 1));
                         isValid = false;
                         return false;
                     }
 
                     if (!(qty > 0)) {
-                        alert('Transfer quantity must be greater than zero on row ' + (index + 1));
+                        alert('Jumlah transfer harus lebih besar dari nol pada baris ' + (index + 1));
                         isValid = false;
                         return false;
                     }
@@ -777,13 +777,13 @@
             }
 
             if (data.StockTransactionDetails.length === 0) {
-                alert('Please add at least one detail row.');
+                alert('Tambahkan minimal satu baris detail.');
                 return;
             }
 
             SweetAlertConfirm(
-                'Confirmation',
-                'Are you sure you want to Save this data?',
+                'Konfirmasi',
+                'Apakah Anda yakin ingin menyimpan data ini?',
                 function () {
                     var formData = {};
                     formData['FormAction'] = $("#FormAction").val();
@@ -815,20 +815,20 @@
 
                         success: function (response) {
                             if (response.success) {
-                                alert('Transaction saved successfully.');
+                                alert('Transaksi berhasil disimpan.');
                                if($("#FormAction").val()==1){
                                     $("#TransNo").val(response.sno);
                                         window.location = '@Url.Action("Edit", "StockTransaction", new { area = "Inventory" })'+ '?TransNo=' + encodeURIComponent(response.sno);
                                }
                                 
                             } else {
-                                alert(response.message || 'Failed to save transaction.');
+                                alert(response.message || 'Gagal menyimpan transaksi.');
                             }
                         },
 
                         error: function (xhr) {
                             console.error(xhr.responseText);
-                            alert('An error occurred while saving the transaction.');
+                            alert('Terjadi kesalahan saat menyimpan transaksi.');
                         }
                     });
                 }
@@ -891,19 +891,19 @@
                             <td class="text-center">
                                 <button type="button"
                                         class="btn btn-sm btn-success btn-save d-none"
-                                        title="Save">
+                                        title="Simpan">
                                     <i class="ri ri-save-line"></i>
                                 </button>
 
                                 <button type="button"
                                         class="btn btn-sm btn-warning btn-edit"
-                                        title="Edit">
+                                        title="Ubah">
                                     <i class="ri ri-edit-line"></i>
                                 </button>
 
                                 <button type="button"
                                         class="btn btn-sm btn-danger btn-delete"
-                                        title="Delete">
+                                        title="Hapus">
                                     <i class="ri ri-delete-bin-line"></i>
                                 </button>
                             </td>

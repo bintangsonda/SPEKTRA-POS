@@ -159,7 +159,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                 string checkUser = AppCode.clsMenuRequest.CheckUserApproval(requestID);
                 if (!string.IsNullOrEmpty(checkUser))
                 {
-                    return Json(new { Message = "This Approval Data has been updated by another user! Last Updated by " + checkUser });
+                    return Json(new { Message = "Data Persetujuan ini telah diubah oleh user lain! Terakhir diubah oleh " + checkUser });
                 }
                 //End Jeremi
 
@@ -171,9 +171,9 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                     //{
                     //    return Json(new { Message = "Success Update Data" });
                     //}
-                    return Json(new { Message = "Success Update Data" });
+                    return Json(new { Message = "Berhasil Update Data" });
                 }
-                return Json(new { Message = "Error update data, please contact your administrator" });
+                return Json(new { Message = "Gagal update data, silakan hubungi administrator Anda" });
             }
             catch(Exception ex)
             {

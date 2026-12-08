@@ -2,7 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "User Group List";
+    ViewBag.Title = "Daftar Grup Pengguna";
 }
 
 
@@ -61,12 +61,12 @@
 
 
     <div class="alert alert-solid-success" role="alert">
-        This is a success solid alert — check it out!
+        Ini adalah pemberitahuan berhasil — periksa!
     </div>
     <!-- Users List Table -->
     <div class="card">
         <div class="card-header border-bottom">
-            <h5 class="card-title mb-0">User Group</h5>
+            <h5 class="card-title mb-0">Grup Pengguna</h5>
             <div class="d-flex justify-content-between align-items-center row gx-5 pt-4 gap-5 gap-md-0">
                 <div class="col-md-4 user_role"></div>
                 <div class="col-md-4 user_plan"></div>
@@ -77,12 +77,12 @@
             <table id="tableData" class="datatables-users table table-sm">
                 <thead>
                     <tr>
-                        <th>User Group Code</th>
-                        <th>User Group Name</th>
-                        <th>User Group Parent</th>
-                        <th>Operator ID</th>
-                        <th>Last Update</th>
-                        <th>Actions</th>
+                        <th>Kode Grup Pengguna</th>
+                        <th>Nama Grup Pengguna</th>
+                        <th>Induk Grup Pengguna</th>
+                        <th>ID Operator</th>
+                        <th>Pembaruan Terakhir</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
             </table>
@@ -92,11 +92,11 @@
              id="offcanvasAddUser"
              aria-labelledby="offcanvasAddUserLabel">
             <div class="offcanvas-header border-bottom">
-                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Add User</h5>
+                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Tambah Pengguna</h5>
                 <button type="button"
                         class="btn-close text-reset"
                         data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
+                        aria-label="Tutup"></button>
             </div>
             @* <div class="offcanvas-body mx-0 flex-grow-0 h-100">
             @using (Html.BeginForm(null, null, FormMethod.Get, new { @id = "formCreateEdit" }))
@@ -297,8 +297,8 @@
                 "language":
                 {
                     "search": "",
-                    "searchPlaceholder": "Search...",
-                    "emptyTable": "No record found.",
+                    "searchPlaceholder": "Cari...",
+                    "emptyTable": "Tidak ada data ditemukan.",
                     "processing": "<div class='overlay custom-loader-background' style='background: transparent !important;'><i class='fa fa-spinner fa-spin custom-loader-color' style='font-size:30px;color:#2196F3'></i></div>"
                 },
                 "processing": "true",
@@ -312,11 +312,11 @@
                                     {
                                         extend: 'collection',
                                         className: 'btn btn-outline-secondary dropdown-toggle waves-effect',
-                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Export</span></span>',
+                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Ekspor</span></span>',
                                         buttons: [
                                             {
                                                 extend: 'print',
-                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Print</span>`,
+                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Cetak</span>`,
                                                 exportOptions: {
                                                     columns: [0,1,2,3,4],
                                                     format: {
@@ -414,7 +414,7 @@
                                             },
                                             {
                                                 extend: 'copy',
-                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Copy`,
+                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Salin`,
                                                 exportOptions: {
                                                     columns: [0,1,2,3,4],
                                                     format: {
@@ -444,14 +444,14 @@
                         features: [
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari Pengguna',
                                     text: '_INPUT_'
                                 }
                             },
                             {
                                 buttons: [
                                     {
-                                        text: '<i class="icon-base ri ri-add-line icon-sm me-0 me-sm-2 d-sm-none d-inline-block"></i><span class="d-none d-sm-inline-block">Add New User</span>',
+                                        text: '<i class="icon-base ri ri-add-line icon-sm me-0 me-sm-2 d-sm-none d-inline-block"></i><span class="d-none d-sm-inline-block">Tambah Baru Pengguna</span>',
                                         className: 'add-new btn btn-primary',
                                         attr: {
                                             'data-bs-toggle': 'offcanvas',
@@ -477,7 +477,7 @@
                     }
                 },
                 "serverSide": "true",
-                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "All"]],
+                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "Semua"]],
                 "pageLength": 10,
                 "ajax":
                 {
@@ -514,8 +514,8 @@
                           <i class="icon-base ri ri-more-2-line icon-md"></i>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end m-0">
-                          <a href="javascript:;" class="dropdown-item">Edit</a>
-                          <a href="javascript:;" class="dropdown-item">Suspend</a>
+                          <a href="javascript:;" class="dropdown-item">Ubah</a>
+                          <a href="javascript:;" class="dropdown-item">Tangguhkan</a>
                         </div>
                       </div>`;
                         }
@@ -536,7 +536,7 @@
                     $('#PartialSection').empty();
                     $("#PartialSection").html(result);
                     //$("form#formCreateEdit")[0].reset();
-                    $("#modalTitle").html("Create Data");
+                    $("#modalTitle").html("Buat Data");
                     $("#CreateEditForm").modal('show');
                     $('.select2DDList').select2();
                 },
@@ -569,7 +569,7 @@
                         $('#loadingModal').modal('hide');
                         $('#PartialSection').empty();
                         $("#PartialSection").html(result);
-                        $("#modalTitle").html("Edit Data");
+                        $("#modalTitle").html("Ubah Data");
                         $("#GroupCode").attr('readonly', 'true');
                         $("#CreateEditForm").modal('show');
                         $('.select2DDList').select2();
@@ -581,7 +581,7 @@
                 });
             }
             else {
-                alert("Please select data to be edit");
+                alert("Silakan pilih data yang akan diubah");
             }
         }
 
@@ -595,7 +595,7 @@
             var tblData_ = tbl_.rows('.selected').data();
             var tblDatalength_ = tblData_.length;
             if (tblDatalength_ <= 0) {
-                NoAccessModal("You Must Be Selected First!");
+                NoAccessModal("Anda harus memilih data terlebih dahulu!");
                 return;
             }
 
@@ -657,7 +657,7 @@
             var $chkbox_checked = $('tbody input[type="checkbox"]:checked', $table);
             var chkbox_select_all = $('thead input[name="select_all"]', $table).get(0);
             if ($chkbox_checked.length === 0) {
-                NoAccessModal("You Must Be Selected First!");
+                NoAccessModal("Anda harus memilih data terlebih dahulu!");
                 return
             }
 
@@ -720,7 +720,7 @@
           var selRow = tbl_.rows('.selected').data();
 
             if (selRow == null || selRow == 'undefined' || selRow.length == 0) {
-                alert("Please select the data you want to delete");
+                alert("Silakan pilih data yang ingin dihapus");
                 return false;
             }
 
@@ -732,7 +732,7 @@
                 dataCollection += '[' + row["GroupCode"] + '] - ' + row["GroupName"] + "\n";
             })
 
-            var answer = confirm("You are about to delete data:\n" + dataCollection + "\nAre you sure want to delete the data ?");
+            var answer = confirm("Anda akan menghapus data:\n" + dataCollection + "\nApakah Anda yakin ingin menghapus data ini?");
 
 
 
@@ -746,7 +746,7 @@
                         success: function (respond) {
                             switch (respond) {
                                 case "NoAccess":
-                                    alert("No Access");
+                                    alert("Tidak ada akses");
                                     break;
                                 case "Success":
                                     RefreshUserGroup();

@@ -32,7 +32,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
         public JsonResult GetData()
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses untuk membuka halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -155,13 +155,13 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         if ((int)FormAction == 1)
                         {
                             if (string.IsNullOrWhiteSpace(dataModal.CategoriesCode))
-                                return Json(new { msg = "Failed, data is empty!", success = 0 });
+                                return Json(new { msg = "Gagal, data kosong!", success = 0 });
                             else
-                                return Json(new { msg = "New Category has been save. Category with Code: " + dataModal.CategoriesCode, success = 1, sno = dataModal.CategoriesCode });
+                                return Json(new { msg = "Kategori baru berhasil disimpan. Kategori dengan Kode: " + dataModal.CategoriesCode, success = 1, sno = dataModal.CategoriesCode });
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Category has been save.",success=1 });
+                            return Json(new { msg = "Kategori berhasil diperbarui.",success=1 });
                         }
                     }
                     else
@@ -174,7 +174,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0});
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0});
             }
         }
 
@@ -215,9 +215,9 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg= "Failed to Delete Categories No : " + DataModal.CategoriesCode,success=0});
+                            return Json(new { msg= "Gagal menghapus Kategori No : " + DataModal.CategoriesCode,success=0});
                         }
-                        return Json(new { msg = "success Delete Data", success = 1 });
+                        return Json(new { msg = "Berhasil menghapus data", success = 1 });
                     }
                     catch (Exception ex)
                     {
@@ -226,12 +226,12 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0});
+                    return Json(new { msg = "Gagal! Mode tidak valid!", success = 0});
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 

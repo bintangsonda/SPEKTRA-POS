@@ -2,7 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Menu Generator";
+    ViewBag.Title = "Generator Menu";
 }
 
 @section Styles{
@@ -35,7 +35,7 @@
                                         }
                                         else
                                         {
-                                            <a href="#" class="btn btn-sm btn-primary" onclick="NoAccessModal('You dont have access to create new country. Please contact your administrator.')">
+                                            <a href="#" class="btn btn-sm btn-primary" onclick="NoAccessModal('Anda tidak memiliki akses untuk membuat data baru. Silakan hubungi administrator Anda.')">
                                                 <i class="fas fa-plus"></i>
                                             </a>
                                         }
@@ -51,7 +51,7 @@
                                         }
                                         else
                                         {
-                                            <a class="btn btn-sm btn-info" onclick="NoAccessModal('You dont have access to create new country. Please contact your administrator.')" disabled="disabled">
+                                            <a class="btn btn-sm btn-info" onclick="NoAccessModal('Anda tidak memiliki akses untuk membuat data baru. Silakan hubungi administrator Anda.')" disabled="disabled">
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                         }
@@ -85,13 +85,13 @@
                                         <thead>
                                             <tr>
                                                 <th></th>
-                                                <th>Menu Number</th>
-                                                <th>Menu Code</th>
-                                                <th>Menu Project ID</th>
-                                                <th>Menu Level</th>
-                                                <th>Menu Name</th>
-                                                <th>Menu Url</th>
-                                                <th>Menu Tooltip</th>
+                                                <th>Nomor Menu</th>
+                                                <th>Kode Menu</th>
+                                                <th>ID Project Menu</th>
+                                                <th>Level Menu</th>
+                                                <th>Nama Menu</th>
+                                                <th>Url Menu</th>
+                                                <th>Tooltip Menu</th>
                                             </tr>
                                         </thead>
                                     </table>
@@ -161,14 +161,14 @@
                 "language":
                 {
                     "search": "",
-                    "searchPlaceholder": "Search...",
-                    "emptyTable": "No record found.",
+                    "searchPlaceholder": "Cari...",
+                    "emptyTable": "Tidak ada data ditemukan.",
                     "processing": "<div class='overlay custom-loader-background' style='background: transparent !important;'><i class='fa fa-spinner fa-spin custom-loader-color' style='font-size:30px;color:#2196F3'></i></div>"
                 },
                 "processing": "true",
                 "order": [[1, "asc"]],
                 "serverSide": "true",
-                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "All"]],
+                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "Semua"]],
                 "pageLength": 10,
                 "ajax":
                 {
@@ -208,7 +208,7 @@
                     //$("form#formCreateEdit")[0].reset();
                     $("#txtMenuCode").prop('readonly', true);
                     $("#txtMenuCode").val('Auto');
-                    $("#modalTitle").html("Create Data");
+                    $("#modalTitle").html("Tambah Data");
                     $("#CreateEditForm").modal('show');
                 },
                 error: function (result, respond, err) {
@@ -246,7 +246,7 @@
                         }
                         ClearHtml('AlertMenuGenerator');
                         $("#AlertMenuGenerator").html(result);
-                        $("#modalTitle").html("Edit Data");
+                        $("#modalTitle").html("Ubah Data");
                         $("#CreateEditForm").modal('show');
 
                         $("#cboProject").attr('disabled', 'true');
@@ -260,7 +260,7 @@
                 });
             }
             else {
-                NoAccessModal("Please select data to be edit");
+                NoAccessModal("Silakan pilih data yang akan diubah");
             }
         }
 
@@ -269,7 +269,7 @@
             var selRow = tbl_.rows('.selected').data();
             
             if (selRow == null || selRow == 'undefined' || selRow.length == 0) {
-                NoAccessModal("Please select the data you want to delete");
+                NoAccessModal("Silakan pilih data yang akan dihapus");
                 return false;
             }
             
@@ -279,7 +279,7 @@
                 MenuName: selRow[0].MenuName
             };
           
-            var msg = "You are about to delete data:\n" + JSON.stringify(data) + "\nAre you sure want to delete the data ?";
+            var msg = "Anda akan menghapus data:\n" + JSON.stringify(data) + "\nApakah Anda yakin ingin menghapus data tersebut ?";
             var truefalse = "returns_";
             var hsl = ConfirmsModal(msg, truefalse);
             $(IDSMsgBox()).on(on_confirm(), function () {
@@ -294,7 +294,7 @@
                         success: function (respond) {
                             switch (respond.status) {
                                 case "Error":
-                                    NoAccessModal("Samething Wrong!!");
+                                    NoAccessModal("Terjadi Kesalahan!!");
                                     break;
                                 case "Success":
                                     RefreshMenuGenerator();

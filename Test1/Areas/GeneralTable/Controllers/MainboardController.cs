@@ -31,20 +31,48 @@ namespace IDS.Web.UI.Controllers
 
             var branch = sBranchCode;
 
-            var branchList = IDS.GeneralTable.Branch.GetBranchForDatasource();
+            // Pengguna non-super admin tetap dikunci ke cabangnya sendiri.
+            bool isAdmin = sUserGroup == "SuAd";
+            if (!isAdmin)
+            {
+                branchCode = branch;
+            }
 
-            if (sUserGroup != "SuAd")
+            // Awal dibuka (belum ada pilihan) → pakai cabang dari session.
+            // Pilihan "All" = semua cabang.
+            // Selain itu, pakai cabang yang dipilih user (jangan ditimpa).
+            if (string.IsNullOrWhiteSpace(branchCode))
+            {
+                branchCode = branch;
+            }
+            else if (branchCode == "All")
+            {
+                branchCode = "";
+            }
+
+            var branchList = IDS.GeneralTable.Branch.GetBranchForDatasource();
+            branchList.Insert(0, new SelectListItem
+            {
+                Value = "All",
+                Text = "Semua"
+            });
+            if (!isAdmin)
             {
                 branchList = branchList
                     .Where(x => x.Value == branch)
                     .ToList();
             }
 
+            // Dropdown menampilkan cabang yang sedang dipakai datanya.
+            string selectedBranch = branchCode == ""
+                ? "All"
+                : branchCode;
+
             ViewData["SelectListBranchCode"] = new SelectList(
                 branchList,
                 "Value",
                 "Text",
-                branch
+                selectedBranch
             );
             ViewBag.UserMenu = MainMenu;
 
@@ -63,10 +91,7 @@ namespace IDS.Web.UI.Controllers
 
                 from = to;
             }
-            if (branchCode == "All")
-            {
-                branchCode = "";
-            }
+
             // Ambil data dashboard dari class.
             SalesDashboard dashboard =
                 SalesDashboard.GetDashboard(

@@ -1,7 +1,7 @@
 ﻿@model SPOS.Inventory.Stock.StockTransactionH  
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Stock Transaction";
+    ViewBag.Title = "Transaksi Stok";
 }
 @section Styles {
     <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
@@ -92,7 +92,7 @@
                                 placeholder = "dd/mmm/yyyy"
                         }
                     )
-                    <label for="DateFrom">From</label>
+                    <label for="DateFrom">Dari</label>
                 </div>
                 </div>
 
@@ -109,7 +109,7 @@
                             placeholder = "dd/mmm/yyyy"
                         }
                     )
-                    <label for="DateTo">To</label>
+                    <label for="DateTo">Sampai</label>
 
                     </div>
                 </div>
@@ -120,7 +120,7 @@
                         @Html.DropDownList(
                             "Cabang",
                             ViewData["SelectListBranchCode"] as SelectList,
-                            "All",
+                            "Semua",
                             new { @class = "form-control form-control-sm select2" }
                         )
                         <label for="Cabang">Cabang</label>
@@ -141,15 +141,15 @@
             <table id="tableData" class="datatables-custom table table-responsive table-sm w-100">
                 <thead>
                     <tr>
-                        <th>Action</th>
-                        <th>Trans No</th>
-                        <th>Trans Code</th>
-                        <th>Trans Date</th>
-                        <th>Outlet</th>
+                        <th>Aksi</th>
+                        <th>No Trans</th>
+                        <th>Kode Trans</th>
+                        <th>Tanggal Trans</th>
+                        <th>Cabang</th>
                         <th>Status</th>
-                        <th>Status Date</th>
+                        <th>Tanggal Status</th>
                         <th>Operator ID</th>
-                        <th>Last Update</th>
+                        <th>Terakhir Diperbarui</th>
                     </tr>
                 </thead>
             </table>
@@ -264,13 +264,13 @@
 
                             switch (parseInt(data)) {
                                 case 0:
-                                    return '<span class="badge bg-success">Open</span>';
+                                    return '<span class="badge bg-success">Buka</span>';
                                 case 1:
-                                    return '<span class="badge bg-primary">Process</span>';
+                                    return '<span class="badge bg-primary">Diproses</span>';
                                 case 2:
-                                    return '<span class="badge bg-danger">Cancel</span>';
+                                    return '<span class="badge bg-danger">Batal</span>';
                                 default:
-                                    return '<span class="badge bg-secondary">Unknown</span>';
+                                    return '<span class="badge bg-secondary">Tidak diketahui</span>';
                             }
                         }
                     },
@@ -291,7 +291,7 @@
                 columnDefs: [
                     {
                         targets: [0],
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
@@ -349,8 +349,8 @@
                         features: [
                             {
                                 pageLength: {
-                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                         ]
@@ -362,7 +362,7 @@
                                     {
                                         text: `
                                             <i class="icon-base ri ri-add-line icon-sm me-0 d-inline-block"></i>
-                                            <span class="d-none d-sm-inline-block">Add</span>
+                                            <span class="d-none d-sm-inline-block">Tambah</span>
                                         `,
                                         className: 'btn add-new me-2 d-flex align-items-center',  // 🔥 warna + jarak kanan + center
                                         action: function (e, dt, node, config) {
@@ -377,7 +377,7 @@
                                     {
                                         text: `
                                             <i class="icon-base ri ri-check-line icon-sm me-0 d-inline-block"></i>
-                                            <span class="d-none d-sm-inline-block">Process</span>
+                                            <span class="d-none d-sm-inline-block">Proses</span>
                                         `,
                                         className: 'btn btn-process add-new me-2 d-flex align-items-center',
 
@@ -400,14 +400,14 @@
                                           
 
                                             if (transNos.length === 0) {
-                                                alert('Please select at least one transaction.');
+                                                alert('Pilih minimal satu transaksi.');
                                                 return;
                                             }
 
 
                                              SweetAlertConfirm(
-                                            'Confirmation',
-                                            'Are you sure you want to Save this data?',
+                                            'Konfirmasi',
+                                            'Apakah Anda yakin ingin menyimpan data ini?',
                                             function () {
                                                     $.ajax({
                                                         url: '@Url.Action("Process", "StockTransaction", new { Area = "Inventory" })',
@@ -426,7 +426,7 @@
                                                             }
                                                         },
                                                         error: function (xhr) {
-                                                            alert('Failed to process transactions.');
+                                                            alert('Gagal memproses transaksi.');
                                                             console.error(xhr.responseText);
                                                         }
                                                     });
@@ -443,7 +443,7 @@
                                     {
                                         text: `
                                             <i class="icon-base ri ri-close-line icon-sm me-0 d-inline-block"></i>
-                                            <span class="d-none d-sm-inline-block">Cancel</span>
+                                            <span class="d-none d-sm-inline-block">Batal</span>
                                         `,
                                         className: 'btn btn-cancel add-new me-2 d-flex align-items-center',
 
@@ -466,13 +466,13 @@
                                             }
                                           
                                             if (transNos.length === 0) {
-                                                alert('Please select at least one transaction.');
+                                                alert('Pilih minimal satu transaksi.');
                                                 return;
                                             }
 
                                              SweetAlertConfirm(
-                                            'Confirmation',
-                                            'Are you sure you want to Save this data?',
+                                            'Konfirmasi',
+                                            'Apakah Anda yakin ingin menyimpan data ini?',
                                             function () {
                                                     $.ajax({
                                                         url: '@Url.Action("Process", "StockTransaction", new { Area = "Inventory" })',
@@ -491,7 +491,7 @@
                                                             }
                                                         },
                                                         error: function (xhr) {
-                                                            alert('Failed to process transactions.');
+                                                            alert('Gagal memproses transaksi.');
                                                             console.error(xhr.responseText);
                                                         }
                                                     });
@@ -506,7 +506,7 @@
                        
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari...',
                                     text: '_INPUT_'
                                 }
                             },
@@ -548,12 +548,12 @@
                 const code = $(this).data('code');
                 const status = $(this).data('status');
                 if(status!=0){
-                    alert("delete failed, please select Open Status Data");
+                    alert("Gagal menghapus, pilih data dengan status Buka");
                     return false;
                 }
                 SweetAlertConfirm(
-                    'Delete Confirmation',
-                    'Are you sure you want to delete this data, Trans No:' + code,
+                    'Konfirmasi Hapus',
+                    'Apakah Anda yakin ingin menghapus data ini, No Trans: ' + code,
                     function () {
                         var a = document.getElementById('loading');
                         a.style.display = "block";
@@ -571,19 +571,19 @@
                                 a.style.display = "none";
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                             },
                             error: function (respond, xhr, msg) {
                                 a.style.display = "none";
-                                SweetAlertError('Failed!', respond);
+                                SweetAlertError('Gagal!', respond);
                             }
                         })
                     }
@@ -593,7 +593,7 @@
 
         $("#btnAddNew").on('click',function(){
             ClearModal();
-            $("#defferedAmmortizeLabel").text("Add Stock Transaction")
+            $("#defferedAmmortizeLabel").text("Tambah Transaksi Stok")
             $("#CategoriesCode").prop("disabled",false)
             $("#FormAction").val(1)
         })
@@ -604,12 +604,12 @@
                 const name = $("#CategoriesName").val();
                 const branch=$("#BranchCode").val();
                 if(code==null||name==null){
-                    SweetAlertError('Failed!', "Category Name & Category Code is Mandatory!");
+                    SweetAlertError('Gagal!', "Nama Kategori & Kode Kategori wajib diisi!");
                     return false;
                 }
                 SweetAlertConfirm(
-                    'Confirmation',
-                    'Are you sure you want to Save this data, Transaction No:' + code,
+                    'Konfirmasi',
+                    'Apakah Anda yakin ingin menyimpan data ini, No Transaksi: ' + code,
                     function () {
                         var a = document.getElementById('loading');
                         a.style.display = "block";
@@ -628,25 +628,25 @@
                                 a.style.display = "none";
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                     $("#FormAction").val('2');
                                     $("#CategoriesCode").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Stock Transaction")
+                                    $("#defferedAmmortizeLabel").text("Ubah Transaksi Stok")
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                      $("#FormAction").val('2');
                                     $("#CategoriesCode").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Stock Transaction")
+                                    $("#defferedAmmortizeLabel").text("Ubah Transaksi Stok")
                                 }
                             },
                             error: function (respond, xhr, msg) {
                                 a.style.display = "none";
-                                SweetAlertError('Failed!', respond.msg);
+                                SweetAlertError('Gagal!', respond.msg);
                             }
                         })
                     }

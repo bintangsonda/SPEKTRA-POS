@@ -2,7 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Menu List";
+    ViewBag.Title = "Daftar Menu";
 }
 
 @section Styles {
@@ -40,26 +40,26 @@
 
                     if (Convert.ToInt32(ViewData["Page.Edit"]) == 1)
                     {
-                        <a class="btn btn-sm btn-info" title="Edit Menu" onclick="LoadEditForm()">
+                        <a class="btn btn-sm btn-info" title="Ubah Menu" onclick="LoadEditForm()">
                             <i class="fas fa-edit"></i>
                         </a>
                     }
                     else
                     {
-                        <a class="btn btn-sm btn-info" title="Edit Menu" onclick="NoAccess()" disabled="disabled">
+                        <a class="btn btn-sm btn-info" title="Ubah Menu" onclick="NoAccess()" disabled="disabled">
                             <i class="fas fa-edit"></i>
                         </a>
                     }
 
                     if (Convert.ToInt32(ViewData["Page.Delete"]) == 1)
                     {
-                        <a onclick="Delete()" class="btn btn-sm btn-danger" title="Delete Menu" href="#">
+                        <a onclick="Delete()" class="btn btn-sm btn-danger" title="Hapus Menu" href="#">
                             <i class="fas fa-trash"></i>
                         </a>
                     }
                     else
                     {
-                        <a onclick="Delete()" class="btn btn-sm btn-danger" title="Delete Menu" href="#">
+                        <a onclick="Delete()" class="btn btn-sm btn-danger" title="Hapus Menu" href="#">
                             <i class="fas fa-trash"></i>
                         </a>
                     }
@@ -75,17 +75,17 @@
         <thead>
             <tr>
                 <th></th>
-                <th>Number</th>
-                <th>Code</th>
+                <th>Nomor</th>
+                <th>Kode</th>
                 <th>Project</th>
                 <th>Level</th>
-                <th>Name</th>
+                <th>Nama</th>
                 <th>Url</th>
                 <th>Tooltip</th>
                 <th>Controller</th>
                 <th>Area</th>
-                <th>Operator ID</th>
-                <th>Last Update</th>
+                <th>ID Operator</th>
+                <th>Update Terakhir</th>
             </tr>
         </thead>
     </table>
@@ -141,7 +141,7 @@
                     }
                 ],
                 "order": [[1, "asc"]],
-                "lengthMenu": [[1, 10, 25, 50, -1], [1, 10, 25, 50, "All"]],
+                "lengthMenu": [[1, 10, 25, 50, -1], [1, 10, 25, 50, "Semua"]],
                 "pageLength": 10,
                 "columnDefs": [
                 {
@@ -234,7 +234,7 @@
                     $('#PartialSection').empty();
                     $("#PartialSection").html(result);
                     //$("form#formCreateEdit")[0].reset();
-                    $("#modalTitle").html("Create Data");
+                    $("#modalTitle").html("Tambah Data");
                     $("#CreateEditForm").modal('show');
                 },
                 error: function (status) {
@@ -263,7 +263,7 @@
                         $('#loadingModal').modal('hide');
                         $('#PartialSection').empty();
                         $("#PartialSection").html(result);
-                        $("#modalTitle").html("Edit Data");
+                        $("#modalTitle").html("Ubah Data");
 
 
                         $("#CreateEditForm").modal('show');
@@ -275,7 +275,7 @@
                 });
             }
             else {
-                alert("Please select data to be edit");
+                alert("Silakan pilih data yang akan diubah");
             }
         }
 
@@ -284,7 +284,7 @@
             var selRow = table.rows('.selected').data();
 
             if (selRow == null || selRow == 'undefined' || selRow.length == 0) {
-                alert("Please select the data you want to delete");
+                alert("Silakan pilih data yang akan dihapus");
                 return false;
             }
 
@@ -296,7 +296,7 @@
                 dataCollection += '[' + row["MenuCode"] + '] - ' + row["MenuName"] + "\n";
             })
 
-            var answer = confirm("You are about to delete data:\n" + dataCollection + "\nAre you sure want to delete the data ?");
+            var answer = confirm("Anda akan menghapus data:\n" + dataCollection + "\nApakah Anda yakin ingin menghapus data tersebut ?");
 
             if (answer) {
                 if (dataCollection.length > 0) {
@@ -308,7 +308,7 @@
                         success: function (respond) {
                             switch (respond) {
                                 case "NoAccess":
-                                    alert("No Access");
+                                    alert("Tidak Ada Akses");
                                     break;
                                 case "Success":
                                     LoadData();

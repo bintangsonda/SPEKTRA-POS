@@ -35,7 +35,7 @@ namespace SPOS.Web.UI.Areas.GeneralTable.Controllers
         public JsonResult GetData()
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -161,17 +161,17 @@ namespace SPOS.Web.UI.Areas.GeneralTable.Controllers
                         if ((int)FormAction == 1)
                         {
                             if (string.IsNullOrWhiteSpace(dataModal.BranchCode))
-                                return Json(new { msg = "Failed, data is empty!", success = 0 });
+                                return Json(new { msg = "Gagal, data kosong!", success = 0 });
                             else
-                                return Json(new { msg = "New Outlet has been save. Outlet with Code: " + dataModal.BranchCode, success = 1, sno = dataModal.BranchCode });
+                                return Json(new { msg = "Outlet baru berhasil disimpan. Kode Outlet: " + dataModal.BranchCode, success = 1, sno = dataModal.BranchCode });
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Outlet has been save.", success = 1 });
+                            return Json(new { msg = "Perubahan Outlet berhasil disimpan.", success = 1 });
                         }
                     }
                     else
-                        throw new Exception("Error");
+                        throw new Exception("Kesalahan");
                 }
                 catch (Exception ex)
                 {
@@ -180,7 +180,7 @@ namespace SPOS.Web.UI.Areas.GeneralTable.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal, mode tidak valid!", success = 0 });
             }
         }
 
@@ -221,9 +221,9 @@ namespace SPOS.Web.UI.Areas.GeneralTable.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg = "Failed to Delete Outlet No : " + DataModal.BranchCode, success = 0 });
+                            return Json(new { msg = "Gagal menghapus Outlet No: " + DataModal.BranchCode, success = 0 });
                         }
-                        return Json(new { msg = "success Delete Data", success = 1 });
+                        return Json(new { msg = "Data berhasil dihapus", success = 1 });
                     }
                     catch (Exception ex)
                     {
@@ -232,12 +232,12 @@ namespace SPOS.Web.UI.Areas.GeneralTable.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                    return Json(new { msg = "Gagal, mode tidak valid!", success = 0 });
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal, mode tidak valid!" });
             }
         }
 

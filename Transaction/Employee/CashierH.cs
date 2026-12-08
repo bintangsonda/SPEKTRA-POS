@@ -34,13 +34,13 @@ namespace Transaction.Employee
         public DateTime LastUpdate { get; set; }
         public List<CashierD> Details { get; set; }
 
-        public static List<CashierH> GetData(DateTime TransDateFrom, DateTime TransDateTo,string TransMethod,string CustName)
+        public static List<CashierH> GetData(DateTime TransDateFrom, DateTime TransDateTo,string TransMethod,string CustName, string Branch)
         {
             List<CashierH> list = null;
 
             using (SqlServer db = new SqlServer())
             {
-                db.CommandText = "select * from TransInvH where TransDate >=@TransDateFrom and TransDate <=@TransDateTo and TransPayMtd like isnull(@TransMethod,'%') and ( @CustName IS NULL OR CustID LIKE @CustName ) and Status=1";
+                db.CommandText = "select * from TransInvH where TransDate >=@TransDateFrom and TransDate <=@TransDateTo and TransPayMtd like isnull(@TransMethod,'%') and ( @CustName IS NULL OR CustID LIKE @CustName ) and ( @Branch IS NULL OR BranchCode = @Branch ) and Status in (1,2)";
                 db.AddParameter("@TransDateFrom", System.Data.SqlDbType.DateTime, TransDateFrom);
                 db.AddParameter("@TransDateTo", System.Data.SqlDbType.DateTime, TransDateTo);
                 if(string.IsNullOrEmpty(TransMethod))
@@ -51,6 +51,10 @@ namespace Transaction.Employee
                     db.AddParameter("@CustName", System.Data.SqlDbType.VarChar, DBNull.Value);
                 else
                     db.AddParameter("@CustName", System.Data.SqlDbType.VarChar, CustName);
+                if (string.IsNullOrEmpty(Branch))
+                    db.AddParameter("@Branch", System.Data.SqlDbType.VarChar, DBNull.Value);
+                else
+                    db.AddParameter("@Branch", System.Data.SqlDbType.VarChar, Branch);
                 db.CommandType = System.Data.CommandType.Text;
 
                 db.Open();
@@ -69,6 +73,7 @@ namespace Transaction.Employee
                             sourceCode.TransCode = IDS.Tool.GeneralHelper.NullToString(dr["TransCode"]);
                             sourceCode.TransDate = IDS.Tool.GeneralHelper.NullToDateTime(dr["TransDate"],DateTime.MinValue);
                             sourceCode.CustID = IDS.Tool.GeneralHelper.NullToString(dr["CustID"]);
+                            sourceCode.Status = IDS.Tool.GeneralHelper.NullToInt(dr["Status"], 0);
                             sourceCode.TransTotalAmt = IDS.Tool.GeneralHelper.NullToDecimal(dr["TransTotalAmt"],0);
                             sourceCode.TransPayMtd = IDS.Tool.GeneralHelper.NullToString(dr["TransPayMtd"]);
                             sourceCode.TransPayType = IDS.Tool.GeneralHelper.NullToString(dr["TransPayType"]);
@@ -85,6 +90,90 @@ namespace Transaction.Employee
                 db.Close();
             }
             return list;
+        }
+
+        public static List<CashierH> GetPending(DateTime TransDateFrom, DateTime TransDateTo, string Branch)
+        {
+            List<CashierH> list = new List<CashierH>();
+
+            using (SqlServer db = new SqlServer())
+            {
+                db.CommandText = "select * from TransInvH where TransDate >= @TransDateFrom and TransDate <= @TransDateTo and Status = 0 and (@Branch IS NULL OR BranchCode = @Branch)";
+                db.AddParameter("@TransDateFrom", System.Data.SqlDbType.DateTime, TransDateFrom);
+                db.AddParameter("@TransDateTo", System.Data.SqlDbType.DateTime, TransDateTo);
+                if (string.IsNullOrEmpty(Branch))
+                    db.AddParameter("@Branch", System.Data.SqlDbType.VarChar, DBNull.Value);
+                else
+                    db.AddParameter("@Branch", System.Data.SqlDbType.VarChar, Branch);
+                db.CommandType = System.Data.CommandType.Text;
+
+                db.Open();
+                db.ExecuteReader();
+
+                using (Microsoft.Data.SqlClient.SqlDataReader dr = db.DbDataReader as Microsoft.Data.SqlClient.SqlDataReader)
+                {
+                    while (dr.Read())
+                    {
+                        CashierH item = new CashierH();
+                        item.TransCode = IDS.Tool.GeneralHelper.NullToString(dr["TransCode"]);
+                        item.BranchCode = IDS.Tool.GeneralHelper.NullToString(dr["BranchCode"]);
+                        item.TransDate = IDS.Tool.GeneralHelper.NullToDateTime(dr["TransDate"], DateTime.MinValue);
+                        item.CustID = IDS.Tool.GeneralHelper.NullToString(dr["CustID"]);
+                        item.Status = IDS.Tool.GeneralHelper.NullToInt(dr["Status"], 0);
+                        item.TransTotalAmt = IDS.Tool.GeneralHelper.NullToDecimal(dr["TransTotalAmt"], 0);
+                        item.TransPayMtd = IDS.Tool.GeneralHelper.NullToString(dr["TransPayMtd"]);
+                        item.TransPayType = IDS.Tool.GeneralHelper.NullToString(dr["TransPayType"]);
+                        item.TransRemark = IDS.Tool.GeneralHelper.NullToString(dr["TransRemark"]);
+                        item.OperatorID = IDS.Tool.GeneralHelper.NullToString(dr["CreateBy"]);
+                        item.LastUpdate = IDS.Tool.GeneralHelper.NullToDateTime(dr["CreateDate"], DateTime.MinValue);
+                        list.Add(item);
+                    }
+
+                    if (!dr.IsClosed)
+                        dr.Close();
+                }
+                db.Close();
+            }
+
+            return list;
+        }
+
+        public static int ProcessPending(string TransCode, DateTime ProcessDate)
+        {
+            int result = 0;
+            DateTime processDateTime = ProcessDate.Date.Add(DateTime.Now.TimeOfDay);
+
+            using (SqlServer db = new SqlServer())
+            {
+                db.CommandText = "update TransInvH set Status = 1, TransDate = @TransDate, TransTotalPaid = isnull(TransTotalPaid, TransTotalAmt), TransPayMtd = isnull(TransPayMtd, 'CASH'), TransPayType = isnull(TransPayType, 'CASH'), LastUpdate = getdate() where TransCode = @TransCode and Status = 0";
+                db.AddParameter("@TransDate", System.Data.SqlDbType.DateTime, processDateTime);
+                db.AddParameter("@TransCode", System.Data.SqlDbType.VarChar, TransCode);
+                db.CommandType = System.Data.CommandType.Text;
+                db.Open();
+                db.BeginTransaction();
+                result = db.ExecuteNonQuery();
+                db.CommitTransaction();
+                db.Close();
+            }
+
+            return result;
+        }
+
+        public static int CancelPending(string TransCode)
+        {
+            int result = 0;
+
+            using (SqlServer db = new SqlServer())
+            {
+                db.CommandText = "update TransInvH set Status = 2, LastUpdate = getdate() where TransCode = @TransCode and Status = 0";
+                db.AddParameter("@TransCode", System.Data.SqlDbType.VarChar, TransCode);
+                db.CommandType = System.Data.CommandType.Text;
+                db.Open();
+                result = db.ExecuteNonQuery();
+                db.Close();
+            }
+
+            return result;
         }
 
         public static string GetNewTransCode(DateTime TransDate, string BranchCode)
@@ -348,6 +437,7 @@ namespace Transaction.Employee
                         while (dr.Read())
                         {
                             Res.TransCode = IDS.Tool.GeneralHelper.NullToString(dr["TransCode"], "0"); 
+                            Res.BranchCode = IDS.Tool.GeneralHelper.NullToString(dr["BranchCode"]);
                             Res.TransTotalAmt= IDS.Tool.GeneralHelper.NullToDecimal(dr["TransTotalAmt"], 0);
                             Res.TransSubTotalAmt = IDS.Tool.GeneralHelper.NullToDecimal(dr["TransTotalAmt"], 0);
                             CashierD DataDetail = new CashierD();

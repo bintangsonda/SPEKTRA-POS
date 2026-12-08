@@ -1,7 +1,7 @@
 ﻿@model List<IDS.Maintenance.AuditTrail>
 @{
     Layout = null;
-    ViewBag.Title = "Audit";
+    ViewBag.Title = "Jejak Audit";
 }
 <style>
     .modal-body p{
@@ -35,13 +35,13 @@
 
                                     <div class="timeline-event">
                                         <div class="timeline-header mb-3">
-                                            <h6 class="mb-0">Data has been @log.Status</h6>
+                                            <h6 class="mb-0">Data telah @(log.Status == "INSERT" ? "dibuat" : "diperbarui")</h6>
                                             <small class="text-body-secondary">@log.UpdatedDate.ToString("dd-MMM-yyyy HH:mm")</small>
                                         </div>
 
                                         @if (log.Status == "INSERT")
                                         {
-                                            <p class="mb-2"><b>@log.UserId</b> successfully insert data.</p>
+                                            <p class="mb-2"><b>@log.UserId</b> berhasil menambahkan data.</p>
                                             @foreach (var detail in log.Details)
                                             {
                                                 <p class="mb-2">@detail.ColumnName : <del>@detail.OldValue</del> → @detail.NewValue</p>
@@ -49,7 +49,7 @@
                                         }
                                         else
                                         {
-                                            <p class="mb-2">Successfully update data.</p>
+                                            <p class="mb-2">Berhasil memperbarui data.</p>
                                             @foreach (var detail in log.Details)
                                             {
                                                 <p class="mb-2">@detail.ColumnName : <del>@detail.OldValue</del> → @detail.NewValue</p>
@@ -60,8 +60,8 @@
                                                         <img src="~/assets/img/avatars/1.png" alt="Avatar" class="rounded-circle" />
                                                     </div>
                                                     <div>
-                                                        <p class="mb-0 small fw-medium">By : @log.UserId</p>
-                                                        <small>Key : @log.Key</small>
+                                                        <p class="mb-0 small fw-medium">Oleh : @log.UserId</p>
+                                                        <small>Kunci : @log.Key</small>
                                                     </div>
                                                 </div>
                                             </div>
@@ -87,13 +87,13 @@
 
                                     <div class="timeline-event">
                                         <div class="timeline-header mb-3">
-                                            <h6 class="mb-0">Data has been @log.Status</h6>
+                                            <h6 class="mb-0">Data telah @(log.Status == "INSERT" ? "dibuat" : "diperbarui")</h6>
                                             <small class="text-body-secondary">@log.UpdatedDate.ToString("dd-MMM-yyyy HH:mm")</small>
                                         </div>
 
                                         @if (log.Status == "INSERT")
                                         {
-                                            <p class="mb-2"><b>@log.UserId</b> successfully insert data.</p>
+                                            <p class="mb-2"><b>@log.UserId</b> berhasil menambahkan data.</p>
                                             @foreach (var detail in log.Details)
                                             {
                                                 <p class="mb-2">@detail.ColumnName : <del>@detail.OldValue</del> → @detail.NewValue</p>
@@ -101,7 +101,7 @@
                                         }
                                         else
                                         {
-                                            <p class="mb-2">Successfully update data.</p>
+                                            <p class="mb-2">Berhasil memperbarui data.</p>
                                             @foreach (var detail in log.Details)
                                             {
                                                 <p class="mb-2">@detail.ColumnName : <del>@detail.OldValue</del> → @detail.NewValue</p>
@@ -112,8 +112,8 @@
                                                         <img src="~/assets/img/avatars/1.png" alt="Avatar" class="rounded-circle" />
                                                     </div>
                                                     <div>
-                                                        <p class="mb-0 small fw-medium">By : @log.UserId</p>
-                                                        <small>Key : @log.Key</small>
+                                                        <p class="mb-0 small fw-medium">Oleh : @log.UserId</p>
+                                                        <small>Kunci : @log.Key</small>
                                                     </div>
                                                 </div>
                                             </div>
@@ -125,7 +125,7 @@
 
                         <!-- Tombol Load More -->
                         <div class="text-center mt-3">
-                            <button id="btnLoadMore" class="btn btn-sm btn-outline-primary">Load More</button>
+                            <button id="btnLoadMore" class="btn btn-sm btn-outline-primary">Muat Lebih Banyak</button>
                         </div>
 
                        
@@ -156,7 +156,7 @@
             var $nextItems = $hiddenItems.filter(':hidden').slice(0, 4);
 
             if ($nextItems.length === 0) {
-                $btn.prop('disabled', true).text('All data loaded');
+                $btn.prop('disabled', true).text('Semua data telah dimuat');
                 return;
             }
 

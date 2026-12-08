@@ -29,7 +29,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
         public JsonResult GetData(string Branch,string DateFrom,string DateTo)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses untuk membuka halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -241,7 +241,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
 
                     if (dataModal.PODetail == null || dataModal.PODetail.Count == 0)
                     {
-                        return Json(new { msg = "Purchase Order must have at least 1 item detail!", success = 0 });
+                        return Json(new { msg = "Pesanan Pembelian harus memiliki minimal 1 detail item!", success = 0 });
                     }
 
                     int result = dataModal.InsUpDel((int)FormAction);
@@ -250,11 +250,11 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                     {
                         if ((int)FormAction == 1)
                         {
-                            return Json(new { msg = "New Purchase Order has been save. PO with No: " + dataModal.POHNo, success = 1, sno = dataModal.POHNo });
+                            return Json(new { msg = "Pesanan Pembelian baru berhasil disimpan. No. PO: " + dataModal.POHNo, success = 1, sno = dataModal.POHNo });
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Purchase Order has been save.", success = 1, sno = dataModal.POHNo });
+                            return Json(new { msg = "Pesanan Pembelian berhasil diubah.", success = 1, sno = dataModal.POHNo });
                         }
                     }
                     else
@@ -267,7 +267,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
             }
         }
 
@@ -309,9 +309,9 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg = "Failed to Delete Purchase Order No : " + DataModal.POHNo, success = 0 });
+                            return Json(new { msg = "Gagal menghapus Pesanan Pembelian No : " + DataModal.POHNo, success = 0 });
                         }
-                        return Json(new { msg = "success Delete Data", success = 1, sno = DataModal.POHNo });
+                        return Json(new { msg = "Data berhasil dihapus", success = 1, sno = DataModal.POHNo });
                     }
                     catch (Exception ex)
                     {
@@ -320,12 +320,12 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                    return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 
@@ -357,7 +357,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                     PurchaseOrderH data = PurchaseOrderH.GetDataByPOHNo(DataModal.POHNo);
                     if (data == null)
                     {
-                        return Json(new { msg = "Purchase Order No : " + DataModal.POHNo + " not found", success = 0 });
+                        return Json(new { msg = "Pesanan Pembelian No : " + DataModal.POHNo + " tidak ditemukan", success = 0 });
                     }
 
                     data.LastUpdateBy = currentUser;
@@ -365,9 +365,9 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                     int result = data.Proses();
                     if (result < 1)
                     {
-                        return Json(new { msg = "Failed to Process Purchase Order No : " + data.POHNo, success = 0 });
+                        return Json(new { msg = "Gagal memproses Pesanan Pembelian No : " + data.POHNo, success = 0 });
                     }
-                    return Json(new { msg = "Purchase Order No : " + data.POHNo + " has been processed. Stock has been updated.", success = 1, sno = data.POHNo });
+                    return Json(new { msg = "Pesanan Pembelian No : " + data.POHNo + " telah diproses. Stok telah diperbarui.", success = 1, sno = data.POHNo });
                 }
                 catch (Exception ex)
                 {
@@ -376,7 +376,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 
@@ -408,7 +408,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                     PurchaseOrderH data = PurchaseOrderH.GetDataByPOHNo(DataModal.POHNo);
                     if (data == null)
                     {
-                        return Json(new { msg = "Purchase Order No : " + DataModal.POHNo + " not found", success = 0 });
+                        return Json(new { msg = "Pesanan Pembelian No : " + DataModal.POHNo + " tidak ditemukan", success = 0 });
                     }
 
                     data.LastUpdateBy = currentUser;
@@ -416,9 +416,9 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                     int result = data.CancelProses();
                     if (result < 1)
                     {
-                        return Json(new { msg = "Failed to Cancel Purchase Order No : " + data.POHNo, success = 0 });
+                        return Json(new { msg = "Gagal membatalkan Pesanan Pembelian No : " + data.POHNo, success = 0 });
                     }
-                    return Json(new { msg = "Purchase Order No : " + data.POHNo + " has been canceled. Stock has been reverted.", success = 1, sno = data.POHNo });
+                    return Json(new { msg = "Pesanan Pembelian No : " + data.POHNo + " telah dibatalkan. Stok telah dikembalikan.", success = 1, sno = data.POHNo });
                 }
                 catch (Exception ex)
                 {
@@ -427,7 +427,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 

@@ -1,25 +1,25 @@
 ﻿@model ErrorViewModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Kesalahan";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h1 class="text-danger">Kesalahan.</h1>
+<h2 class="text-danger">Terjadi kesalahan saat memproses permintaan Anda.</h2>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        <strong>ID Permintaan:</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>Development Mode</h3>
+<h3>Mode Pengembangan</h3>
 <p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
+    Beralih ke lingkungan <strong>Development</strong> akan menampilkan informasi lebih rinci tentang kesalahan yang terjadi.
 </p>
 <p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
+    <strong>Lingkungan Development sebaiknya tidak diaktifkan untuk aplikasi yang sudah di-deploy.</strong>
+    Hal ini dapat menyebabkan informasi sensitif dari pengecualian ditampilkan kepada pengguna akhir.
+    Untuk debugging lokal, aktifkan lingkungan <strong>Development</strong> dengan mengatur variabel lingkungan <strong>ASPNETCORE_ENVIRONMENT</strong> ke <strong>Development</strong>
+    lalu mulai ulang aplikasi.
 </p>

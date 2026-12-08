@@ -395,7 +395,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
             {
                 if (string.IsNullOrEmpty(Request.Query["k"]))
                 {
-                    return BadRequest("Invalid parameter");
+                    return BadRequest("Parameter tidak valid");
                 }
 
                 ViewData["Page.Insert"] = AccessLevel.CreateAccess;
@@ -450,14 +450,14 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
             if (data == null || data.Count() == 0)
             {
                 Response.StatusCode = (int)HttpStatusCode.BadRequest;
-                return Json("Invalid access data", MediaTypeNames.Text.Plain);
+                return Json("Data akses tidak valid", MediaTypeNames.Text.Plain);
             }
 
             try
             {
                 IDS.Maintenance.UserGroupAccessView.UpdateGroupAccess(Tool.PageActivity.Edit, data);
 
-                return Json(new { message = "Access has been updated" });
+                return Json(new { message = "Hak akses telah diperbarui" });
             }
             catch (Exception ex)
             {

@@ -30,9 +30,9 @@
                 </script>
 
                 <div class="form-group row">
-                    @Html.LabelFor(model => model.MenuCode, "Menu Code", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.MenuCode, "Kode Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
-                        @Html.EditorFor(model => model.MenuCode, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Menu Code" } })
+                        @Html.EditorFor(model => model.MenuCode, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Kode Menu" } })
                         @Html.ValidationMessageFor(model => model.MenuCode, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="form-group row" id="level">
-                    @Html.LabelFor(model => model.MenuLevel, "Menu Level", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.MenuLevel, "Level Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
                         @Html.DropDownListFor(model => model.MenuLevel, new SelectList(ViewData["MenuLevel"] as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
                             , "Value", "Text"), "", new { @id = "cboMenuLevel", @class = "form-control select2DDList" })
@@ -70,33 +70,33 @@
                 </div>
 
                 <div class="form-group row">
-                    @Html.LabelFor(model => model.MenuName, "Menu Name", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.MenuName, "Nama Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
-                        @Html.EditorFor(model => model.MenuName, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Menu Name" } })
+                        @Html.EditorFor(model => model.MenuName, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Nama Menu" } })
                         @Html.ValidationMessageFor(model => model.MenuName, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
                 <div class="form-group row">
-                    @Html.LabelFor(model => model.MenuURL, "Menu Url", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.MenuURL, "Url Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
-                        @Html.EditorFor(model => model.MenuURL, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Menu Url" } })
+                        @Html.EditorFor(model => model.MenuURL, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Url Menu" } })
                         @Html.ValidationMessageFor(model => model.MenuURL, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
 
                 <div class="form-group row">
-                    @Html.LabelFor(model => model.MenuToolTip, "Menu ToolTip", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.MenuToolTip, "ToolTip Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
-                        @Html.EditorFor(model => model.MenuToolTip, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Menu ToolTip" } })
+                        @Html.EditorFor(model => model.MenuToolTip, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "ToolTip Menu" } })
                         @Html.ValidationMessageFor(model => model.MenuToolTip, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
 
                 <div class="form-group row" id="ControllerDiv">
-                    @Html.LabelFor(model => model.Controller, "Controller", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.Controller, "Nama Controller", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
                         @Html.EditorFor(model => model.Controller, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Controller" } })
                         @Html.ValidationMessageFor(model => model.Controller, "", new { @class = "text-danger" })
@@ -111,9 +111,9 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    @Html.LabelFor(model => model.Icon, "Menu Icon", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
+                    @Html.LabelFor(model => model.Icon, "Ikon Menu", htmlAttributes: new { @class = "col-form-label-sm col-sm-3" })
                     <div class="col-sm-9">
-                        @Html.EditorFor(model => model.Icon, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Menu Icon" } })
+                        @Html.EditorFor(model => model.Icon, new { htmlAttributes = new { @class = "form-control form-control-sm", @maxlength = 50, placeholder = "Ikon Menu" } })
                         @Html.ValidationMessageFor(model => model.Icon, "", new { @class = "text-danger" })
                     </div>
                 </div>
@@ -124,9 +124,9 @@
                 }
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" title="Input New Menu" id="btnAddNew">Add New</button>
-                <button type="button" class="btn btn-primary" title="Save Menu" id="btnSave">Save</button>
-                <button type="button" class="btn btn-danger" title="Close This Form" id="btnClose" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" title="Input Menu Baru" id="btnAddNew">Tambah Baru</button>
+                <button type="button" class="btn btn-primary" title="Simpan Menu" id="btnSave">Simpan</button>
+                <button type="button" class="btn btn-danger" title="Tutup Form Ini" id="btnClose" data-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>
@@ -159,9 +159,9 @@
             {
                  var confirmText = "";
             if ($("#FormAction").val() == 1) {
-                confirmText = ("Are you sure want to save data ?");
+                confirmText = ("Apakah Anda yakin ingin menyimpan data ?");
             } else {
-                confirmText = ("Are you sure want to edit Menu Code : " + $("#MenuCode").val() + " ?");
+                confirmText = ("Apakah Anda yakin ingin mengubah Kode Menu : " + $("#MenuCode").val() + " ?");
             }
 
             var answer = confirm(confirmText);
@@ -178,7 +178,7 @@
                             if (respond.length < 18)
                             {
                                 $("#MenuCode").val(respond);
-                                alert("Success!");
+                                alert("Berhasil!");
                             }
                             else
                             {
@@ -205,7 +205,7 @@
             }
             else
             {
-                alert("Parent Code Cant be null");
+                alert("Kode Induk tidak boleh kosong");
             }
 
 
@@ -222,7 +222,7 @@
 
         $("#btnAddNew").click(function () {
             if (!$('#MenuCode, #MenuName').val() == "") {
-                var answer = confirm("Are you sure want to clear this form ?");
+                var answer = confirm("Apakah Anda yakin ingin mengosongkan form ini ?");
 
                 if (answer) {
                     $("form#formCreateEdit").trigger("reset");
@@ -274,14 +274,14 @@
                             },
                         success: function (respond) {
                             $('#cboParentMenuCode').empty();
-                            $('#cboParentMenuCode').append('<option value = "">-- Please Select --</option>');
+                            $('#cboParentMenuCode').append('<option value = "">-- Silakan Pilih --</option>');
                             $.each(respond, function (i, item) {
                                 $('#cboParentMenuCode').append('<option value = "' + item.MenuCode + '">' + item.MenuName + '</option>');
                             });
                         },
                         error: function (err) {
                             $('#cboParentMenuCode').empty();
-                            $('#cboParentMenuCode').append('<option value = "">-- Please Select --</option>');
+                            $('#cboParentMenuCode').append('<option value = "">-- Silakan Pilih --</option>');
                             console.log("error", err);
                             alert(err);
                         }

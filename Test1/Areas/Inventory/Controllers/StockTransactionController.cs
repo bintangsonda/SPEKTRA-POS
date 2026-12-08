@@ -31,7 +31,7 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
         public JsonResult GetData(string DateFromSelected, string DateToSelected, string Branch)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -66,7 +66,7 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
                 }
 
                 if (sUser == null)
-                    throw new Exception("You do not have access to access this page");
+                    throw new Exception("Anda tidak memiliki akses ke halaman ini");
 
                 List<SPOS.Inventory.Stock.StockTransactionH> datalist = new List<SPOS.Inventory.Stock.StockTransactionH>();
                 datalist = StockTransactionH.GetStockTransaction(DateFrom, DateTo, Branch);
@@ -206,21 +206,21 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
                     if ((int)FormAction == 1)
                     {
                         if (string.IsNullOrWhiteSpace(dataTransaksi.TransNo))
-                            return Json(new { msg = "Failed, data is empty!", success = 0 });
+                            return Json(new { msg = "Gagal, data kosong!", success = 0 });
                         else
-                            return Json(new { msg = "New Stock Transaction has been save. Variant with Code: " + dataTransaksi.TransNo, success = 1, sno = dataTransaksi.TransNo });
+                            return Json(new { msg = "Transaksi Stok baru berhasil disimpan. No Trans: " + dataTransaksi.TransNo, success = 1, sno = dataTransaksi.TransNo });
                     }
                     else if ((int)FormAction == 2)
                     {
-                        return Json(new { msg = "Edit Stock Transaction has been save.", success = 1 });
+                        return Json(new { msg = "Perubahan Transaksi Stok berhasil disimpan.", success = 1 });
                     }
                     else
                     {
-                        return Json(new { msg = "Delete Stock Transaction has been Success.", success = 1 });
+                        return Json(new { msg = "Transaksi Stok berhasil dihapus.", success = 1 });
                     }
                 }
                 else
-                    throw new Exception("Error");
+                    throw new Exception("Kesalahan");
             }
             catch (Exception ex)
             {
@@ -265,7 +265,7 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
                 return Json(new
                 {
                     success = false,
-                    message = "No transactions selected."
+                    message = "Tidak ada transaksi yang dipilih."
                 });
             }
             int result = 0;
@@ -276,14 +276,14 @@ namespace SPOS.Web.UI.Areas.Inventory.Controllers
                 return Json(new
                 {
                     success = true,
-                    message = "Stock Transactions processed successfully."
+                    message = "Transaksi Stok berhasil diproses."
                 });
             }
             else
             {
                 if (msg == "")
                 {
-                    msg ="Stock Transactions processed failed.";
+                    msg ="Transaksi Stok gagal diproses.";
                 }
                 return Json(new
                 {

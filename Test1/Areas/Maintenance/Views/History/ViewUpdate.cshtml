@@ -1,7 +1,7 @@
 ﻿@model IDS.Maintenance.CustomViewModel
 
 @{
-    ViewBag.Title = "View History";
+    ViewBag.Title = "Lihat Riwayat";
     Layout = null;
 }
 
@@ -25,19 +25,19 @@
                     </div>
                     <div class="col-3">
                         <div class="form-group mb-0">
-                            @Html.LabelFor(model => model.UserName, "User Name: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
+                            @Html.LabelFor(model => model.UserName, "Nama User: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
                             @Html.DisplayFor(model => model.UserName, new { htmlAttributes = new { @class = "mb-0 form-control form-control-sm" } })
                         </div>
                     </div>
                     <div class="col-3">
                         <div class="form-group mb-0">
-                            @Html.LabelFor(model => model.DateUpdated, "Updated. Date: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
+                            @Html.LabelFor(model => model.DateUpdated, "Tgl. Update: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
                             @Html.DisplayFor(model => model.DateUpdated, new { htmlAttributes = new { @class = "mb-0 form-control form-control-sm" } })
                         </div>
                     </div>
                     <div class="col-3">
                         <div class="form-group mb-0">
-                            @Html.LabelFor(model => model.TableName, "Table Name: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
+                            @Html.LabelFor(model => model.TableName, "Nama Tabel: ", new { @class = "col-form-label-sm pt-0 pb-0 mb-0" })
                             @Html.DisplayFor(model => model.TableName, new { htmlAttributes = new { @class = "mb-0 form-control form-control-sm" } })
                         </div>
                     </div>
@@ -55,8 +55,8 @@
                 <div class="table-responsive table-responsive-sm bg-white border">
                     <table class="table table-bordered table-hover table-striped">
                         <tr>
-                            <th style="background-color: #CCC;">Old Value</th>
-                            <th style="background-color: #CCC;">New Value</th>
+                            <th style="background-color: #CCC;">Nilai Lama</th>
+                            <th style="background-color: #CCC;">Nilai Baru</th>
 
                         </tr>
                         @if (Model.Status == "INSERT")
@@ -123,16 +123,16 @@
                 </div>
                 @*//Commented By Renaldi 13 March 2025*@
                 @*<div class="modal-footer">
-                    <button type="button" class="btn btn-default" id="download">Print</button>
-                    <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" id="download">Cetak</button>
+                    <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Tutup</button>
                 </div>*@
                 @*//End Edited*@
             </div>
 
             @*//Add By Renaldi 13 March 2025*@
             <div class="modal-footer mt-2">
-                <button type="button" class="btn btn-default" id="download">Print</button>
-                <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" id="download">Cetak</button>
+                <button type="button" class="btn btn-default" id="btnClose" data-dismiss="modal">Tutup</button>
             </div>
             @*//End Add*@
         </div>

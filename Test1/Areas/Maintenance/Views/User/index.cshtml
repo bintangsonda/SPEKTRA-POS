@@ -1,7 +1,7 @@
 ﻿@model IDS.Maintenance.User
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "User";
+    ViewBag.Title = "Pengguna";
 }
 @section Styles {
     <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
@@ -88,7 +88,7 @@
         <div class="col-auto ms-auto">
             <button id="btnAddNewUser" class="btn btn-primary">
                 <i class="ri ri-add-line me-1"></i>
-                <span class="d-none d-sm-inline-block">Add New User</span>
+                <span class="d-none d-sm-inline-block">Tambah Baru Pengguna</span>
             </button>
         </div>
     </div>
@@ -103,13 +103,14 @@
                 Filter
             </h5>
 
+
             <div class="form-floating form-floating-outline" style="width: 220px;">
                 @Html.DropDownList(
                          "BranchList",
                          (SelectList)ViewData["listBranch"],
                          new { @id = "cboBranchss", @class = "form-select form-select-sm select2" }
                          )
-                <label for="cboBranchss">User Branch</label>
+                <label for="cboBranchss">Cabang Pengguna</label>
             </div>
         </div>
 
@@ -118,15 +119,15 @@
                 <thead>
                     <tr>
 @*                         <th></th>
- *@                        <th>User ID</th>
+ *@                        <th>ID Pengguna</th>
 @*                         <th>User Name</th>
  *@                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Branch</th>
-                        <th>Accum</th>
+                        <th>Peran</th>
+                        <th>Cabang</th>
+                        <th>Akumulasi</th>
                         <th>Status</th>
-                        <th>Entry Date</th>
-                        <th>Actions</th>
+                        <th>Tanggal Entri</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
             </table>
@@ -136,11 +137,11 @@
              id="offcanvasAddUser"
              aria-labelledby="offcanvasAddUserLabel">
             <div class="offcanvas-header border-bottom">
-                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Add User</h5>
+                <h5 id="offcanvasAddUserLabel" class="offcanvas-title">Tambah Pengguna</h5>
                 <button type="button"
                         class="btn-close text-reset"
                         data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
+                        aria-label="Tutup"></button>
             </div>
             <div class="offcanvas-body mx-0 flex-grow-0 h-100">
                 @using (Html.BeginForm(null, null, FormMethod.Get, new { @id = "formCreateEdit" }))
@@ -161,13 +162,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtUserID",
-                                    @placeholder = "User ID",
+                                    @placeholder = "ID Pengguna",
                                     @maxlength = "20",
-                                    @aria_label = "User ID"
+                                    @aria_label = "ID Pengguna"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.UserID, "", new { @class = "text-danger small" })
-                        <label for="txtUserID">User ID</label>
+                        <label for="txtUserID">ID Pengguna</label>
                     </div>
                     <div class="form-floating form-floating-outline mb-3">
                         @Html.EditorFor(model => model.UserName, new
@@ -176,13 +177,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtUserName",
-                                    @placeholder = "User Name",
+                                    @placeholder = "Nama Pengguna",
                                     @maxlength = "20",
-                                    @aria_label = "User Name"
+                                    @aria_label = "Nama Pengguna"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger small" })
-                        <label for="txtUserName">User Name</label>
+                        <label for="txtUserName">Nama Pengguna</label>
                     </div>
                     <div class="form-floating form-floating-outline mb-3">
                         @Html.EditorFor(model => model.Password, new
@@ -191,13 +192,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtPassword",
-                                    @placeholder = "Password",
+                                    @placeholder = "Kata Sandi",
                                     @maxlength = "20",
-                                    @aria_label = "Password"
+                                    @aria_label = "Kata Sandi"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger small" })
-                        <label for="txtUserName">Password</label>
+                        <label for="txtUserName">Kata Sandi</label>
                     </div>
                     <div class="form-floating form-floating-outline mb-3">
                         @Html.EditorFor(model => model.ConfirmPassword, new
@@ -206,13 +207,13 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtConfirmPassword",
-                                    @placeholder = "Confirm Password",
+                                    @placeholder = "Konfirmasi Kata Sandi",
                                     @maxlength = "20",
-                                    @aria_label = "Confirm Password"
+                                    @aria_label = "Konfirmasi Kata Sandi"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger small" })
-                        <label for="txtUserName">Confirm Password</label>
+                        <label for="txtUserName">Konfirmasi Kata Sandi</label>
                     </div>
 
                     <div class="form-floating form-floating-outline mb-3">
@@ -224,7 +225,7 @@
                                      @id = "cboBranch",
                                      @class = "form-select select2",
                                  })
-                        <label for="cboBranch">User Branch</label>
+                        <label for="cboBranch">Cabang Pengguna</label>
                         @Html.ValidationMessageFor(model => model.Branch.BranchCode, "", new { @class = "text-danger small" })
                     </div>
 
@@ -237,7 +238,7 @@
                                      @id = "cboUserGroup",
                                      @class = "form-select select2",
                                  })
-                        <label for="cboUserGroup">User Group</label>
+                        <label for="cboUserGroup">Grup Pengguna</label>
                         @Html.ValidationMessageFor(model => model.UserGroup.GroupCode, "", new { @class = "text-danger small" })
                     </div>
 
@@ -248,9 +249,9 @@
                                 {
                                     @class = "form-control form-control-sm",
                                     @id = "txtEmailAddress",
-                                    @placeholder = "Email Address",
+                                    @placeholder = "Alamat Email",
                                     @maxlength = "120",
-                                    @aria_label = "Email Address"
+                                    @aria_label = "Alamat Email"
                                 }
                             })
                         @Html.ValidationMessageFor(model => model.EmailAddress, "", new { @class = "text-danger small" })
@@ -269,8 +270,8 @@
                         @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger small" })
                     </div>
                 }
-                <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit" id="btnSave">Submit</button>
-                <button type="reset" class="btn btn-outline-danger" data-bs-dismiss="offcanvas">Cancel</button>
+                <button type="submit" class="btn btn-primary me-sm-3 me-1 data-submit" id="btnSave">Simpan</button>
+                <button type="reset" class="btn btn-outline-danger" data-bs-dismiss="offcanvas">Batal</button>
             </div>
         </div>
     </div>
@@ -307,12 +308,12 @@
             // Variable declaration for table
             userView = 'app-user-view-account.html',
                 statusObj = {
-                    2: { title: 'Pending', class: 'bg-label-warning' },
-                    1: { title: 'Active', class: 'bg-label-success' },
-                    0: { title: 'Inactive', class: 'bg-label-secondary' }
+                    2: { title: 'Tertunda', class: 'bg-label-warning' },
+                    1: { title: 'Aktif', class: 'bg-label-success' },
+                    0: { title: 'Tidak Aktif', class: 'bg-label-secondary' }
                 };
             $('#cboBranchss').select2({
-                placeholder: "All",   // akan tampil sebagai "All" saat kosong
+                placeholder: "Semua",   // akan tampil sebagai "Semua" saat kosong
                 allowClear: true,
                 width: 'resolve'
             });
@@ -416,7 +417,7 @@
                     
                     {
                         targets: -1,
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
@@ -432,7 +433,7 @@
                                         <i class="icon-base ri ri-more-2-line icon-md"></i>
                                     </a>
                                             <div class="dropdown-menu dropdown-menu-end m-0">
-                                                 <a href="javascript:ViewLog('${full.UserID}');" class="dropdown-item">Audit</a>
+                                                 <a href="javascript:ViewLog('${full.UserID}');" class="dropdown-item">Jejak Audit</a>
                                              </div>
                                     </div>
                                 `;
@@ -450,8 +451,8 @@
                         features: [
                             {
                                 pageLength: {
-                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                            
@@ -466,11 +467,11 @@
                                     {
                                         extend: 'collection',
                                         className: 'btn btn-outline-secondary dropdown-toggle waves-effect',
-                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Export</span></span>',
+                                        text: '<span class="d-flex align-items-center gap-2"><i class="icon-base ri ri-upload-2-line icon-16px me-sm-1"></i> <span class="d-none d-sm-inline-block">Ekspor</span></span>',
                                         buttons: [
                                             {
                                                 extend: 'print',
-                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Print</span>`,
+                                                text: `<span class="d-flex align-items-center"><i class="icon-base ri ri-printer-line me-1"></i>Cetak</span>`,
                                                 exportOptions: {
                                                     modifier: {
                                                         selected: null // pastikan tidak hanya yang terpilih
@@ -580,7 +581,7 @@
                                             },
                                             {
                                                 extend: 'copy',
-                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Copy`,
+                                                text: `<i class="icon-base ri ri-file-copy-line me-1"></i>Salin`,
                                                 exportOptions: {
                                                     modifier: {
                                                         selected: null // pastikan tidak hanya yang terpilih
@@ -642,7 +643,7 @@
                             // },
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari Pengguna',
                                     text: '_INPUT_'
                                 }
                             },
@@ -679,17 +680,17 @@
 
             const formAction = $("#FormAction").val();
             const confirmText = formAction == 1
-                ? "Are you sure you want to save this data?"
-                : "Are you sure you want to edit User ID: " + $("#txtUserID").val() + "?";
+                ? "Apakah Anda yakin ingin menyimpan data ini?"
+                : "Apakah Anda yakin ingin mengubah ID Pengguna: " + $("#txtUserID").val() + "?";
 
-            SweetAlertConfirm("Confirmation", confirmText, function () {
+            SweetAlertConfirm("Konfirmasi", confirmText, function () {
                 const url = formAction == 1
                     ? '@Url.Action("Create", "User", new { Area = "Maintenance" })'
                     : '@Url.Action("Edit", "User", new { Area = "Maintenance" })';
 
                 if (formAction != 1) $('#txtUserID').prop('disabled', false);
 
-                SweetAlertLoading("Processing your request...");
+                SweetAlertLoading("Sedang memproses permintaan...");
 
                 $.ajax({
                     type: "POST",
@@ -698,13 +699,13 @@
                     data: $("#formCreateEdit").serialize(),
                     success: function () {
                         SweetAlertClose();
-                        SweetAlertSuccess("Success", formAction == 1 ? "Data has been saved." : "Data has been updated.");
+                        SweetAlertSuccess("Berhasil", formAction == 1 ? "Data telah disimpan." : "Data telah diperbarui.");
                         getData();
                         $('.btn-close[data-bs-dismiss="offcanvas"]').trigger('click');
                     },
                     error: function () {
                         SweetAlertClose();
-                        SweetAlertError("Error", "Something went wrong while saving data.");
+                        SweetAlertError("Kesalahan", "Terjadi kesalahan saat menyimpan data.");
                     }
                 });
             });
@@ -714,11 +715,11 @@
             const id = $(this).data('id'); // ambil id dari data-id di tombol
 
             SweetAlertConfirm(
-                'Delete Confirmation',
-                'Are you sure you want to delete this user?',
+                'Konfirmasi Hapus',
+                'Apakah Anda yakin ingin menghapus pengguna ini?',
                 function () {
                     // ✅ Eksekusi AJAX hanya kalau user klik "Yes"
-                    SweetAlertLoading('Deleting user...');
+                    SweetAlertLoading('Menghapus pengguna...');
 
                     $.ajax({
                         type: 'POST',
@@ -728,15 +729,15 @@
                             SweetAlertClose(); // tutup loading
 
                             if (respond === "User data has been delete successfull") {
-                                SweetAlertSuccess('Deleted!', 'User has been deleted successfully.');
+                                SweetAlertSuccess('Terhapus!', 'Pengguna telah berhasil dihapus.');
                                 getData(); // refresh tabel
                             } else {
-                                SweetAlertError('Failed!', 'Unable to delete user.');
+                                SweetAlertError('Gagal!', 'Tidak dapat menghapus pengguna.');
                             }
                         },
                         error: function () {
                             SweetAlertClose();
-                            SweetAlertError('Error!', 'Something went wrong while deleting user.');
+                            SweetAlertError('Kesalahan!', 'Terjadi kesalahan saat menghapus pengguna.');
                         }
                     });
                 }
@@ -753,7 +754,7 @@
             $('form#formCreateEdit .text-danger').text('');
 
             // 🔹 Tampilkan loading SweetAlert
-            SweetAlertLoading('Loading user data...');
+            SweetAlertLoading('Memuat data pengguna...');
 
             // 🔹 Ambil data dari server
             $.ajax({
@@ -779,12 +780,12 @@
                         const offcanvas = new bootstrap.Offcanvas('#offcanvasAddUser');
                         offcanvas.show();
                     } else {
-                        SweetAlertError('Not Found', 'User data could not be found.');
+                        SweetAlertError('Tidak Ditemukan', 'Data pengguna tidak dapat ditemukan.');
                     }
                 },
                 error: function () {
                     SweetAlertClose();
-                    SweetAlertError('Error', 'Failed to load user data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data pengguna. Silakan coba lagi.');
                 }
             });
         });
@@ -822,7 +823,7 @@
         function ViewLog(data) {
 
             if (data == "") {
-                alert("Data did not have log!");
+                alert("Data tidak memiliki log!");
                 return false;
             }
             else {
@@ -838,7 +839,7 @@
                     success: function (result) {
                         $('#PartialSection').empty();
                         $("#PartialSection").html(result);
-                        $("#modalTitle").html("Audit View");
+                        $("#modalTitle").html("Lihat Jejak Audit");
                         $("#CreateEditForm").modal('show');
 
                     },

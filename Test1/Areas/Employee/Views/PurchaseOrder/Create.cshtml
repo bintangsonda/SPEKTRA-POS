@@ -2,7 +2,7 @@
 @using Microsoft.AspNetCore.Mvc.Rendering
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Purchase Order";
+    ViewBag.Title = "Pesanan Pembelian";
     bool isEditMode = Convert.ToInt32(ViewData["FormAction"]) == 2;
 }
 @section Styles {
@@ -24,7 +24,7 @@
     <div class="card">
         <div class="card-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
             <h5 class="mb-0 fw-semibold text-white" id="pageTitle">
-                @(isEditMode ? "Edit Purchase Order" : "Add Purchase Order")
+                @(isEditMode ? "Ubah Pesanan Pembelian" : "Tambah Pesanan Pembelian")
             </h5>
         </div>
 
@@ -44,7 +44,7 @@
                             maxlength = 20,
                             @readonly = "readonly"
                         })
-                        <label for="POHNo">PO No</label>
+                        <label for="POHNo">No. PO</label>
                     </div>
                 </div>
 
@@ -54,10 +54,10 @@
                         @Html.TextBoxFor(model => model.POHDate, "{0:yyyy-MM-dd}", new
                         {
                             @class = "form-control",
-                            placeholder = "PO Date",
+                            placeholder = "Tanggal PO",
                             @readonly = "readonly"
                         })
-                        <label for="POHDate">PO Date</label>
+                        <label for="POHDate">Tanggal PO</label>
                     </div>
                 </div>
 
@@ -66,9 +66,9 @@
                     <div class="form-floating form-floating-outline mb-3">
                         @Html.DropDownListFor(model => model.BranchCode,
                             ViewData["BranchList"] as SelectList,
-                            "-- Select Branch --",
+                            "-- Pilih Cabang --",
                             new { @class = "form-control form-control-sm select2" })
-                        <label for="BranchCode">Branch</label>
+                        <label for="BranchCode">Cabang</label>
                     </div>
                 </div>
 
@@ -80,7 +80,7 @@
                             @class = "form-control",
                             @readonly = "readonly"
                         })
-                        <label for="Status">Status (0=Open)</label>
+                        <label for="Status">Status (0=Terbuka)</label>
                     </div>
                 </div>
 
@@ -90,10 +90,10 @@
                         @Html.TextBoxFor(model => model.Supplier, new
                         {
                             @class = "form-control",
-                            placeholder = "Supplier Name",
+                            placeholder = "Nama Pemasok",
                             maxlength = 100
                         })
-                        <label for="Supplier">Supplier</label>
+                        <label for="Supplier">Pemasok</label>
                     </div>
                 </div>
 
@@ -103,10 +103,10 @@
                         @Html.TextBoxFor(model => model.Remark, new
                         {
                             @class = "form-control",
-                            placeholder = "Remark",
+                            placeholder = "Catatan",
                             maxlength = 200
                         })
-                        <label for="Remark">Remark</label>
+                        <label for="Remark">Catatan</label>
                     </div>
                 </div>
             </div>
@@ -117,7 +117,7 @@
             <!--   ITEM DETAIL      -->
             <!-- ================== -->
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <h6 class="fw-bold mb-0">Item Detail</h6>
+                <h6 class="fw-bold mb-0">Detail Item</h6>
                 <button type="button" class="btn btn-sm btn-primary" id="btnAddListPO">
                     + Tambah
                 </button>
@@ -127,12 +127,12 @@
                 <thead>
                     <tr>
                         <th style="width:20px">#</th>
-                        <th style="width:280px">Product</th>
-                        <th style="width:90px">UOM</th>
-                        <th style="width:110px">Qty</th>
-                        <th style="width:130px">Price</th>
+                        <th style="width:280px">Produk</th>
+                        <th style="width:90px">Satuan</th>
+                        <th style="width:110px">Jumlah</th>
+                        <th style="width:130px">Harga</th>
                         <th style="width:130px">Subtotal</th>
-                        <th style="width:30px">Action</th>
+                        <th style="width:30px">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -147,7 +147,7 @@
                                 <td class="text-center align-middle row-no">@no</td>
                                 <td class="text-center align-middle">
                                     <select class="form-select form-select-sm text-center select2 prod-select">
-                                        <option value="">-- Pilih Product --</option>
+                                        <option value="">-- Pilih Produk --</option>
                                         @foreach (var p in prodList)
                                         {
                                             if (p.Value == d.ProdCode)
@@ -166,7 +166,7 @@
                                            class="form-control form-control-sm text-center uom-input"
                                            style="max-width: 90px; margin: auto;"
                                            readonly
-                                           placeholder="UOM"
+                                           placeholder="Satuan"
                                            value="@d.UOM" />
                                 </td>
                                 <td class="text-center align-middle">
@@ -175,7 +175,7 @@
                                            style="max-width: 90px; margin: auto;"
                                            onkeyup="AddCommaDecimal(this)"
                                            oninput="recalcRow(this)"
-                                           placeholder="Qty"
+                                           placeholder="Jumlah"
                                            value="@d.Qty.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
                                 </td>
                                 <td class="text-center align-middle">
@@ -184,7 +184,7 @@
                                            style="max-width: 110px; margin: auto;"
                                            onkeyup="AddCommaDecimal(this)"
                                            oninput="recalcRow(this)"
-                                           placeholder="Price"
+                                           placeholder="Harga"
                                            value="@d.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
                                 </td>
                                 <td class="text-center align-middle subtotal-cell">@((d.Qty * d.Price).ToString("N2", System.Globalization.CultureInfo.InvariantCulture))</td>
@@ -199,7 +199,7 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="5" class="text-end fw-bold">Total Amount</td>
+                        <td colspan="5" class="text-end fw-bold">Total Jumlah</td>
                         <td class="text-center fw-bold" id="totalAmt">0</td>
                         <td></td>
                     </tr>
@@ -210,10 +210,10 @@
         <!-- Footer -->
         <div class="card-footer py-2 px-3 border-0 d-flex justify-content-end gap-2">
             <button type="button" class="btn btn-secondary btn-sm" id="btnBack">
-                <i class="ri ri-arrow-left-line me-1 icon-18px"></i> Back to List
+                <i class="ri ri-arrow-left-line me-1 icon-18px"></i> Kembali ke Daftar
             </button>
             <button type="button" class="btn btn-success btn-sm SaveInsert" id="btnSave">
-                <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
             </button>
         </div>
     </div>
@@ -257,7 +257,7 @@
         const indexUrl = '@Url.Action("Index", "PurchaseOrder", new { Area = "Employee" })';
         const saveUrl = '@Url.Action("Create", "PurchaseOrder", new { Area = "Employee" })';
 
-        var productOptionsHtml = '<option value="">-- Pilih Product --</option>';
+        var productOptionsHtml = '<option value="">-- Pilih Produk --</option>';
 
         $(document).ready(function () {
             flatpickr("#POHDate", {
@@ -267,14 +267,14 @@
 
             $("#BranchCode").select2({
                 width: "100%",
-                placeholder: "-- Select Branch --",
+                placeholder: "-- Pilih Cabang --",
                 allowClear: true
             });
 
             // Init select2 untuk baris detail yang dirender server-side (mode Edit)
             $("#tablePOList tbody .select2").select2({
                 width: "100%",
-                placeholder: "-- Pilih Product --",
+                placeholder: "-- Pilih Produk --",
                 allowClear: true,
                 minimumResultsForSearch: 0
             });
@@ -289,7 +289,7 @@
 
         function refreshProductOptions(branch) {
             if (!branch) {
-                productOptionsHtml = '<option value="">-- Pilih Product --</option>';
+                productOptionsHtml = '<option value="">-- Pilih Produk --</option>';
                 return;
             }
 
@@ -298,13 +298,13 @@
                 type: 'GET',
                 data: { Branch: branch },
                 success: function (response) {
-                    productOptionsHtml = '<option value="">-- Pilih Product --</option>';
+                    productOptionsHtml = '<option value="">-- Pilih Produk --</option>';
                     $.each(response, function (index, item) {
                         productOptionsHtml += `<option value="${item.Value}">${item.Text}</option>`;
                     });
                 },
                 error: function (xhr) {
-                    SweetAlertError('Failed!', "Gagal mengambil data product!");
+                    SweetAlertError('Gagal!', "Gagal mengambil data produk!");
                     console.error(xhr.responseText);
                 }
             });
@@ -328,7 +328,7 @@
                                class="form-control form-control-sm text-center uom-input"
                                style="max-width: 90px; margin: auto;"
                                readonly
-                               placeholder="UOM" />
+                               placeholder="Satuan" />
                     </td>
 
                     <td class="text-center align-middle">
@@ -337,7 +337,7 @@
                                style="max-width: 90px; margin: auto;"
                                onkeyup="AddCommaDecimal(this)"
                                oninput="recalcRow(this)"
-                               placeholder="Qty" />
+                               placeholder="Jumlah" />
                     </td>
 
                     <td class="text-center align-middle">
@@ -346,7 +346,7 @@
                                style="max-width: 110px; margin: auto;"
                                onkeyup="AddCommaDecimal(this)"
                                oninput="recalcRow(this)"
-                               placeholder="Price" />
+                               placeholder="Harga" />
                     </td>
 
                     <td class="text-center align-middle subtotal-cell">0</td>
@@ -406,8 +406,8 @@
 
                 if (!ProdCode || !Qty || !Price) {
                     SweetAlertError(
-                        'Failed!',
-                        "Product, Qty dan Price harus diisi dulu!"
+                        'Gagal!',
+                        "Produk, Jumlah dan Harga harus diisi dulu!"
                     );
                     return;
                 }
@@ -416,7 +416,7 @@
             const branch = $("#BranchCode").val();
 
             if (!branch) {
-                SweetAlertError('Failed!', "Branch harus dipilih!");
+                SweetAlertError('Gagal!', "Cabang harus dipilih!");
                 return;
             }
 
@@ -430,7 +430,7 @@
 
             newDropdown.select2({
                 width: "100%",
-                placeholder: "-- Pilih Product --",
+                placeholder: "-- Pilih Produk --",
                 allowClear: true,
                 minimumResultsForSearch: 0
             });
@@ -495,7 +495,7 @@
 
         $('#btnSave').on('click', function () {
             if ($('#PageInsert').val() != 1 && $('#FormAction').val() == 1) {
-                SweetAlertError('Failed!', "You do not have access to insert data!");
+                SweetAlertError('Gagal!', "Anda tidak memiliki akses untuk menambah data!");
                 return false;
             }
 
@@ -510,13 +510,13 @@
                 supplier == null || supplier === "" ||
                 resDetail.length === 0
             ) {
-                SweetAlertError('Failed!', "PO Date, Branch, Supplier and at least 1 Item Detail are Mandatory!");
+                SweetAlertError('Gagal!', "Tanggal PO, Cabang, Pemasok dan minimal 1 Detail Item wajib diisi!");
                 return false;
             }
 
             SweetAlertConfirm(
-                'Confirmation',
-                'Are you sure you want to Save this data, PO No: ' + code,
+                'Konfirmasi',
+                'Apakah Anda yakin ingin menyimpan data ini, No. PO: ' + code,
                 function () {
 
                     var a = document.getElementById('loading');
@@ -552,16 +552,16 @@
                         success: function (respond) {
                             a.style.display = "none";
                             if (respond.success == 1) {
-                                SweetAlertSuccessWithCallback('Success!', respond.msg, function () {
+                                SweetAlertSuccessWithCallback('Berhasil!', respond.msg, function () {
                                     window.location.href = '@Url.Action("Create", "PurchaseOrder", new { Area = "Employee" })'
                                         + '?POHNo=' + encodeURIComponent(respond.sno);
                                 });
                             }
                             else if (respond.success == 0) {
-                                SweetAlertError('Failed!', respond.msg);
+                                SweetAlertError('Gagal!', respond.msg);
                             }
                             else {
-                                SweetAlertError('Failed!', respond.msg);
+                                SweetAlertError('Gagal!', respond.msg);
                             }
                         },
 
@@ -571,7 +571,7 @@
                             console.error("AJAX Error:", error);
                             console.error("Response:", xhr.responseText);
 
-                            SweetAlertError('Failed!', "Failed to save data.");
+                            SweetAlertError('Gagal!', "Gagal menyimpan data.");
                         }
                     });
                 }

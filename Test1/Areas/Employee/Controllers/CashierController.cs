@@ -148,7 +148,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                         
                         if (dataTransaksi.Status == 0)
                         {
-                            return Json(new { msg = "Save Bill Successfully", success = 1, sno = dataTransaksi.TransCode });
+                            return Json(new { msg = "Bill berhasil disimpan", success = 1, sno = dataTransaksi.TransCode });
                         }
                         else
                         {
@@ -158,7 +158,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                                 resultStockBalance = SPOS.Inventory.Stock.StockBalance.AddQtyOut(dataTransaksi.Details[i].ProductCode, dataTransaksi.Details[i].Qty, dataTransaksi.BranchCode, dataTransaksi.Details[i].SalesType);
                                 if (resultStockBalance < 1)
                                 {
-                                    return Json(new { msg = "Process Bill Successfully,But Update Stock Failed!", success = 1, sno = dataTransaksi.TransCode });
+                                    return Json(new { msg = "Bill berhasil diproses, tetapi gagal memperbarui stok!", success = 1, sno = dataTransaksi.TransCode });
                                 }
                             }
                             ////update Stock Package
@@ -167,12 +167,12 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
                             //{
                             //    return Json(new { msg = "Process Bill Successfully, Stock Balance Updated Succesfully,But Update Stock Pacakge Failed!", success = 1, sno = dataTransaksi.TransCode });
                             //}
-                            return Json(new { msg = "Process Bill Successfully", success = 1, sno = dataTransaksi.TransCode });
+                            return Json(new { msg = "Bill berhasil diproses", success = 1, sno = dataTransaksi.TransCode });
                         }
                     }
                     else
                     {
-                        return Json(new { msg = "Failed Save Bill. Please tell your administrator", success = 0 });
+                        return Json(new { msg = "Gagal menyimpan bill. Silakan hubungi administrator", success = 0 });
                     }
                 }
                 catch (Exception ex)
@@ -182,7 +182,7 @@ namespace SPOS.Web.UI.Areas.Employee.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal!, Mode tidak valid!", success = 0 });
             }
         }
 

@@ -1,7 +1,7 @@
 ﻿@model Transaction.Employee.CashierH
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Transaction Data";
+    ViewBag.Title = "Detail Transaksi";
 }
 
 @section Styles {
@@ -23,7 +23,7 @@
 
     <div class="card">
         <div class="card-header bg-primary text-white py-2">
-            <h5 class="mb-0 text-white">Transaction Detail</h5>
+            <h5 class="mb-0 text-white">Detail Transaksi</h5>
         </div>
 
         <div class="card-body">
@@ -76,7 +76,7 @@
                     <tr>
                         <th>Item</th>
                         <th width="80">Qty</th>
-                        <th width="120">Price</th>
+                        <th width="120">Harga</th>
                         <th width="120">Subtotal</th>
                     </tr>
                 </thead>
@@ -103,7 +103,7 @@
             <div class="d-flex justify-content-end mt-4">
                 <a href="@Url.Action("Index", "TransactionList", new { area = "Employee" })"
                    class="btn btn-danger">
-                    Back
+                    Kembali
                 </a>
             </div>
         </div>

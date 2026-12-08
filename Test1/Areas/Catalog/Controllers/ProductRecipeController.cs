@@ -28,7 +28,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
         public JsonResult GetData(string Branch)
         {
             if (sUser == null)
-                throw new Exception("You do not have access to access this page");
+                throw new Exception("Anda tidak memiliki akses untuk membuka halaman ini");
 
             JsonResult result = new JsonResult(new { });
 
@@ -193,7 +193,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                     int cekProdCode = dataModal.CekProdCode();
                     if (cekProdCode == 1)
                     {
-                        return Json(new { msg = "Product code already exists. Please select another product code.", success = 0, sno = dataModal.ProdCode });
+                        return Json(new { msg = "Kode produk sudah ada. Silakan pilih kode produk lain.", success = 0, sno = dataModal.ProdCode });
 
                     }
                     int result = dataModal.InsUpDel((int)FormAction);
@@ -202,12 +202,12 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                     {
                         if ((int)FormAction == 1)
                         {
-                            return Json(new { msg = "New Recipe has been save. Variant with Code: " + dataModal.RecipeCode, success = 1, sno = dataModal.RecipeCode });
+                            return Json(new { msg = "Resep baru berhasil disimpan. Resep dengan Kode: " + dataModal.RecipeCode, success = 1, sno = dataModal.RecipeCode });
 
                         }
                         else
                         {
-                            return Json(new { msg = "Edit Recipe has been save.", success = 1, sno = dataModal.RecipeCode });
+                            return Json(new { msg = "Resep berhasil diperbarui.", success = 1, sno = dataModal.RecipeCode });
                         }
                     }
                     else
@@ -220,7 +220,7 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
             }
         }
 
@@ -263,9 +263,9 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                         int result = DataModal.InsUpDel(3);
                         if (result < 1)
                         {
-                            return Json(new { msg = "Failed to Delete Recipe Code : " + DataModal.RecipeCode, success = 0 });
+                            return Json(new { msg = "Gagal menghapus Resep Kode : " + DataModal.RecipeCode, success = 0 });
                         }
-                        return Json(new { msg = "success Delete Data", success = 1 ,sno= DataModal.RecipeCode });
+                        return Json(new { msg = "Berhasil menghapus data", success = 1 ,sno= DataModal.RecipeCode });
                     }
                     catch (Exception ex)
                     {
@@ -274,12 +274,12 @@ namespace SPOS.Web.UI.Areas.Catalog.Controllers
                 }
                 else
                 {
-                    return Json(new { msg = "Failed!, Not Valid Mode!", success = 0 });
+                    return Json(new { msg = "Gagal! Mode tidak valid!", success = 0 });
                 }
             }
             else
             {
-                return Json(new { msg = "Failed!, Not Valid Mode!" });
+                return Json(new { msg = "Gagal! Mode tidak valid!" });
             }
         }
 

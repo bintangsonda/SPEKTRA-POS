@@ -10,6 +10,10 @@
         font-size: 18px !important;
         line-height: 1;
     }
+
+    .modal-dialog {
+        margin-top: 30px !important;
+    }
 </style>
 
 <div class="trans-header d-flex flex-column flex-lg-row gap-2 align-items-lg-center justify-content-between">
@@ -17,20 +21,21 @@
     <!-- LEFT : TRANSACTION ID -->
     <div class="trans-id d-flex flex-column">
         <span>ID: <span class="TransactionCode">@Model.TransCode</span></span>
-        <span>Customer: <span class="CustomerName">-</span></span>
+        <span>Pelanggan: <span class="CustomerName">-</span></span>
     </div>
 
     <!-- RIGHT : ACTION BUTTONS -->
     <div class="d-flex gap-2 flex-wrap justify-content-start justify-content-md-end">
         <button type="button" class="btn btn-warning btn-sm" onclick="ShowCustomerInput()">
             <i class="ri ri-user-line me-1 icon-18px"></i>
-            <span class="d-none d-sm-inline">Customer</span>
+            <span class="d-none d-sm-inline">Pelanggan</span>
         </button>
 
-        <button type="button" class="btn btn-info btn-sm" data-bs-dismiss="modal" onclick="ListBill()">
+@*         untuk sekarnag di comment aja soalnya tipe di viper hrus bayar dulu baru serve, gausa pake bisa disimpen simpen dulu
+ *@     @*    <button type="button" class="btn btn-info btn-sm" data-bs-dismiss="modal" onclick="ListBill()">
             <i class="ri ri-bill-line me-1 icon-18px"></i>
-            Bill
-        </button>
+            Todays Bill
+        </button> *@
     </div>
 
 </div>
@@ -40,7 +45,7 @@
     <div class="bill-header">
         <span>Qty</span>
         <span>Item</span>
-        <span class="text-end">Price</span>
+        <span class="text-end">Harga</span>
         <span></span>
     </div>
 
@@ -48,7 +53,7 @@
 
     <div class="summary">
         <div class="bill-row total-row">
-            <span>Sub Total</span>
+            <span>Subtotal</span>
             <span class="SubTotal">0</span>
         </div>
         <div class="bill-row total-row bold">
@@ -63,27 +68,30 @@
 
     <div class="col-6 col-md-6">
         <button class="btn btn-danger w-100" onclick="DeleteBill()">
-            <i class="ri ri-delete-bin-6-line me-1 icon-fixed"></i> Delete
+            <i class="ri ri-delete-bin-6-line me-1 icon-fixed"></i> Hapus
         </button>
     </div>
 
-    <div class="col-6 col-md-6">
+@*      untuk sekarnag di comment aja soalnya tipe di viper hrus bayar dulu baru serve, gausa pake bisa disimpen simpen dulu
+ *@
+
+   @*  <div class="col-6 col-md-6">
         <button class="btn btn-info w-100" onclick="SaveBillPayment(0)">
             <i class="ri ri-bill-line me-1 icon-fixed"></i> Save
         </button>
-    </div>
+    </div> *@
 
     <!-- Payment khusus mobile -->
     <div class="col-6 d-md-none">
         <button class="btn btn-success w-100" onclick="ShowModalPayment()">
-            <i class="ri ri-refund-2-line me-1 icon-fixed"></i> Payment
+            <i class="ri ri-refund-2-line me-1 icon-fixed"></i> Pembayaran
         </button>
     </div>
-
+    <button type="button"
+            class="btn btn-success d-none d-md-block col-6"
+            onclick="ShowModalPayment()">
+        <i class="ri ri-refund-2-line me-1 icon-fixed"></i> Pembayaran
+    </button>
 </div>
 
-<button type="button"
-        class="btn btn-success w-100 d-none d-md-block mt-2"
-        onclick="ShowModalPayment()">
-    <i class="ri ri-refund-2-line me-1 icon-fixed"></i> Payment
-</button>
+

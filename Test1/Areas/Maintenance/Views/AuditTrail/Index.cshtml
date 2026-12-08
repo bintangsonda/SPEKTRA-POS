@@ -2,7 +2,7 @@
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Audit Trail";
+    ViewBag.Title = "Jejak Audit";
 }
 @{
     var fromDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).ToString("dd MMM yyyy");
@@ -83,20 +83,20 @@
     <!-- Users List Table -->
     <div class="card">
         <div class="card-header border-bottom">
-            <h5 class="card-title mb-0">Audit Trail</h5>
-            <p class="mt-1">Data from @fromDate until @toDate. Click Filter above to filter data.</p>
+            <h5 class="card-title mb-0">Jejak Audit</h5>
+            <p class="mt-1">Data dari @fromDate sampai @toDate. Klik Filter di atas untuk memfilter data.</p>
         </div>
         <div class="card-datatable">
             <table id="tableData" class="datatables-users table table-sm">
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Updated By</th>
-                        <th>Affected Data</th>
-                        <th>Operation</th>
-                        <th>Key</th>
-                        <th>Timestamp</th>
-                        <th>Actions</th>
+                        <th>Diubah Oleh</th>
+                        <th>Data Terdampak</th>
+                        <th>Operasi</th>
+                        <th>Kunci</th>
+                        <th>Waktu</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
             </table>
@@ -115,15 +115,15 @@
                     <div class="card-body">
                         <div class="form-floating form-floating-outline mb-3">
                             <div class="flatpickr-wrapper">
-                                <input type="text" class="form-control flatpickr-input" placeholder="YYYY-MM-DD to YYYY-MM-DD" id="date" ><div class="flatpickr-calendar rangeMode animate static arrowLeft arrowTop" tabindex="-1">
-                                    <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Month" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">January</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">February</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">March</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">May</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">June</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">July</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">August</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">October</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">December</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Year"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
+                                <input type="text" class="form-control flatpickr-input" placeholder="YYYY-MM-DD sampai YYYY-MM-DD" id="date" ><div class="flatpickr-calendar rangeMode animate static arrowLeft arrowTop" tabindex="-1">
+                                    <div class="flatpickr-months"><span class="flatpickr-prev-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M5.207 8.471l7.146 7.147-0.707 0.707-7.853-7.854 7.854-7.853 0.707 0.707-7.147 7.146z"></path></svg></span><div class="flatpickr-month"><div class="flatpickr-current-month"><select class="flatpickr-monthDropdown-months" aria-label="Bulan" tabindex="-1"><option class="flatpickr-monthDropdown-month" value="0" tabindex="-1">Januari</option><option class="flatpickr-monthDropdown-month" value="1" tabindex="-1">Februari</option><option class="flatpickr-monthDropdown-month" value="2" tabindex="-1">Maret</option><option class="flatpickr-monthDropdown-month" value="3" tabindex="-1">April</option><option class="flatpickr-monthDropdown-month" value="4" tabindex="-1">Mei</option><option class="flatpickr-monthDropdown-month" value="5" tabindex="-1">Juni</option><option class="flatpickr-monthDropdown-month" value="6" tabindex="-1">Juli</option><option class="flatpickr-monthDropdown-month" value="7" tabindex="-1">Agustus</option><option class="flatpickr-monthDropdown-month" value="8" tabindex="-1">September</option><option class="flatpickr-monthDropdown-month" value="9" tabindex="-1">Oktober</option><option class="flatpickr-monthDropdown-month" value="10" tabindex="-1">November</option><option class="flatpickr-monthDropdown-month" value="11" tabindex="-1">Desember</option></select><div class="numInputWrapper"><input class="numInput cur-year" type="number" tabindex="-1" aria-label="Tahun"><span class="arrowUp"></span><span class="arrowDown"></span></div></div></div><span class="flatpickr-next-month"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 17 17"><g></g><path d="M13.207 8.472l-7.854 7.854-0.707-0.707 7.146-7.146-7.146-7.148 0.707-0.707 7.854 7.854z"></path></svg></span></div><div class="flatpickr-innerContainer">
                                         <div class="flatpickr-rContainer">
                                             <div class="flatpickr-weekdays">
                                                 <div class="flatpickr-weekdaycontainer">
                                                     <span class="flatpickr-weekday">
-                                                        Sun
-                                                    </span><span class="flatpickr-weekday">Mon</span><span class="flatpickr-weekday">Tue</span><span class="flatpickr-weekday">Wed</span><span class="flatpickr-weekday">Thu</span><span class="flatpickr-weekday">Fri</span><span class="flatpickr-weekday">
-                                                        Sat
+                                                        Min
+                                                    </span><span class="flatpickr-weekday">Sen</span><span class="flatpickr-weekday">Sel</span><span class="flatpickr-weekday">Rab</span><span class="flatpickr-weekday">Kam</span><span class="flatpickr-weekday">Jum</span><span class="flatpickr-weekday">
+                                                        Sab
                                                     </span>
                                                 </div>
                                             </div><div class="flatpickr-days" tabindex="-1"><div class="dayContainer"><span class="flatpickr-day prevMonthDay" aria-label="September 28, 2025" tabindex="-1">28</span><span class="flatpickr-day prevMonthDay" aria-label="September 29, 2025" tabindex="-1">29</span><span class="flatpickr-day prevMonthDay" aria-label="September 30, 2025" tabindex="-1">30</span><span class="flatpickr-day selected startRange" aria-label="October 1, 2025" tabindex="-1">1</span><span class="flatpickr-day inRange" aria-label="October 2, 2025" tabindex="-1">2</span><span class="flatpickr-day inRange" aria-label="October 3, 2025" tabindex="-1">3</span><span class="flatpickr-day inRange" aria-label="October 4, 2025" tabindex="-1">4</span><span class="flatpickr-day inRange" aria-label="October 5, 2025" tabindex="-1">5</span><span class="flatpickr-day inRange" aria-label="October 6, 2025" tabindex="-1">6</span><span class="flatpickr-day inRange" aria-label="October 7, 2025" tabindex="-1">7</span><span class="flatpickr-day inRange" aria-label="October 8, 2025" tabindex="-1">8</span><span class="flatpickr-day inRange" aria-label="October 9, 2025" tabindex="-1">9</span><span class="flatpickr-day selected endRange" aria-label="October 10, 2025" tabindex="-1">10</span><span class="flatpickr-day" aria-label="October 11, 2025" tabindex="-1">11</span><span class="flatpickr-day" aria-label="October 12, 2025" tabindex="-1">12</span><span class="flatpickr-day" aria-label="October 13, 2025" tabindex="-1">13</span><span class="flatpickr-day" aria-label="October 14, 2025" tabindex="-1">14</span><span class="flatpickr-day" aria-label="October 15, 2025" tabindex="-1">15</span><span class="flatpickr-day" aria-label="October 16, 2025" tabindex="-1">16</span><span class="flatpickr-day" aria-label="October 17, 2025" tabindex="-1">17</span><span class="flatpickr-day" aria-label="October 18, 2025" tabindex="-1">18</span><span class="flatpickr-day" aria-label="October 19, 2025" tabindex="-1">19</span><span class="flatpickr-day" aria-label="October 20, 2025" tabindex="-1">20</span><span class="flatpickr-day today" aria-label="October 21, 2025" aria-current="date" tabindex="-1">21</span><span class="flatpickr-day" aria-label="October 22, 2025" tabindex="-1">22</span><span class="flatpickr-day" aria-label="October 23, 2025" tabindex="-1">23</span><span class="flatpickr-day" aria-label="October 24, 2025" tabindex="-1">24</span><span class="flatpickr-day" aria-label="October 25, 2025" tabindex="-1">25</span><span class="flatpickr-day" aria-label="October 26, 2025" tabindex="-1">26</span><span class="flatpickr-day" aria-label="October 27, 2025" tabindex="-1">27</span><span class="flatpickr-day" aria-label="October 28, 2025" tabindex="-1">28</span><span class="flatpickr-day" aria-label="October 29, 2025" tabindex="-1">29</span><span class="flatpickr-day" aria-label="October 30, 2025" tabindex="-1">30</span><span class="flatpickr-day" aria-label="October 31, 2025" tabindex="-1">31</span><span class="flatpickr-day nextMonthDay" aria-label="November 1, 2025" tabindex="-1">1</span><span class="flatpickr-day nextMonthDay" aria-label="November 2, 2025" tabindex="-1">2</span><span class="flatpickr-day nextMonthDay" aria-label="November 3, 2025" tabindex="-1">3</span><span class="flatpickr-day nextMonthDay" aria-label="November 4, 2025" tabindex="-1">4</span><span class="flatpickr-day nextMonthDay" aria-label="November 5, 2025" tabindex="-1">5</span><span class="flatpickr-day nextMonthDay" aria-label="November 6, 2025" tabindex="-1">6</span><span class="flatpickr-day nextMonthDay" aria-label="November 7, 2025" tabindex="-1">7</span><span class="flatpickr-day nextMonthDay" aria-label="November 8, 2025" tabindex="-1">8</span></div></div>
@@ -131,14 +131,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <label for="flatpickr-range">Date</label>
+                            <label for="flatpickr-range">Tanggal</label>
                         </div>
                    
                         <div class="form-floating form-floating-outline mb-3">
-                            @Html.DropDownList("TableName", ViewData["TableList"] as SelectList, "Select Data", new { @class = "form-select select2DDList", @required = "required", @id = "cboTableList" })
+                            @Html.DropDownList("TableName", ViewData["TableList"] as SelectList, "Pilih Data", new { @class = "form-select select2DDList", @required = "required", @id = "cboTableList" })
                         </div>
                         <div class="form-floating form-floating-outline mb-3">
-                            @Html.DropDownList("User", ViewData["UserList"] as SelectList, "Select User", new { @class = "form-select select2DDList", @required = "required", @id = "cboUserList" })
+                            @Html.DropDownList("User", ViewData["UserList"] as SelectList, "Pilih Pengguna", new { @class = "form-select select2DDList", @required = "required", @id = "cboUserList" })
                         </div>
                         <div class="text-center mt-3">
                             <button id="btnFilter" class="btn btn-sm btn-outline-primary">Filter</button>
@@ -240,8 +240,8 @@
                 "language":
                 {
                     "search": "",
-                    "searchPlaceholder": "Search...",
-                    "emptyTable": "No record found.",
+                    "searchPlaceholder": "Cari...",
+                    "emptyTable": "Tidak ada data ditemukan.",
                     "processing": "<div class='overlay custom-loader-background' style='background: transparent !important;'><i class='fa fa-spinner fa-spin custom-loader-color' style='font-size:30px;color:#2196F3'></i></div>"
                 },
                 "processing": "true",
@@ -264,7 +264,7 @@
                         features: [
                             {
                                 search: {
-                                    placeholder: 'Search...',
+                                    placeholder: 'Cari...',
                                     text: '_INPUT_'
                                 }
                             },
@@ -286,7 +286,7 @@
                     }
                 },
                 "serverSide": "true",
-                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "All"]],
+                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "Semua"]],
                 "pageLength": 10,
                 "ajax":
                 {
@@ -307,14 +307,14 @@
                         "render": function (data, type, row, meta) {
                             switch (row.Status) {
                                 case "INSERT":
-                                    return "<span class=\"badge rounded-pill bg-label-success\">Create</span>";
+                                    return "<span class=\"badge rounded-pill bg-label-success\">Buat</span>";
                                     break;
                                 case "UPDATE":
-                                    return "<span class=\"badge rounded-pill bg-label-secondary\">Update</span>";
+                                    return "<span class=\"badge rounded-pill bg-label-secondary\">Ubah</span>";
                                     break;
 
                                 case "DELETE":
-                                    return "<span class=\"badge rounded-pill bg-label-danger\">Delete</span>";
+                                    return "<span class=\"badge rounded-pill bg-label-danger\">Hapus</span>";
                                     break;
 
                                 
@@ -373,7 +373,7 @@
 
         if (data == "")
         {
-            alert("Data did not have log!");
+            alert("Data tidak memiliki log!");
             return false;
         }
         else
@@ -389,7 +389,7 @@
             success: function (result) {
                 $('#PartialSection').empty();
                 $("#PartialSection").html(result);
-                $("#modalTitle").html("Audit View");
+                $("#modalTitle").html("Lihat Jejak Audit");
                 $("#CreateEditForm").modal('show');
 
             },

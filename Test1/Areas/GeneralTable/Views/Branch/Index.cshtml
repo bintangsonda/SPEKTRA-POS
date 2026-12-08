@@ -38,15 +38,15 @@
             <table id="tableData" class="datatables-custom table table-responsive table-sm w-100">
                 <thead>
                     <tr>
-                        <th>Action</th>
-                        <th>Outlet Code</th>
-                        <th>Outlet Name</th>
-                        <th>Address</th>
-                        <th>Phone</th>
-                        <th>Outlet Manager</th>
+                        <th>Aksi</th>
+                        <th>Kode Outlet</th>
+                        <th>Nama Outlet</th>
+                        <th>Alamat</th>
+                        <th>Telepon</th>
+                        <th>Manager Outlet</th>
                         <th>NPWP</th>
-                        <th>Operator ID</th>
-                        <th>Last Update</th>
+                        <th>ID Operator</th>
+                        <th>Update Terakhir</th>
                     </tr>
                 </thead>
             </table>
@@ -61,12 +61,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Add Outlet
+                    Tambah Outlet
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -77,30 +77,30 @@
                     <div class="col-12">
                         <div class="form-group">
                             <div class="form-floating form-floating-outline mb-3">
-                                @Html.TextBoxFor(model => model.BranchCode, new { @class = "form-control", placeholder = "Code", @maxlength = 5 })
-                                <label>Outlet Code</label>
+                                @Html.TextBoxFor(model => model.BranchCode, new { @class = "form-control", placeholder = "Kode", @maxlength = 5 })
+                                <label>Kode Outlet</label>
                             </div>
                             <div class="form-floating form-floating-outline mb-3">
-                                @Html.TextBoxFor(model => model.BranchName, new { @class = "form-control", placeholder = "Name", @maxlength = 50 })
-                                <label>Outlet Name</label>
+                                @Html.TextBoxFor(model => model.BranchName, new { @class = "form-control", placeholder = "Nama", @maxlength = 50 })
+                                <label>Nama Outlet</label>
                             </div>
                             <div class="form-floating form-floating-outline mb-3">
                                 @Html.TextAreaFor(model => model.Address1, 
                                     new { 
                                         @class = "form-control fomr-control-sm", 
-                                        placeholder = "Masukkan Address...", 
+                                        placeholder = "Masukkan Alamat...", 
                                         maxlength = "300",
                                         rows = "1"
                                     })
-                                <label>Address</label>
+                                <label>Alamat</label>
                             </div>
                             <div class="form-floating form-floating-outline mb-3">
-                                @Html.TextBoxFor(model => model.Phone1, new { @class = "form-control", placeholder = "Phone", @maxlength = 50 })
-                                <label>Phone Number</label>
+                                @Html.TextBoxFor(model => model.Phone1, new { @class = "form-control", placeholder = "Telepon", @maxlength = 50 })
+                                <label>Nomor Telepon</label>
                             </div>
                                <div class="form-floating form-floating-outline mb-3">
-                                @Html.TextBoxFor(model => model.BranchManager, new { @class = "form-control", placeholder = "Outlet Manager", @maxlength = 50 })
-                                <label>Outlet Manager</label>
+                                @Html.TextBoxFor(model => model.BranchManager, new { @class = "form-control", placeholder = "Manager Outlet", @maxlength = 50 })
+                                <label>Manager Outlet</label>
                             </div>
                                <div class="form-floating form-floating-outline mb-3">
                                 @Html.TextBoxFor(model => model.NPWP, new { @class = "form-control", placeholder = " NPWP ", @maxlength = 50 })
@@ -114,13 +114,13 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-end">
                 <button type="button" class="btn btn-secondary btn-sm" id="btnAddNew">
-                    <i class="ri ri-reset-left-fill me-1 icon-18px"></i> Add New
+                    <i class="ri ri-reset-left-fill me-1 icon-18px"></i> Tambah Baru
                 </button>
                 <button type="button" class="btn btn-success btn-sm SaveInsert" id="btnSave_Deffered">
-                    <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                    <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
                 </button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
         </div>
@@ -192,7 +192,7 @@
                 columnDefs: [
                     {
                         targets: [0],
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
@@ -261,7 +261,7 @@
                             {
                                 pageLength: {
                                     menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                         ]
@@ -273,12 +273,12 @@
                                     {
                                         text: `
                                             <i class="icon-base ri ri-add-line icon-sm me-0 d-inline-block"></i>
-                                            <span class="d-none d-sm-inline-block">Add</span>
+                                            <span class="d-none d-sm-inline-block">Tambah</span>
                                         `,
                                         className: 'btn add-new me-2 d-flex align-items-center',  // 🔥 warna + jarak kanan + center
                                         action: function (e, dt, node, config) {
                                             $("#BranchCode").prop("disabled",false)
-                                            $("#defferedAmmortizeLabel").text("Add Outlet")
+                                            $("#defferedAmmortizeLabel").text("Tambah Outlet")
                                             ClearModal();
                                             let modal = new bootstrap.Modal(document.getElementById('ModalInsert'));
                                             modal.show();
@@ -291,7 +291,7 @@
 
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari Outlet',
                                     text: '_INPUT_'
                                 }
                             },
@@ -335,16 +335,16 @@
                         $("#Phone1").val(data.Phone1)
                         $("#BranchManager").val(data.BranchManager)
                         $("#NPWP").val(data.NPWP)
-                        $("#defferedAmmortizeLabel").text("Edit Categories")
+                        $("#defferedAmmortizeLabel").text("Ubah Outlet")
                         let modal = new bootstrap.Modal(document.getElementById('ModalInsert'));
                         modal.show();
                         $("#FormAction").val(2)
                     } else {
-                        SweetAlertError('Not Found', 'Category data could not be found.');
+                        SweetAlertError('Tidak Ditemukan', 'Data Outlet tidak dapat ditemukan.');
                     }
                 },
                 error: function () {
-                    SweetAlertError('Error', 'Failed to load Category data. Please try again.');
+                    SweetAlertError('Kesalahan', 'Gagal memuat data Outlet. Silakan coba lagi.');
                 }
             });
 
@@ -354,8 +354,8 @@
             if ($('#PageDelete').val() == 1) {
                 const code = $(this).data('code');
                 SweetAlertConfirm(
-                    'Delete Confirmation',
-                    'Are you sure you want to delete this data, Outlet Code:' + code,
+                    'Konfirmasi Hapus',
+                    'Apakah Anda yakin ingin menghapus data ini, Kode Outlet:' + code,
                     function () {
                         $.ajax({
                             type: "POST",
@@ -369,18 +369,18 @@
                             success: function (respond) {
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                             },
                             error: function (respond, xhr, msg) {
-                                SweetAlertError('Failed!', respond);
+                                SweetAlertError('Gagal!', respond);
                             }
                         })
                     }
@@ -390,7 +390,7 @@
 
         $("#btnAddNew").on('click',function(){
             ClearModal();
-            $("#defferedAmmortizeLabel").text("Add Outlet")
+            $("#defferedAmmortizeLabel").text("Tambah Outlet")
             $("#BranchCode").prop("disabled",false)
             $("#FormAction").val(1)
         })
@@ -399,13 +399,13 @@
             if ($('#PageInsert').val() == 1) {
                 if($("#BranchCode").val()==""||$("#BranchName").val()==""||$("#Address1").val()==""
                 ||$("#Phone1").val()==""||$("#BranchManager").val()==""||$("#NPWP").val()==""){
-                    SweetAlertError('Failed', 'All Field are required!');
+                    SweetAlertError('Gagal', 'Semua Kolom wajib diisi!');
 
                     return false;
                 }
                 SweetAlertConfirm(
-                    'Confirmation',
-                    'Are you sure you want to Save this data, Outlet Code:' + $("#BranchCode").val(),
+                    'Konfirmasi',
+                    'Apakah Anda yakin ingin menyimpan data ini, Kode Outlet:' + $("#BranchCode").val(),
                     function () {
                         $.ajax({
                             type: "POST",
@@ -425,24 +425,24 @@
                             success: function (respond) {
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                     $("#FormAction").val('2');
                                     $("#BranchCode").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Outlet")
+                                    $("#defferedAmmortizeLabel").text("Ubah Outlet")
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                      $("#FormAction").val('2');
                                     $("#BranchCode").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Outlet")
+                                    $("#defferedAmmortizeLabel").text("Ubah Outlet")
                                 }
                             },
                             error: function (respond, xhr, msg) {
-                                SweetAlertError('Failed!', respond.msg);
+                                SweetAlertError('Gagal!', respond.msg);
                             }
                         })
                     }

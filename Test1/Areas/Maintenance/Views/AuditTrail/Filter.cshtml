@@ -38,11 +38,11 @@
             <div class="card-body py-6 px-0">
                 <div class="d-flex justify-content-between flex-wrap gap-6">
                     <div>
-                        <h6>Filters:</h6>
-                        <p class="mb-1">Date : @ViewData["From"] - @ViewData["To"]</p>
+                        <h6>Filter:</h6>
+                        <p class="mb-1">Tanggal : @ViewData["From"] - @ViewData["To"]</p>
                         <p class="mb-1">Data : @ViewData["Data"]</p>
-                        <p class="mb-1">User : @ViewData["User"]</p>
-                        <p class="mb-1">Generated at: @DateTime.Now.ToString("dd MMM yyyy hh:mm")</p>
+                        <p class="mb-1">Pengguna : @ViewData["User"]</p>
+                        <p class="mb-1">Dibuat pada: @DateTime.Now.ToString("dd MMM yyyy hh:mm")</p>
                     </div>
                     
                 </div>
@@ -62,15 +62,15 @@
                                         <div class="meta">
                                             @if(item.Status == "INSERT")
                                             {
-                                                <span class="badge rounded-pill bg-label-success">Insert</span>
+                                                <span class="badge rounded-pill bg-label-success">Buat</span>
                                             }
                                             else if(item.Status == "UPDATE")
                                             {
-                                                <span class="badge rounded-pill bg-label-primary">Update</span>
+                                                <span class="badge rounded-pill bg-label-primary">Ubah</span>
                                             }
                                             else if(item.Status == "DELETE")
                                             {
-                                                <span class="badge rounded-pill bg-label-danger">Delete</span>
+                                                <span class="badge rounded-pill bg-label-danger">Hapus</span>
                                             }
                                             else
                                             {
@@ -95,8 +95,8 @@
                                         
                                         <div class="d-flex justify-content-between align-items-center flex-wrap mt-2">
                                             <div>
-                                                <p class="text-body-secondary mb-2">By: @item.UserId</p>
-                                                <p class="text-body-secondary mb-2">Key: @item.Key</p>
+                                                <p class="text-body-secondary mb-2">Oleh: @item.UserId</p>
+                                                <p class="text-body-secondary mb-2">Kunci: @item.Key</p>
 @*                                                 <p class="text-body-secondary mb-2">Timestamp: @item.UpdatedDate.ToString("dd MMM yyyy hh:mm")</p>
  *@
                                             </div>
@@ -121,7 +121,7 @@
                 @* <button class="btn btn-outline-secondary d-grid w-100 mb-4 waves-effect">Download</button> *@
 
                 <a class="btn btn-outline-secondary d-grid w-100 me-4 waves-effect" target="_blank" onclick="window.print()" href="#">
-                        Print
+                        Cetak
                     </a>
                
             </div>

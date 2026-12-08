@@ -312,7 +312,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             if (user.Password != user.ConfirmPassword)
             {
-                return Json("Password does not match");
+                return Json("Kata sandi tidak cocok");
             }
 
             try
@@ -465,9 +465,9 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
         public JsonResult GetExp()
         {
             List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> RP = new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
-            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "7 Day", Value = "7D" });
-            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "14 Day", Value = "14D" });
-            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "1 Month", Value = "1M" });
+            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "7 Hari", Value = "7D" });
+            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "14 Hari", Value = "14D" });
+            RP.Add(new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem() { Text = "1 Bulan", Value = "1M" });
             return Json(RP);
         }
 
@@ -501,7 +501,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             if (IDS.Maintenance.User.UserExist(userid))
             {
-                c.msg_ = "Data Already Exist!";
+                c.msg_ = "Data sudah ada!";
                 c.response_ = "error";
             }
             else
@@ -513,7 +513,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                 }
                 else
                 {
-                    c.msg_ = "Same thing Wrong!";
+                    c.msg_ = "Terjadi kesalahan!";
                     c.response_ = "error";
                 }
             }
@@ -602,7 +602,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                 }
                 else
                 {
-                    c.msg_ = "Same thing Wrong!";
+                    c.msg_ = "Terjadi kesalahan!";
                     c.response_ = "error";
                 }
 
@@ -613,7 +613,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
         [HttpPost]
         public async Task<string> DeleteUserId()
         {
-            string return_ = "{'msg_':'data cant be deleted','response_':'error'}";
+            string return_ = "{'msg_':'data tidak dapat dihapus','response_':'error'}";
 
             //System.IO.Stream req = Request.InputStream;
             //req.Seek(0, System.IO.SeekOrigin.Begin);
@@ -627,7 +627,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                 var userid = o.SelectToken("userid").ToString();
                 if (IDS.Maintenance.User.DeleteUserId(userid))
                 {
-                    return_ = Newtonsoft.Json.JsonConvert.SerializeObject(new ReplayToClient() { msg_ = "data has been deleted!", response_ = "ok" });
+                    return_ = Newtonsoft.Json.JsonConvert.SerializeObject(new ReplayToClient() { msg_ = "data telah dihapus!", response_ = "ok" });
                 }
             }
             return return_;
@@ -661,18 +661,18 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             if (InsertAccess <= 0 || EditAccess <= 0)
             {
-                return Json("Your do not have access to change user password");
+                return Json("Anda tidak memiliki akses untuk mengubah kata sandi pengguna");
             }
 
 
             if (string.IsNullOrWhiteSpace(data["UserID"]) || string.IsNullOrWhiteSpace(data["Password"]) || string.IsNullOrWhiteSpace(data["ConfirmPassword"]))
             {
-                return Json("Error: Invalid data. Please contact your administrator");
+                return Json("Kesalahan: Data tidak valid. Silakan hubungi administrator Anda");
             }
 
             if (data["Password"] != data["ConfirmPassword"])
             {
-                return Json("Password does not match");
+                return Json("Kata sandi tidak cocok");
             }
 
             try
@@ -682,7 +682,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
                 IDS.Maintenance.User.UserPassChange(userID, password);
 
-                return Json(string.Format("User {0} password has been changed", userID));
+                return Json(string.Format("Kata sandi pengguna {0} telah diubah", userID));
             }
             catch (Exception ex)
             {
@@ -704,7 +704,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
             }
             catch
             {
-                return Json(new { status = 500, message = "Failed to get area data" });
+                return Json(new { status = 500, message = "Gagal mendapatkan data area" });
             }
         }
     }

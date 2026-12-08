@@ -1,0 +1,462 @@
+@model Transaction.Employee.CashierH
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Transaksi Tertunda";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/select2/select2.css" />
+    <link rel="stylesheet" href="~/assets/vendor/libs/flatpickr/flatpickr.css" />
+    <link rel="stylesheet" href="~/assets/css/custom.css" />
+}
+@Html.Hidden("PageEdit", Convert.ToInt32(ViewData["Page.Edit"]))
+@Html.Hidden("PageDelete", Convert.ToInt32(ViewData["Page.Delete"]))
+@Html.Hidden("PageInsert", Convert.ToInt32(ViewData["Page.Insert"]))
+@Html.Hidden("FormAction", Convert.ToInt32(ViewData["FormAction"]))
+
+<!--Table Data-->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center">
+            <i class="ri ri-time-line me-2 text-primary" style="font-size: 1.5rem;"></i>
+            <h4 class="card-title mb-0 fw-semibold text-primary">
+                @ViewBag.Title
+            </h4>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-filter p-3">
+            <div class="row g-2 align-items-end">
+
+                <!-- FROM DATE -->
+                <div class="col-6 col-md-2">
+                    <div class="form-floating form-floating-outline">
+                        @Html.TextBox(
+                            "FromDate",
+                            new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1)
+                                    .ToString("dd/MMM/yyyy", System.Globalization.CultureInfo.InvariantCulture),
+                                new {
+                                    id = "txtFromDate",
+                                    @class = "form-control form-control-sm",
+                                    type = "text",
+                                    placeholder = "dd/mmm/yyyy"
+                            }
+                        )
+                        <label for="txtFromDate">Dari</label>
+                    </div>
+                </div>
+
+                <!-- TO DATE -->
+                <div class="col-6 col-md-2">
+                    <div class="form-floating form-floating-outline">
+                        @Html.TextBox(
+                            "ToDate",
+                            DateTime.Now.ToString("dd/MMM/yyyy", System.Globalization.CultureInfo.InvariantCulture),
+                            new {
+                                id = "txtToDate",
+                                @class = "form-control form-control-sm",
+                                type = "text",
+                                placeholder = "dd/mmm/yyyy"
+                            }
+                        )
+                        <label for="txtToDate">Sampai</label>
+                    </div>
+                </div>
+
+                <!-- BRANCH -->
+                <div class="col-12 col-md-3">
+                    <div class="form-floating form-floating-outline">
+                        @Html.DropDownList(
+                            "BranchCode",
+                            ViewData["BranchList"] as SelectList,
+                            "All Outlet",
+                            new {
+                                @class = "form-control form-control-sm select2",
+                                data_placeholder = "Pilih Outlet"
+                            }
+                        )
+                        <label>Outlet</label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-1">
+                    <button type="button" class="btn btn-info" onclick="getData()">
+                        <i class="icon-base ri ri-search-line icon-sm text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-datatable">
+            <table id="tableData" class="datatables-custom table table-responsive table-sm w-100">
+                <thead>
+                    <tr>
+                        <th>Aksi</th>
+                        <th>Kode</th>
+                        <th>Tanggal</th>
+                        <th>Outlet</th>
+                        <th>Pelanggan</th>
+                        <th class="text-end">Jumlah</th>
+                        <th>Dibuat Oleh</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+<!--Table Data-->
+<!-- Loading Page -->
+<div id="loading" style="display:none; height:100%; width:100%">
+    <div class="loading-wave" id="loading-content">
+        <div class="loading-bar"></div>
+        <div class="loading-bar"></div>
+        <div class="loading-bar"></div>
+        <div class="loading-bar"></div>
+    </div>
+    <div class="loading loading07">
+        <span data-text="S">S</span>
+        <span data-text="P">P</span>
+        <span data-text="E">E</span>
+        <span data-text="K">K</span>
+        <span data-text="T">T</span>
+        <span data-text="R">R</span>
+        <span data-text="A">A</span>
+    </div>
+</div>
+<!-- Loading Page -->
+
+<!-- Process Modal -->
+<div class="modal fade" id="ModalProcess" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
+                <h4 class="modal-title mb-0 fw-semibold text-white">Proses Transaksi Tertunda</h4>
+                <button type="button" class="btn shadow-none p-0" data-bs-dismiss="modal" aria-label="Tutup">
+                    <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
+                </button>
+            </div>
+            <div class="modal-body bg-white">
+                <input type="hidden" id="ProcessTransCode" />
+
+                <div class="mb-3">
+                    <div><strong>Transaksi:</strong> <span id="ProcessTransCodeText">-</span></div>
+                    <div><strong>Total:</strong> <span id="ProcessTotalText">-</span></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="ProcessDate">Tanggal Proses</label>
+                    <input type="text" id="ProcessDate" class="form-control" placeholder="dd/mm/yyyy" />
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0" id="ProcessDetailTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Item</th>
+                                <th width="70">Qty</th>
+                                <th width="120">Harga</th>
+                                <th width="130">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer py-2 px-3 border-0 bg-white">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" onclick="confirmProcess()">
+                    <i class="ri ri-checkbox-circle-line me-1"></i> Proses
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/assets/vendor/libs/moment/moment.js"></script>
+    <script src="~/assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
+    <script src="~/assets/vendor/libs/select2/select2.js"></script>
+    <script src="~/assets/vendor/libs/flatpickr/flatpickr.js"></script>
+    <script type="text/javascript">
+        const token = $('input[name="__RequestVerificationToken"]').val();
+        const getDataUrl = '@Url.Action("GetData", "TransactionPending", new { area = "Employee" })';
+        const detailUrl = '@Url.Action("Detail", "TransactionPending", new { area = "Employee" })';
+        const processUrl = '@Url.Action("Process", "TransactionPending", new { area = "Employee" })';
+        const deleteUrl = '@Url.Action("Delete", "TransactionPending", new { area = "Employee" })';
+        var canProcess = @Convert.ToInt32(ViewData["CanProcess"] ?? 0);
+
+        var table = null;
+        var processDatePicker = null;
+
+        $(document).ready(function () {
+            flatpickr("#txtFromDate", {
+                dateFormat: "d/M/Y",
+                disableMobile: true,
+                static: true,
+            });
+            flatpickr("#txtToDate", {
+                dateFormat: "d/M/Y",
+                disableMobile: true,
+                static: true,
+            });
+            processDatePicker = flatpickr("#ProcessDate", {
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "d/M/Y",
+                defaultDate: new Date(),
+                disableMobile: true
+            });
+
+            table = getData();
+
+            $('#BranchCode').select2({
+                placeholder: 'Semua',
+                allowClear: true,
+                width: '100%'
+            });
+        });
+
+        function getData() {
+            return $('#tableData').DataTable({
+                bDestroy: true,
+                processing: true,
+                serverSide: true,
+                "bAutoWidth": true,
+                scrollX: true,
+                ajax: {
+                    url: getDataUrl,
+                    type: 'POST',
+                    dataType: "JSON",
+                    data: {
+                        "TransDateFrom": $("#txtFromDate").val(),
+                        "TransDateTo": $("#txtToDate").val(),
+                        "Branch": $("#BranchCode").val()
+                    }
+                },
+                columns: [
+                    { data: 'action', name: 'action', orderable: false },
+                    { data: "TransCode", name: "TransCode" },
+                    {
+                        "data": "TransDate", "name": "TransDate",
+                        "render": function (data, type, row, meta) {
+                            return moment(row.TransDate).format('DD/MMM/YYYY HH:mm:ss');
+                        }
+                    },
+                    { "data": "BranchCode", "name": "BranchCode" },
+                    { "data": "CustID", "name": "CustID" },
+                    {
+                        data: "TransTotalAmt",
+                        name: "TransTotalAmt",
+                        render: function (data) {
+                            return Number(data).toLocaleString('id-ID');
+                        }
+                    },
+                    { "data": "OperatorID", "name": "OperatorID" },
+                    {
+                        data: "TransRemark", name: "TransRemark",
+                        render: function (data) {
+                            return data || '';
+                        }
+                    }
+                ],
+                columnDefs: [
+                    {
+                        targets: [0],
+                        title: 'Aksi',
+                        searchable: false,
+                        orderable: false,
+                        render: (data, type, full, meta) => {
+                            if (canProcess !== 1) {
+                                return '';
+                            }
+
+                            return `<div class="d-flex align-items-center">
+                                <a href="javascript:;"
+                                   class="btn btn-icon btn-text-success rounded-pill process-record"
+                                   data-code="${full.TransCode}" title="Proses">
+                                    <i class="icon-base ri ri-checkbox-circle-line icon-md text-success"></i>
+                                </a>
+                                <a href="javascript:;"
+                                   class="btn btn-icon btn-text-danger rounded-pill delete-record"
+                                   data-code="${full.TransCode}" title="Hapus">
+                                    <i class="icon-base ri ri-delete-bin-6-line icon-md text-danger"></i>
+                                </a>
+                            </div>`;
+                        }
+                    },
+                    { "targets": [1] },
+                    { "targets": [2] },
+                    { "targets": [3] },
+                    { "targets": [4] },
+                    {
+                        class: "text-end",
+                        "targets": [5]
+                    },
+                    { "targets": [6] },
+                    { "targets": [7] }
+                ],
+                select: {
+                    style: 'os',
+                },
+                order: [[2, 'desc']],
+                layout: {
+                    topStart: {
+                        rowClass: 'row m-2 my-0 mt-0 justify-content-between',
+                        features: [
+                            {
+                                pageLength: {
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
+                                }
+                            },
+                        ]
+                    },
+                    topEnd: {
+                        features: [
+                            {
+                                search: {
+                                    placeholder: 'Cari Transaksi Tertunda',
+                                    text: '_INPUT_'
+                                }
+                            },
+                        ]
+                    },
+                    bottomStart: {
+                        rowClass: 'row mx-3 justify-content-between',
+                        features: ['info']
+                    },
+                    bottomEnd: 'paging'
+                },
+                language: {
+                    processing: 'Memuat...',
+                    info: 'Menampilkan _START_ - _END_ dari _TOTAL_ data',
+                    infoEmpty: 'Menampilkan 0 - 0 dari 0 data',
+                    infoFiltered: '(difilter dari _MAX_ total data)',
+                    zeroRecords: 'Tidak ada data yang cocok',
+                    emptyTable: 'Tidak ada data tersedia',
+                    paginate: {
+                        next: '<i class="icon-base ri ri-arrow-right-s-line scaleX-n1-rtl icon-22px"></i>',
+                        previous: '<i class="icon-base ri ri-arrow-left-s-line scaleX-n1-rtl icon-22px"></i>',
+                        first: '<i class="icon-base ri ri-skip-back-mini-line scaleX-n1-rtl icon-22px"></i>',
+                        last: '<i class="icon-base ri ri-skip-forward-mini-line scaleX-n1-rtl icon-22px"></i>'
+                    }
+                }
+            });
+        }
+
+        $('.datatables-custom').on('click', '.process-record', function () {
+            const code = $(this).data('code');
+
+            $.ajax({
+                url: detailUrl,
+                type: 'POST',
+                data: { TransCode: code },
+                dataType: 'json',
+                success: function (res) {
+                    if (!res || !res.TransCode) {
+                        Swal.fire('Kesalahan', 'Transaksi tidak ditemukan.', 'error');
+                        return;
+                    }
+
+                    $('#ProcessTransCode').val(res.TransCode);
+                    $('#ProcessTransCodeText').text(res.TransCode);
+                    $('#ProcessTotalText').text('Rp ' + Number(res.TransTotalAmt).toLocaleString('id-ID'));
+
+                    let rows = '';
+                    (res.Details || []).forEach(function (d) {
+                        let variant = d.VariantValue ? `<br><small class="text-muted">${d.VariantValue}</small>` : '';
+                        rows += `<tr>
+                                    <td><strong>${d.ProductName}</strong>${variant}</td>
+                                    <td>${d.Qty}</td>
+                                    <td>Rp ${Number(d.Price).toLocaleString('id-ID')}</td>
+                                    <td>Rp ${Number(d.Price * d.Qty).toLocaleString('id-ID')}</td>
+                                 </tr>`;
+                    });
+                    $('#ProcessDetailTable tbody').html(rows);
+
+                    if (processDatePicker) {
+                        processDatePicker.setDate(new Date(), true);
+                    }
+
+                    let modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('ModalProcess'));
+                    modal.show();
+                },
+                error: function () {
+                    Swal.fire('Kesalahan', 'Gagal memuat detail transaksi.', 'error');
+                }
+            });
+        });
+
+        function confirmProcess() {
+            const code = $('#ProcessTransCode').val();
+            const processDate = $('#ProcessDate').val();
+
+            if (!processDate) {
+                Swal.fire('Gagal', 'Silakan pilih tanggal proses.', 'warning');
+                return;
+            }
+
+            Swal.fire({
+                title: 'Proses transaksi?',
+                text: 'Transaksi ' + code + ' akan diproses pada ' + processDate + '.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Proses',
+                cancelButtonText: 'Batal'
+            }).then(function (r) {
+                if (!r.isConfirmed) return;
+
+                $.post(processUrl, { TransCode: code, ProcessDate: processDate })
+                    .done(function (res) {
+                        if (res && res.success === 1) {
+                            let modal = bootstrap.Modal.getInstance(document.getElementById('ModalProcess'));
+                            if (modal) modal.hide();
+
+                            if (res.warning === 1) {
+                                Swal.fire('Peringatan', res.msg, 'warning');
+                            } else {
+                                Swal.fire('Berhasil', res.msg, 'success');
+                            }
+                            table.ajax.reload(null, false);
+                        } else {
+                            Swal.fire('Gagal', (res && res.msg) || 'Proses gagal.', 'error');
+                        }
+                    })
+                    .fail(function () {
+                        Swal.fire('Kesalahan', 'Proses gagal, silakan coba lagi.', 'error');
+                    });
+            });
+        }
+
+        $('.datatables-custom').on('click', '.delete-record', function () {
+            const code = $(this).data('code');
+
+            Swal.fire({
+                title: 'Hapus transaksi tertunda?',
+                text: 'Transaksi ' + code + ' akan ditandai DIBATALKAN. Stok tidak akan diperbarui.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#d33'
+            }).then(function (r) {
+                if (!r.isConfirmed) return;
+
+                $.post(deleteUrl, { TransCode: code })
+                    .done(function (res) {
+                        if (res && res.success === 1) {
+                            Swal.fire('Berhasil', res.msg, 'success');
+                            table.ajax.reload(null, false);
+                        } else {
+                            Swal.fire('Gagal', (res && res.msg) || 'Penghapusan gagal.', 'error');
+                        }
+                    })
+                    .fail(function () {
+                        Swal.fire('Kesalahan', 'Penghapusan gagal, silakan coba lagi.', 'error');
+                    });
+            });
+        });
+    </script>
+}

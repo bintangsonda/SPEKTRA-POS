@@ -190,7 +190,7 @@ namespace SPOS.Web.UI.Areas.Reporting.Controllers
         // Judul: "STOCK AKHIR ALL OUTLET SELASA 20 OCT 26"
         private string BuildReportTitle(DateTime reportDate, string branch, List<StockReportBranch> data)
         {
-            string branchLabel = "ALL OUTLET";
+            string branchLabel = "SEMUA CABANG";
             if (branch != "All")
             {
                 branchLabel = branch;

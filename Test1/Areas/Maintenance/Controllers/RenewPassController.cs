@@ -33,7 +33,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             ViewBag.UserMenu = MainMenu;
             ViewBag.UserLogin = sUser;
-            ViewBag.Title = "Renew Password";
+            ViewBag.Title = "Perbarui Kata Sandi";
             return View();
         }
 
@@ -56,11 +56,11 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                 var confirmpass = o.SelectToken("confirmpass").ToString();
                 if (IDS.Maintenance.User.UserPassChange(Convert.ToString(sUser), new Tool.clsCryptho().Encrypt(oldpass, "ids"), new Tool.clsCryptho().Encrypt(newpass, "ids"), new Tool.clsCryptho().Encrypt(confirmpass, "ids")))
                 {
-                    result = new { status = "success", msg = "Sucess Change Password" };
+                    result = new { status = "success", msg = "Berhasil mengubah kata sandi" };
                 }
                 else
                 {
-                    result = new { status = "error", msg = "Wrong Password" };
+                    result = new { status = "error", msg = "Kata sandi salah" };
                 }
             }
             return Json(result);

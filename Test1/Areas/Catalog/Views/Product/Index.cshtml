@@ -1,7 +1,7 @@
 ﻿@model General.Catalog.Product
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Product List";
+    ViewBag.Title = "Daftar Produk";
 }
 <style>
      .nav-tabs .nav-link.active {
@@ -47,14 +47,14 @@
 
                 <div class="col-sm-3">
                     <div class="form-floating form-floating-outline">
-                        @Html.DropDownList("BranchFilter", ViewData["BranchList"] as SelectList,"All", new { @class = "form-control form-control-sm select2" })
+                        @Html.DropDownList("BranchFilter", ViewData["BranchList"] as SelectList,"Semua", new { @class = "form-control form-control-sm select2" })
                         <label for="BranchFilter">Outlet</label>
                     </div>
                 </div>
                 <div class="col-sm-3">
                     <div class="form-floating form-floating-outline">
-                        @Html.DropDownList("CategoriesFilter", ViewData["CategoriesList"] as SelectList,"All", new { @class = "form-control form-control-sm select2" })
-                        <label for="CategoriesFilter">Category</label>
+                        @Html.DropDownList("CategoriesFilter", ViewData["CategoriesList"] as SelectList,"Semua", new { @class = "form-control form-control-sm select2" })
+                        <label for="CategoriesFilter">Kategori</label>
                     </div>
                 </div>
 
@@ -70,16 +70,16 @@
             <table id="tableData" class="datatables-custom table table-responsive table-sm w-100">
                 <thead>
                     <tr>
-                        <th>Action</th>
-                        <th>Product Code</th>
-                        <th>Product Name</th>
-                        <th>Category Code</th>
+                        <th>Aksi</th>
+                        <th>Kode Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Kode Kategori</th>
                         <th>Outlet</th>
                         <th>Status</th>
                         <th>Harga</th>
-                        <th>Description</th>
-                        <th>Operator ID</th>
-                        <th>Last Update</th>
+                        <th>Keterangan</th>
+                        <th>ID Operator</th>
+                        <th>Terakhir Diperbarui</th>
                     </tr>
                 </thead>
             </table>
@@ -94,12 +94,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="defferedAmmortizeLabel">
-                    Add Product
+                    Tambah Produk
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -120,7 +120,7 @@
                         <button class="nav-link" id="tab-list"
                                 data-bs-toggle="tab" data-bs-target="#pane-list"
                                 type="button" role="tab">
-                           Product Variant
+                           Varian Produk
                         </button>
                     </li>
                    
@@ -128,14 +128,14 @@
                         <button class="nav-link" id="tab-list"
                                 data-bs-toggle="tab" data-bs-target="#pane-online"
                                 type="button" role="tab">
-                           Packaging Online
+                           Kemasan Online
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="tab-list"
                                 data-bs-toggle="tab" data-bs-target="#pane-offline"
                                 type="button" role="tab">
-                           Packaging Offline
+                           Kemasan Offline
                         </button>
                     </li>
                 </ul>
@@ -147,11 +147,11 @@
                                 <div class="form-group">
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.TextBoxFor(model => model.ProdCode, new { @class = "form-control", placeholder = "AUTO", @maxlength = 5 })
-                                        <label>Product Code</label>
+                                        <label>Kode Produk</label>
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.TextBoxFor(model => model.ProdName, new { @class = "form-control", placeholder = "AUTO", @maxlength = 50 })
-                                        <label>Product Name</label>
+                                        <label>Nama Produk</label>
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownListFor(model => model.UOM, ViewData["UOMList"] as SelectList, new { @class = "form-control form-control-sm select2" })
@@ -159,7 +159,7 @@
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownListFor(model => model.ItemType,ViewData["ItemTypeList"] as SelectList, new { @class = "form-control form-control-sm select2" })
-                                        <label>Item Type</label>
+                                        <label>Tipe Item</label>
                                     </div>
                                       <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownListFor(model => model.Branch,ViewData["BranchList"] as SelectList, new { @class = "form-control form-control-sm select2",@disabled="disabled" })
@@ -167,19 +167,19 @@
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownListFor(model => model.CategoriesCode, ViewData["CategoriesList"] as SelectList, new { @class = "form-control form-control-sm select2" })
-                                        <label>Category</label>
+                                        <label>Kategori</label>
                                     </div>
                                     <div class="row"> 
                                         <div class="col-sm-6">
                                              <div class="form-floating form-floating-outline mb-3">
                                                 @Html.TextBoxFor(model => model.Harga, new { @class = "form-control", placeholder = "masukan harga...",onkeyup = "InputNumber(this)", @maxlength = 15 })
-                                                <label>Harga Product</label>
+                                                <label>Harga Produk</label>
                                             </div>
                                     
                                         </div>
                                         <div class="col-sm-6">
                                            <div class="status-switch-wrapper d-flex align-items-center gap-3 mb-3">
-                                                <label class="status-title">Status Active</label>
+                                                <label class="status-title">Status Aktif</label>
 
                                                 <div class="form-check form-switch d-flex align-items-center gap-2">
                                                         @Html.CheckBoxFor(model => model.Status,new { @id = "cboStatus", @class = "form-check-input status-toggle" })
@@ -197,13 +197,13 @@
                                                 maxlength = "300",
                                                 rows = "1"
                                             })
-                                        <label>Description</label>
+                                        <label>Keterangan</label>
                                     </div>
                                 </div>
                         
                             </div>
                             <div class="col-6">
-                                <label class="form-label fw-bold">Upload Gambar Product</label>
+                                <label class="form-label fw-bold">Unggah Gambar Produk</label>
                                 <input type="file" 
                                        id="ImageFile" 
                                        name="ImageFile" 
@@ -219,7 +219,7 @@
                                 </div>
 
 
-                                <label class="form-label fw-bold mt-5">Preview Product</label>
+                                <label class="form-label fw-bold mt-5">Pratinjau Produk</label>
                                 <div class="text-center">
                                     <div class="card shadow-sm"
                                          style="width: 180px; border-radius: 10px; margin: 0 auto;">
@@ -241,7 +241,7 @@
 
                       <div class="tab-pane fade" id="pane-list" role="tabpanel">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="fw-bold mb-0"># Variant</h6>
+                                <h6 class="fw-bold mb-0"># Varian</h6>
                                 <button type="button" class="btn btn-sm btn-primary" id="btnAddListVarian">
                                     + Tambah
                                 </button>
@@ -251,8 +251,8 @@
                                 <thead>
                                     <tr>
                                         <th class="text-center" style="width:10px">#</th>
-                                        <th style="width:180px">Variant</th>
-                                        <th class="text-center" style="width:10px">Action</th>
+                                        <th style="width:180px">Varian</th>
+                                        <th class="text-center" style="width:10px">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -266,7 +266,7 @@
 
                         <!-- Header -->
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="fw-bold mb-0"># Package List</h6>
+                            <h6 class="fw-bold mb-0"># Daftar Paket</h6>
 
                             <button type="button"
                                     class="btn btn-sm btn-primary"
@@ -283,7 +283,7 @@
                                     <th style="width: 250px;">ProdCode</th>
                                     <th style="width: 150px;">Qty</th>
                                     <th style="width: 180px;">Satuan</th>
-                                    <th class="text-center" style="width: 100px;">Action</th>
+                                    <th class="text-center" style="width: 100px;">Aksi</th>
                                 </tr>
                             </thead>
 
@@ -299,7 +299,7 @@
 
                         <!-- Header -->
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="fw-bold mb-0"># Package List</h6>
+                            <h6 class="fw-bold mb-0"># Daftar Paket</h6>
 
                             <button type="button"
                                     class="btn btn-sm btn-primary"
@@ -316,7 +316,7 @@
                                     <th style="width: 250px;">ProdCode</th>
                                     <th style="width: 150px;">Qty</th>
                                     <th style="width: 180px;">Satuan</th>
-                                    <th class="text-center" style="width: 100px;">Action</th>
+                                    <th class="text-center" style="width: 100px;">Aksi</th>
                                 </tr>
                             </thead>
 
@@ -332,13 +332,13 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-center">
                 <button type="button" class="btn btn-secondary btn-sm" id="btnAddNew">
-                    <i class="ri ri-reset-left-fill me-1 icon-18px"></i> Add New
+                    <i class="ri ri-reset-left-fill me-1 icon-18px"></i> Tambah Baru
                 </button>
                 <button type="button" class="btn btn-success btn-sm SaveInsert" id="btnSave">
-                    <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                    <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
                 </button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
                
@@ -354,12 +354,12 @@
             <!-- Header -->
             <div class="modal-header bg-primary py-2 px-3 d-flex justify-content-between align-items-center">
                 <h4 class="modal-title mb-0 fw-semibold text-white" id="xxx">
-                    Duplicate Product
+                    Duplikat Produk
                 </h4>
                 <button type="button"
                         class="btn shadow-none p-0"
                         data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="Tutup">
                     <i class="icon-base ri ri-close-large-line icon-md text-white"></i>
                 </button>
             </div>
@@ -373,15 +373,15 @@
                                 <div class="form-group">
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.TextBox("productCode", null, new { @class = "form-control", placeholder = "AUTO",@disabled="disabled", maxlength = 5 })
-                                        <label>Product Code</label>
+                                        <label>Kode Produk</label>
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownList("OutletFrom",ViewData["BranchList"] as SelectList, new { @class = "form-control form-control-sm select2",@disabled="disabled", })
-                                        <label>Outlet From</label>
+                                        <label>Outlet Asal</label>
                                     </div>
                                     <div class="form-floating form-floating-outline mb-3">
                                         @Html.DropDownList("OutletTo",ViewData["BranchList"] as SelectList, new { @class = "form-control form-control-sm select2" })
-                                        <label>Outlet To</label>
+                                        <label>Outlet Tujuan</label>
                                     </div>
                                 </div>
                             </div>
@@ -393,10 +393,10 @@
             <!-- Footer -->
             <div class="modal-footer py-2 px-3 border-0 justify-content-center">
                 <button type="button" class="btn btn-success btn-sm SaveInsert" onclick="DuplicateProdut()" id="btnDuplicate">
-                    <i class="ri ri-check-fill me-1 icon-18px"></i> Save
+                    <i class="ri ri-check-fill me-1 icon-18px"></i> Simpan
                 </button>
                 <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
-                    <i class="ri ri-close-line me-1 icon-18px"></i> Close
+                    <i class="ri ri-close-line me-1 icon-18px"></i> Tutup
                 </button>
             </div>
                
@@ -455,7 +455,7 @@
         $(document).ready(function () {
             table=getData();
             $('#CategoriesFilter').select2({
-                placeholder: 'All',
+                placeholder: 'Semua',
                 allowClear: true,
                 width: '100%'
             });
@@ -490,7 +490,7 @@
                             if (data === true || data === "true" || data == 1) {
                                 return `<span class="badge bg-success">Aktif</span>`;
                             }
-                            return `<span class="badge bg-danger">Inactive</span>`;
+                            return `<span class="badge bg-danger">Tidak Aktif</span>`;
                         }
                     },
                     { data: "Harga", name: "Harga",
@@ -510,7 +510,7 @@
                 columnDefs: [
                     {
                         targets: [0],
-                        title: 'Actions',
+                        title: 'Aksi',
                         searchable: false,
                         orderable: false,
                         render: (data, type, full, meta) => {
@@ -594,8 +594,8 @@
                         features: [
                             {
                                 pageLength: {
-                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "All"]],
-                                    text: 'Show _MENU_ entries'
+                                    menu: [[1, 10, 25, 50, 100, 1000, -1], [1, 10, 25, 50, 100, 1000, "Semua"]],
+                                    text: 'Tampilkan _MENU_ data'
                                 }
                             },
                         ]
@@ -607,13 +607,13 @@
                                     {
                                         text: `
                                             <i class="icon-base ri ri-add-line icon-sm me-0 d-inline-block"></i>
-                                            <span class="d-none d-sm-inline-block">Add</span>
+                                            <span class="d-none d-sm-inline-block">Tambah</span>
                                         `,
                                         className: 'btn add-new me-2 d-flex align-items-center',
                                         action: function (e, dt, node, config) {
                                             $("#ProdCode").prop("disabled",false)
                                             $("#Branch").prop("disabled",false)
-                                            $("#defferedAmmortizeLabel").text("Add Product")
+                                            $("#defferedAmmortizeLabel").text("Tambah Produk")
                                             ClearModal();
 
                                             let modal = new bootstrap.Modal(document.getElementById('ModalInsert'));
@@ -627,7 +627,7 @@
 
                             {
                                 search: {
-                                    placeholder: 'Search User',
+                                    placeholder: 'Cari User',
                                     text: '_INPUT_'
                                 }
                             },
@@ -668,7 +668,7 @@
             // Validasi extension
             const allowed = ["image/jpeg", "image/png"];
             if (file && !allowed.includes(file.type)) {
-                SweetAlertError('Failed!',"Hanya file JPG dan PNG yang diperbolehkan.");
+                SweetAlertError('Gagal!',"Hanya file JPG dan PNG yang diperbolehkan.");
                 this.value = ""; // reset
                 $("#previewImageUpload").hide();
                 return;
@@ -697,7 +697,7 @@
             });
 
             if (!isValid) {
-                SweetAlertError('Failed!', "Semua Row Online harus dipilih dulu!");
+                SweetAlertError('Gagal!', "Semua Row Online harus dipilih dulu!");
                 return;
             }
             // Validasi semua row sebelumnya
@@ -711,7 +711,7 @@
             });
 
             if (!isValid) {
-                SweetAlertError("Failed!", "Semua ProdCode harus dipilih dulu!");
+                SweetAlertError("Gagal!", "Semua ProdCode harus dipilih dulu!");
                 return;
             }
 
@@ -806,7 +806,7 @@
                     });
                 },
                 error: function (xhr) {
-                    SweetAlertError("Failed!", "Gagal mengambil data product.");
+                    SweetAlertError("Gagal!", "Gagal mengambil data produk.");
                 }
             });
         });
@@ -848,7 +848,7 @@
             });
 
             if (!isValid) {
-                SweetAlertError('Failed!', "Semua Row Offline harus dipilih dulu!");
+                SweetAlertError('Gagal!', "Semua Row Offline harus dipilih dulu!");
                 return;
             }
             // Validasi semua row sebelumnya
@@ -862,7 +862,7 @@
             });
 
             if (!isValid) {
-                SweetAlertError("Failed!", "Semua ProdCode harus dipilih dulu!");
+                SweetAlertError("Gagal!", "Semua ProdCode harus dipilih dulu!");
                 return;
             }
 
@@ -957,7 +957,7 @@
                     });
                 },
                 error: function (xhr) {
-                    SweetAlertError("Failed!", "Gagal mengambil data product.");
+                    SweetAlertError("Gagal!", "Gagal mengambil data produk.");
                 }
             });
         });
@@ -1000,7 +1000,7 @@
             });
 
             if (!isValid) {
-                SweetAlertError('Failed!', "Semua varian harus dipilih dulu!");
+                SweetAlertError('Gagal!', "Semua varian harus dipilih dulu!");
                 return;
             }
 
@@ -1091,8 +1091,8 @@
 
                     if (!data || !data.ProdCode) {
                         SweetAlertError(
-                            'Not Found',
-                            'Product data could not be found.'
+                            'Tidak Ditemukan',
+                            'Data produk tidak dapat ditemukan.'
                         );
                         return;
                     }
@@ -1111,7 +1111,9 @@
                     $("#Harga").val(AddCommaDecimal(data.Harga));
                     $("#Description").val(data.Description);
                     $("#cboStatus").prop("checked", data.Status);
-
+                    $("#ItemType").val(data.ItemType).trigger("change");
+                    $("#UOM").val(data.UOM).trigger("change");
+                    
                     // 2. PREVIEW GAMBAR
                     if (data.Image) {
                         const imageUrl = `../..${data.Image}`;
@@ -1135,7 +1137,7 @@
                                 <td class="text-center">${index + 1}</td>
                                 <td>
                                     <select class="form-control form-control-sm variant-select">
-                                        <option value="">Loading...</option>
+                                        <option value="">Memuat...</option>
                                     </select>
                                 </td>
                                 <td class="text-center">
@@ -1270,8 +1272,8 @@
                             error: function (xhr) {
                                 console.error(xhr.responseText);
                                 SweetAlertError(
-                                    "Failed!",
-                                    "Gagal mengambil data product."
+                                    "Gagal!",
+                                    "Gagal mengambil data produk."
                                 );
                             }
                         });
@@ -1284,7 +1286,7 @@
                     loadProductRows(data.ProdukOffline || [], "offline");
 
                     // 7. TAMPILKAN MODAL EDIT
-                    $("#defferedAmmortizeLabel").text("Edit Product");
+                    $("#defferedAmmortizeLabel").text("Ubah Produk");
                     $("#FormAction").val(2);
 
                     const modalElement = document.getElementById("ModalInsert");
@@ -1294,7 +1296,7 @@
                 error: function () {
                     SweetAlertError(
                         'Error',
-                        'Failed to load Product data. Please try again.'
+                        'Gagal memuat data produk. Silakan coba lagi.'
                     );
                 }
             });
@@ -1366,8 +1368,8 @@
                 const outlet = $(this).data('outlet');
                 const category = $(this).data('categories');
                 SweetAlertConfirm(
-                    'Delete Confirmation',
-                    'Are you sure you want to delete this data, Product Code: ' + code+', Outlet: '+outlet,
+                    'Konfirmasi Hapus',
+                    'Apakah Anda yakin ingin menghapus data ini, Kode Produk: ' + code+', Outlet: '+outlet,
                     function () {
                         var a = document.getElementById('loading');
                         a.style.display = "block";
@@ -1386,19 +1388,19 @@
                                 a.style.display = "none";
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                 }
                             },
                             error: function (respond, xhr, msg) {
                                 a.style.display = "none";
-                                SweetAlertError('Failed!', respond);
+                                SweetAlertError('Gagal!', respond);
                             }
                         })
                     }
@@ -1426,15 +1428,15 @@
             const outlet = $("#OutletFrom").val()
             const DupeBranch=$("#OutletTo").val()
             if(outlet==DupeBranch){
-                SweetAlertError("failed!","Outlet From can't be same as Outlet To")
+                SweetAlertError("Gagal!","Outlet Asal tidak boleh sama dengan Outlet Tujuan")
                 return false;
             }
             if(DupeBranch==""||DupeBranch==null){
-                SweetAlertError("failed!","Outlet To can't be empty!")
+                SweetAlertError("Gagal!","Outlet Tujuan tidak boleh kosong!")
                 return false;
             }
             else if(outlet==""||outlet==null){
-                SweetAlertError("failed!","Outlet From can't be empty!")
+                SweetAlertError("Gagal!","Outlet Asal tidak boleh kosong!")
                 return false;
             }
              $.ajax({
@@ -1448,11 +1450,11 @@
                         if(data.success){
                             var myModal = bootstrap.Modal.getInstance(document.getElementById('ModalDuplicate'));
                             myModal.hide();
-                             SweetAlertSuccess("Success!",data.msg)
+                             SweetAlertSuccess("Berhasil!",data.msg)
                               
                         }
                         else{
-                            SweetAlertError('Error', 'Failed to duplicate data!, please call your administrator');
+                            SweetAlertError('Error', 'Gagal menduplikasi data! Silakan hubungi administrator Anda');
                         }
                     }
                 },
@@ -1464,7 +1466,7 @@
 
         $("#btnAddNew").on('click',function(){
             ClearModal();
-            $("#defferedAmmortizeLabel").text("Add Product")
+            $("#defferedAmmortizeLabel").text("Tambah Produk")
             $("#ProdCode").prop("disabled",false)
             $("#Branch").prop("disabled",false)
             $("#FormAction").val(1)
@@ -1485,15 +1487,15 @@
 
                 if(code==null||name==null||outlet==null||category==null||description==null||harga==null
                 ||code==""||name==""||outlet==""||category==""||description==""||harga==""||itemtype==""||UOM==""){
-                    SweetAlertError('Failed!', "All Field is Mandatory!");
+                    SweetAlertError('Gagal!', "Semua kolom wajib diisi!");
                     return false;
                 }
                 var VarianProduct=GetVarianProduct();
                 var OnlineProduct=GetOnlineProduct();
                 var OfflineProduct=GetOfflineProduct();
                 SweetAlertConfirm(
-                    'Confirmation',
-                    'Are you sure you want to Save this data, Product Code: ' + code+', Outlet: '+outlet+', Category: '+category,
+                    'Konfirmasi',
+                    'Apakah Anda yakin ingin menyimpan data ini, Kode Produk: ' + code+', Outlet: '+outlet+', Kategori: '+category,
                     function () {
                         var a = document.getElementById('loading');
                         a.style.display = "block";
@@ -1523,12 +1525,12 @@
                                 a.style.display = "none";
                                 if(respond.success==1){
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                     $("#FormAction").val('2');
                                     
                                     $("#ProdCode").prop("disabled",true)
                                     $("#Branch").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Product")
+                                    $("#defferedAmmortizeLabel").text("Ubah Produk")
                                      //buat munculin gambar
                                     let foldername =code+'-'+outlet;
                                     let fileName = $("#ImageFile")[0].files[0].name;
@@ -1550,21 +1552,21 @@
                                     //buat munculin gambar
                                 }
                                 else if(respond.success==0){
-                                    SweetAlertError('Failed!', respond.msg);
+                                    SweetAlertError('Gagal!', respond.msg);
                                 }
                                 else{
                                     table=getData();
-                                    SweetAlertSuccess('Success!', respond.msg);
+                                    SweetAlertSuccess('Berhasil!', respond.msg);
                                      $("#FormAction").val('2');
                                     
                                     $("#ProdCode").prop("disabled",true)
                                     $("#Branch").prop("disabled",true)
-                                    $("#defferedAmmortizeLabel").text("Edit Product")
+                                    $("#defferedAmmortizeLabel").text("Ubah Produk")
                                 }
                             },
                             error: function (respond, xhr, msg) {
                                 a.style.display = "none";
-                                SweetAlertError('Failed!', respond.msg);
+                                SweetAlertError('Gagal!', respond.msg);
                             }
                         })
                     }
@@ -1577,7 +1579,7 @@
                 .find("input[type='text'], textarea")
                 .val("");
             $("#PreviewName").text("Nama Produk");
-            $("#PreviewDesc").text("Description Produk");
+            $("#PreviewDesc").text("Keterangan Produk");
             $("#productCode").val("")
             $("#OutletFrom").val("").select2()
             $("#OutletTo").val("").select2()

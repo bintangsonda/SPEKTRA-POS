@@ -2,7 +2,7 @@
 
 @{
     Layout = null;
-    ViewBag.Title = "Login";
+    ViewBag.Title = "Masuk";
 }
 
 <!doctype html>
@@ -19,7 +19,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Demo: Login Basic - Pages | Materialize - Bootstrap Dashboard PRO</title>
+    <title>Masuk - SPEKTRA POS</title>
 
     <meta name="description" content="" />
     <script>
@@ -136,24 +136,24 @@
 
 
                 <div class="card-body">
-                    <h4 class="mb-1">Welcome to S-POS! 👋</h4>
-                    <p class="mb-5">Please sign-in to your account</p>
+                    <h4 class="mb-1">Selamat datang di S-POS! 👋</h4>
+                    <p class="mb-5">Silakan masuk ke akun Anda</p>
 
                     @using (Html.BeginForm("Index", "Login", FormMethod.Post))
                     {
                         @Html.AntiForgeryToken()
 
                         <div class="form-floating form-floating-outline mb-5 form-control-validation">
-                            @Html.TextBoxFor(m => m.UserID, new { @class = "form-control", placeholder = "User ID", autofocus = "autofocus" })
-                            <label for="UserID">Username</label>
+                            @Html.TextBoxFor(m => m.UserID, new { @class = "form-control", placeholder = "ID Pengguna", autofocus = "autofocus" })
+                            <label for="UserID">Nama Pengguna</label>
                         </div>
 
                         <div class="mb-5">
                             <div class="form-password-toggle form-control-validation">
                                 <div class="input-group input-group-merge">
                                     <div class="form-floating form-floating-outline">
-                                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
-                                        <label for="Password">Password</label>
+                                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Kata Sandi" })
+                                        <label for="Password">Kata Sandi</label>
                                     </div>
                                     <span class="input-group-text cursor-pointer">
                                         <i class="icon-base ri ri-eye-off-line icon-20px"></i>
@@ -165,15 +165,15 @@
                         <div class="mb-5 d-flex justify-content-between mt-5">
                             <div class="form-check mt-2">
                                 <input class="form-check-input" type="checkbox" id="remember-me" />
-                                <label class="form-check-label" for="remember-me"> Remember Me </label>
+                                <label class="form-check-label" for="remember-me"> Ingat Saya </label>
                             </div>
                             <a href="#" class="float-end mb-1 mt-2">
-                                <span>Forgot Password?</span>
+                                <span>Lupa Kata Sandi?</span>
                             </a>
                         </div>
 
                         <div class="mb-3">
-                            <button class="btn btn-primary d-grid w-100" type="submit" id="submit">Sign in</button>
+                            <button class="btn btn-primary d-grid w-100" type="submit" id="submit">Masuk</button>
                         </div>
 
                         <!-- 🔥 ERROR MESSAGE MUNCUL DI SINI -->

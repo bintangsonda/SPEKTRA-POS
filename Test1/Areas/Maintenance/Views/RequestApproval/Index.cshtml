@@ -1,7 +1,7 @@
 ﻿
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Approval";
+    ViewBag.Title = "Persetujuan";
 }
 @section Styles {
     <link rel="stylesheet" href="~/Content/DataTables/datatables.css" />
@@ -59,7 +59,7 @@
                         <span class="filter-icon"><i class="fa fa-filter"></i></span>
 
                         <div class="form-group row mb-0">
-                            @Html.Label("Branchs", "Branch Code", new { @class = "control-label col-form-label col-sm-4" })
+                            @Html.Label("Branchs", "Kode Cabang", new { @class = "control-label col-form-label col-sm-4" })
                             <div class="col-sm-7">
                                 @Html.DropDownList("BranchList", (SelectList)ViewData["SelectListBranch"], new { @id = "cboBranch", @class = "form-control select2DDList" })
                             </div>
@@ -67,7 +67,7 @@
                     </div>
                     <div class="col-sm-3">
                         <div class="form-group row mb-0">
-                            @Html.Label("Approval", "Approval Status", new { @class = "control-label col-form-label col-sm-5" })
+                            @Html.Label("Approval", "Status Persetujuan", new { @class = "control-label col-form-label col-sm-5" })
                             <div class="col-sm-6">
                                 @Html.DropDownList("ApprovalList", (SelectList)ViewData["SelectListApproval"], new { @id = "cboApprove", @class = "form-control select2DDList" })
                             </div>
@@ -85,9 +85,9 @@
                         <button type="button" onclick="getData()" class="btn btn-primary Find float-left"><i class="fa fa-search"></i></button>
                     </div>
                     <div class="col-sm-4" style="justify-content:right">
-                        <button type="button" onclick="Approve()" class="btn btn-success approve float-left"><i class="fa fa-check"></i> Approve</button>
-                        <button type="button" onclick="Reject()" class="btn btn-danger reject float-left"><i class="fa fa-close"></i> Reject</button>
-                        <button type="button" onclick="ViewDatas()" class="btn btn-warning views float-left"><i class="fa fa-book"></i> View Data</button>
+                        <button type="button" onclick="Approve()" class="btn btn-success approve float-left"><i class="fa fa-check"></i> Setujui</button>
+                        <button type="button" onclick="Reject()" class="btn btn-danger reject float-left"><i class="fa fa-close"></i> Tolak</button>
+                        <button type="button" onclick="ViewDatas()" class="btn btn-warning views float-left"><i class="fa fa-book"></i> Lihat Data</button>
                         @*<button type="button" onclick="ViewChanges()" class="btn btn-dark viewchanges float-left"><i class="fa fa-eye"></i> View Changes</button>*@
                     </div>
                 </div>
@@ -103,21 +103,21 @@
                                 <tr>
 
                                     <th>ID</th>
-                                    <th>Request Date</th>
-                                    <th>Request Branch</th>
+                                    <th>Tanggal Permintaan</th>
+                                    <th>Cabang Permintaan</th>
                                     <th>Status</th>
 
-                                    <th>Requestor</th>
+                                    <th>Peminta</th>
                                     <th>Action</th>
-                                    <th>Menu Name</th>
+                                    <th>Nama Menu</th>
                                     <th>Menu URL</th>
                                     <th>Key 1</th>
                                     <th>Key 2</th>
                                     <th>Key 3</th>
                                     <th>Key 4</th>
-                                    <th>Approval User</th>
-                                    <th>Approval Date</th>
-                                    <th>Comment</th>
+                                    <th>User Persetujuan</th>
+                                    <th>Tanggal Persetujuan</th>
+                                    <th>Komentar</th>
 
 
                                 </tr>
@@ -254,14 +254,14 @@
                 "language":
                 {
                     "search": "",
-                    "searchPlaceholder": "Search...",
-                    "emptyTable": "No record found.",
+                    "searchPlaceholder": "Cari...",
+                    "emptyTable": "Tidak ada data ditemukan.",
                     "processing": "<div class='overlay custom-loader-background'><i class='fa fa-cog fa-spin custom-loader-color'></i></div>"
                 },
                 "processing": "true",
                 "order": [[0, "desc"]],
                 "serverSide": "true",
-                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "All"]],
+                "lengthMenu": [[1, 10, 20, 50, 100, 1000, -1], [1, 10, 20, 50, 100, 1000, "Semua"]],
                 "pageLength": 10,
                 "ajax":
                 {
@@ -298,13 +298,13 @@
                         "render": function (data, type, row, meta) {
                             switch (row.ApprovalStatus) {
                                 case 0:
-                                    return "<span style=\"font-size:100%;\" class=\"badge badge-primary\">Need Approve</span>";
+                                    return "<span style=\"font-size:100%;\" class=\"badge badge-primary\">Perlu Persetujuan</span>";
                                     break;
                                 case 2:
-                                    return "<span style=\"font-size:100%;\" class=\"badge badge-danger\">Rejected</span>";
+                                    return "<span style=\"font-size:100%;\" class=\"badge badge-danger\">Ditolak</span>";
                                     break;
                                 case 1:
-                                    return "<span style=\"font-size:100%;\" class=\"badge badge-success\">Approved</span>";
+                                    return "<span style=\"font-size:100%;\" class=\"badge badge-success\">Disetujui</span>";
                                     break;
                                 default:
                                     return row.SOAStatus;
@@ -353,18 +353,18 @@
             var table = $('#tableData').DataTable();
             var selRow = table.rows('.selected').data();
             if (selRow[0] == undefined) {
-                alert("No Data Selected!")
+                alert("Tidak Ada Data Terpilih!")
                 return false;
             }
-            var conf = confirm("are you sure want to approve this data ?")
+            var conf = confirm("apakah Anda yakin ingin menyetujui data ini ?")
             if (conf) {
 
                  if (selRow[0].ApprovalStatus == 1) {
-                     alert('Data has been Approved, please choose other data!');
+                     alert('Data telah Disetujui, silakan pilih data lain!');
                      return false;
                  }
                  else if (selRow[0].ApprovalStatus == 2) {
-                     alert('Data has been Rejected, please choose other data!');
+                     alert('Data telah Ditolak, silakan pilih data lain!');
                      return false;
                  }
                 var reqid = selRow[0].RequestID;
@@ -397,19 +397,19 @@
             var table = $('#tableData').DataTable();
             var selRow = table.rows('.selected').data();
             if (selRow[0] == undefined) {
-                alert("No Data Selected!")
+                alert("Tidak Ada Data Terpilih!")
                 return false;
             }
-            var conf = confirm("are you sure want to Reject this data ?")
+            var conf = confirm("apakah Anda yakin ingin menolak data ini ?")
             if (conf) {
                 var table = $('#tableData').DataTable();
                 var selRow = table.rows('.selected').data();
                 if (selRow[0].ApprovalStatus == 1) {
-                    alert('Data has been Approved, please choose other data!');
+                    alert('Data telah Disetujui, silakan pilih data lain!');
                     return false;
                 }
                 else if (selRow[0].ApprovalStatus == 2) {
-                    alert('Data has been Rejected, please choose other data!');
+                    alert('Data telah Ditolak, silakan pilih data lain!');
                     return false;
                 }
                 var reqid = selRow[0].RequestID;
@@ -443,7 +443,7 @@
             var table = $('#tableData').DataTable();
             var selRow = table.rows('.selected').data();
             if (selRow[0] == undefined) {
-                alert("No Data Selected!")
+                alert("Tidak Ada Data Terpilih!")
                 return false;
             }
             switch (selRow[0].MenuName) {
@@ -475,7 +475,7 @@
             var table = $('#tableData').DataTable();
             var selRow = table.rows('.selected').data();
             if (selRow[0] == undefined) {
-                alert("No Data Selected!")
+                alert("Tidak Ada Data Terpilih!")
                 return false;
             }
         }

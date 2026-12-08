@@ -147,5 +147,27 @@ namespace SPOS.Inventory.Stock
 
             return hasil;
         }
+
+        public static int RecalculateStock(DateTime DateFrom, DateTime DateTo,string BranchCode)
+        {
+            int hasil = 0;
+            using (SqlServer db = new IDS.DataAccess.SqlServer(true))
+            {
+                db.CommandText = "SP_RecalculateStock";
+                db.CommandType = System.Data.CommandType.StoredProcedure;
+                db.AddParameter("@DateFrom", System.Data.SqlDbType.DateTime, DateFrom);
+                db.AddParameter("@DateTo", System.Data.SqlDbType.DateTime, DateTo);
+                db.AddParameter("@BranchCode", System.Data.SqlDbType.VarChar, BranchCode);
+
+                db.Open();
+                db.BeginTransaction();
+                hasil = db.ExecuteNonQuery();
+                db.CommitTransaction();
+                db.Close();
+            }
+
+            return hasil;
+        }
+
     }
 }

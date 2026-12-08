@@ -104,21 +104,21 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             if (string.IsNullOrWhiteSpace(currentUser))
             {
-                return Json(new { msg = "Session timeout. Please relogin", success = false });
+                return Json(new { msg = "Session berakhir. Silakan login kembali", success = false });
             }
 
             if (FormAction == 1)
             {
                 if (AccessLevel.ReadAccess == -1 || AccessLevel.CreateAccess == 0)
                 {
-                    return Json(new { msg = "You have no access to Create Data", success = false });
+                    return Json(new { msg = "Anda tidak memiliki akses untuk Tambah Data", success = false });
                 }
             }
             if (FormAction == 2)
             {
                 if (AccessLevel.ReadAccess == -1 || AccessLevel.EditAccess == 0)
                 {
-                    return Json(new { msg = "You have no access to Edit Data", success = false });
+                    return Json(new { msg = "Anda tidak memiliki akses untuk Ubah Data", success = false });
                 }
             }
 
@@ -132,11 +132,11 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
                     if ((int)FormAction == 1)
                     {
 
-                        return Json(new { msg = "New Master Area has been saved.", success = true });
+                        return Json(new { msg = "Master Area baru telah disimpan.", success = true });
                     }
                     else
                     {
-                        return Json(new { msg = "Master Area has been edited.", success = true });
+                        return Json(new { msg = "Master Area telah diubah.", success = true });
                     }
 
                 }
@@ -162,12 +162,12 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
             if (string.IsNullOrWhiteSpace(currentUser))
             {
-                return Json(new { msg = "Session timeout. Please relogin", success = false });
+                return Json(new { msg = "Session berakhir. Silakan login kembali", success = false });
             }
 
             if (AccessLevel.ReadAccess == -1 || AccessLevel.DeleteAccess == 0)
             {
-                return Json(new { msg = "You have no access to Delete Data", success = false });
+                return Json(new { msg = "Anda tidak memiliki akses untuk Hapus Data", success = false });
             }
             
             string message = "";
@@ -177,7 +177,7 @@ namespace IDS.Web.UI.Areas.Maintenance.Controllers
 
                 if (result > 0)
                 {
-                    return Json(new { msg = "Master Area has been deleted.", success = true });
+                    return Json(new { msg = "Master Area telah dihapus.", success = true });
                 }
                 else
                     return Json(new { msg = message, success = false });
